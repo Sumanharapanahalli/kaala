@@ -1,0 +1,13 @@
+# Personal details never enter git (see docs/PRIVACY.md)
+personal.json
+dist/kaala-personal.html
+rectify/
+*.local.*
+
+# Generated and temporary
+__pycache__/
+*.pyc
+node_modules/
+out/
+*.cpuprofile
+.DS_Store

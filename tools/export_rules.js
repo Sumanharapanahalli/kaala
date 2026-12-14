@@ -1,0 +1,43 @@
+// Export every table and weight the engine scores with to docs/rules.json, so people and agents can read the
+// model without parsing JavaScript. test/rules_check.js fails when the file is stale.
+// Run inside node:20-slim with the repo at /app:  node /app/tools/export_rules.js
+const fs = require('fs'), path = require('path');
+const JE = require('../src/engine.js'), M = JE.MODEL;
+
+function rules() {
+  const tithi = Array.from({ length: 30 }, (_, i) => ({ index: i + 1, name: M.tithiName(i), group: i === 29 ? 'Amavasya' : M.TITHI_GROUP[(i % 15) % 5],
+    effects: Object.fromEntries(M.panchaRules('tithi', i)) }));
+  const karana = Array.from({ length: 60 }, (_, i) => ({ index: i + 1, name: M.karanaName(i), effects: Object.fromEntries(M.panchaRules('karana', i)) }));
+  const yoga = M.YOGA.map((name, i) => ({ index: i + 1, name, effects: Object.fromEntries(M.panchaRules('yoga', i)) }));
+  return {
+    about: 'Every table and weight the Kaala engine scores with. Generated from src/engine.js by tools/export_rules.js; do not edit by hand. Explained in docs/SCORING.md and docs/JYOTISH.md.',
+    scoringVersion: JE.SCORING_VERSION,
+    conventions: { zodiac: 'sidereal, Lahiri ayanamsha (cubic fitted to Swiss Ephemeris)', node: 'mean', houses: 'whole sign from the lagna',
+      vimshottariYearDays: 365.25, horas: 'unequal: daytime/12 and night-time/12, Chaldean order from the weekday lord',
+      wakingHours: M.WAKING, scoreRange: [5, 95], scoreStep: 5, neutral: 50 },
+    areas: JE.CATS,
+    houseWeights: M.HOUSE_WEIGHT,
+    housePenalties: M.PENALTY,
+    functionalNatureValues: M.NATURE,
+    weights: { dashaLevel: M.DASHA_WEIGHT, slowPlanet: M.SLOW_WEIGHT, terms: M.W, activityKaraka: M.W_KARAKA },
+    activities: JE.ACTS.map(a => ({ key: a.k, name: a.name, houses: a.houses, karakas: a.karakas,
+      calibration: { rawMean: M.ACT_CAL[a.k][0], rawSd: M.ACT_CAL[a.k][1], targetSd: M.ACT_SD } })),
+    activityMuhurtaRules: 'Moon nakshatra nature, tara, Chandrabala, Chandrashtama, Mars and Mercury state: actRule() in src/engine.js, tabled in docs/SCORING.md',
+    panchanga: { tithi, karana: karana.filter(k => Object.keys(k.effects).length || k.index <= 8 || k.index >= 58), yoga,
+      abhijitMuhurta: { definition: 'the 8th of the 15 daytime muhurtas', effects: Object.fromEntries(M.panchaRules('abhijit', 0)) } },
+    nakshatras: JE.NAK_NAME.map((name, i) => ({ index: i + 1, name, nature: M.NAK_NATURE[i], natureMeaning: M.NATURE_EN[M.NAK_NATURE[i]], lord: M.DASHA_ORDER[i % 9] })),
+    rashis: JE.RASHI_NAME,
+    gochara: { favourableHousesFromMoonWithVedha: M.GOCHARA, noVedhaPairs: M.NO_VEDHA },
+    specialAspects: M.ASPECTS,
+    moon: { chandrabalaHousesFromNatalMoon: M.CHANDRABALA, taras: M.TARAS, goodTaras: M.GOOD_TARAS, weakTaras: M.WEAK_TARAS, chandrashtama: '8th sign from the natal Moon' },
+    ashtakavarga: { kakshyaLords: M.KAKSHYA, binduHousesBy: M.BAV, totals: M.BAV_TOTALS },
+    dayFrame: { weekdayLords: M.VARA, horaOrder: M.CHALDEAN, eighthOfDaytime: { rahuKalam: M.RK_PART, yamaganda: M.YAMA_PART, gulika: M.GULIKA_PART, index: 'Sunday first' } },
+    vimshottari: { order: M.DASHA_ORDER, years: JE.DASHA_YEARS, levels: JE.DASHA_LEVELS },
+    naturalFriendship: { note: '[friends, enemies]; the rest neutral (BPHS)', table: JE.NAT_FRIEND },
+  };
+}
+module.exports = { rules, file: path.join(__dirname, '..', 'docs', 'rules.json') };
+if (require.main === module) {
+  fs.writeFileSync(module.exports.file, `${JSON.stringify(rules(), null, 1)}\n`);
+  console.log(`wrote ${module.exports.file}`);
+}

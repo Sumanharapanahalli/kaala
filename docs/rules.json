@@ -1,0 +1,2146 @@
+{
+ "about": "Every table and weight the Kaala engine scores with. Generated from src/engine.js by tools/export_rules.js; do not edit by hand. Explained in docs/SCORING.md and docs/JYOTISH.md.",
+ "scoringVersion": 2,
+ "conventions": {
+  "zodiac": "sidereal, Lahiri ayanamsha (cubic fitted to Swiss Ephemeris)",
+  "node": "mean",
+  "houses": "whole sign from the lagna",
+  "vimshottariYearDays": 365.25,
+  "horas": "unequal: daytime/12 and night-time/12, Chaldean order from the weekday lord",
+  "wakingHours": [
+   7,
+   23
+  ],
+  "scoreRange": [
+   5,
+   95
+  ],
+  "scoreStep": 5,
+  "neutral": 50
+ },
+ "areas": [
+  "Work",
+  "Money",
+  "Personal",
+  "Health",
+  "Mind"
+ ],
+ "houseWeights": {
+  "1": {
+   "Health": 1,
+   "Mind": 0.4
+  },
+  "2": {
+   "Money": 1,
+   "Personal": 0.4
+  },
+  "3": {
+   "Work": 0.5,
+   "Mind": 0.3
+  },
+  "4": {
+   "Personal": 0.8,
+   "Mind": 0.6
+  },
+  "5": {
+   "Mind": 0.6,
+   "Personal": 0.6,
+   "Money": 0.4
+  },
+  "6": {
+   "Work": 0.6,
+   "Health": 0.4
+  },
+  "7": {
+   "Personal": 1,
+   "Work": 0.4
+  },
+  "8": {},
+  "9": {
+   "Mind": 0.6,
+   "Money": 0.3,
+   "Work": 0.3
+  },
+  "10": {
+   "Work": 1
+  },
+  "11": {
+   "Money": 1,
+   "Personal": 0.3
+  },
+  "12": {}
+ },
+ "housePenalties": {
+  "8": {
+   "Health": -1,
+   "Mind": -1,
+   "Money": -0.5
+  },
+  "12": {
+   "Money": -1,
+   "Health": -0.5,
+   "Mind": -0.5
+  }
+ },
+ "functionalNatureValues": {
+  "yogakaraka": 1,
+  "benefic": 0.6,
+  "neutral": 0,
+  "malefic": -0.6
+ },
+ "weights": {
+  "dashaLevel": {
+   "maha": 2,
+   "antar": 3,
+   "pratyantar": 2
+  },
+  "slowPlanet": {
+   "Saturn": 1,
+   "Jupiter": 1,
+   "Rahu": 1,
+   "Ketu": 1,
+   "Sun": 0.6,
+   "Mars": 0.6,
+   "Mercury": 0.6,
+   "Venus": 0.6
+  },
+  "terms": {
+   "slow": 6,
+   "slowPen": 3,
+   "moon": 12,
+   "moonPen": 6,
+   "lagna": 14,
+   "lagnaPen": 6,
+   "hora": 8,
+   "event": 10
+  },
+  "activityKaraka": 10
+ },
+ "activities": [
+  {
+   "key": "career",
+   "name": "Career moves",
+   "houses": {
+    "6": 0.3,
+    "10": 1,
+    "11": 0.4
+   },
+   "karakas": {
+    "Sun": 0.5,
+    "Saturn": 0.5,
+    "Mercury": 0.3
+   },
+   "calibration": {
+    "rawMean": 50.2,
+    "rawSd": 9.5,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "money",
+   "name": "Invest or buy",
+   "houses": {
+    "2": 1,
+    "5": 0.3,
+    "11": 1,
+    "12": -0.8
+   },
+   "karakas": {
+    "Jupiter": 0.6,
+    "Venus": 0.4,
+    "Mercury": 0.3
+   },
+   "calibration": {
+    "rawMean": 50.9,
+    "rawSd": 10.1,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "risk",
+   "name": "Take risks",
+   "houses": {
+    "5": 1,
+    "8": 0.5,
+    "11": 0.5,
+    "12": -0.5
+   },
+   "karakas": {
+    "Rahu": 0.6,
+    "Mars": 0.5,
+    "Jupiter": 0.4
+   },
+   "calibration": {
+    "rawMean": 50,
+    "rawSd": 8.7,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "travel",
+   "name": "Travel",
+   "houses": {
+    "3": 0.8,
+    "7": 0.3,
+    "9": 0.8,
+    "12": 0.6
+   },
+   "karakas": {
+    "Moon": 0.5,
+    "Mercury": 0.3,
+    "Rahu": 0.3
+   },
+   "calibration": {
+    "rawMean": 50,
+    "rawSd": 10.4,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "sport",
+   "name": "Sports and exercise",
+   "houses": {
+    "1": 0.8,
+    "3": 0.6,
+    "6": 0.6
+   },
+   "karakas": {
+    "Mars": 0.7,
+    "Sun": 0.5
+   },
+   "calibration": {
+    "rawMean": 51.4,
+    "rawSd": 9.4,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "health",
+   "name": "Health care, treatment",
+   "houses": {
+    "1": 0.6,
+    "6": 0.8,
+    "8": -0.6,
+    "12": 0.3
+   },
+   "karakas": {
+    "Moon": 0.5,
+    "Jupiter": 0.4,
+    "Sun": 0.3,
+    "Mars": 0.3
+   },
+   "calibration": {
+    "rawMean": 56.6,
+    "rawSd": 9.2,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "rest",
+   "name": "Rest and recovery",
+   "houses": {
+    "4": 0.6,
+    "12": 0.8
+   },
+   "karakas": {
+    "Moon": 0.5,
+    "Ketu": 0.4
+   },
+   "calibration": {
+    "rawMean": 52,
+    "rawSd": 8.3,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "love",
+   "name": "Love and romance",
+   "houses": {
+    "5": 0.8,
+    "7": 0.8
+   },
+   "karakas": {
+    "Venus": 0.7,
+    "Moon": 0.4
+   },
+   "calibration": {
+    "rawMean": 52.6,
+    "rawSd": 8.9,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "home",
+   "name": "Family and home",
+   "houses": {
+    "2": 0.6,
+    "4": 1
+   },
+   "karakas": {
+    "Moon": 0.6,
+    "Venus": 0.3
+   },
+   "calibration": {
+    "rawMean": 53.1,
+    "rawSd": 8.7,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "talks",
+   "name": "Talks, deals, contracts",
+   "houses": {
+    "3": 0.6,
+    "7": 0.8,
+    "11": 0.4
+   },
+   "karakas": {
+    "Mercury": 0.7,
+    "Jupiter": 0.4
+   },
+   "calibration": {
+    "rawMean": 44.5,
+    "rawSd": 7.9,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "study",
+   "name": "Study and exams",
+   "houses": {
+    "4": 0.4,
+    "5": 0.8,
+    "9": 0.6
+   },
+   "karakas": {
+    "Mercury": 0.6,
+    "Jupiter": 0.6
+   },
+   "calibration": {
+    "rawMean": 56.8,
+    "rawSd": 6.9,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "create",
+   "name": "Creative work",
+   "houses": {
+    "3": 0.4,
+    "5": 1
+   },
+   "karakas": {
+    "Venus": 0.6,
+    "Moon": 0.4,
+    "Mercury": 0.3
+   },
+   "calibration": {
+    "rawMean": 55.3,
+    "rawSd": 8.4,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "spirit",
+   "name": "Spiritual practice",
+   "houses": {
+    "5": 0.3,
+    "9": 0.8,
+    "12": 0.8
+   },
+   "karakas": {
+    "Jupiter": 0.6,
+    "Ketu": 0.5,
+    "Moon": 0.3
+   },
+   "calibration": {
+    "rawMean": 57,
+    "rawSd": 7.9,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "start",
+   "name": "Start something new",
+   "houses": {
+    "1": 0.6,
+    "10": 0.6,
+    "11": 0.6
+   },
+   "karakas": {
+    "Jupiter": 0.5,
+    "Sun": 0.4,
+    "Moon": 0.4
+   },
+   "calibration": {
+    "rawMean": 51.2,
+    "rawSd": 13.5,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "property",
+   "name": "Property or vehicle",
+   "houses": {
+    "4": 1
+   },
+   "karakas": {
+    "Venus": 0.5,
+    "Mars": 0.4,
+    "Moon": 0.3
+   },
+   "calibration": {
+    "rawMean": 53.5,
+    "rawSd": 8.5,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "dispute",
+   "name": "Disputes, competition",
+   "houses": {
+    "3": 0.5,
+    "6": 1
+   },
+   "karakas": {
+    "Mars": 0.6,
+    "Saturn": 0.4,
+    "Sun": 0.3
+   },
+   "calibration": {
+    "rawMean": 53,
+    "rawSd": 8,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "social",
+   "name": "Networking, social",
+   "houses": {
+    "3": 0.3,
+    "7": 0.4,
+    "11": 1
+   },
+   "karakas": {
+    "Venus": 0.4,
+    "Mercury": 0.4,
+    "Jupiter": 0.3
+   },
+   "calibration": {
+    "rawMean": 48.6,
+    "rawSd": 7.3,
+    "targetSd": 9
+   }
+  },
+  {
+   "key": "decide",
+   "name": "Big decisions",
+   "houses": {
+    "1": 0.4,
+    "9": 0.4,
+    "10": 0.4
+   },
+   "karakas": {
+    "Jupiter": 0.5,
+    "Mercury": 0.5,
+    "Moon": 0.5
+   },
+   "calibration": {
+    "rawMean": 52.6,
+    "rawSd": 11.1,
+    "targetSd": 9
+   }
+  }
+ ],
+ "activityMuhurtaRules": "Moon nakshatra nature, tara, Chandrabala, Chandrashtama, Mars and Mercury state: actRule() in src/engine.js, tabled in docs/SCORING.md",
+ "panchanga": {
+  "tithi": [
+   {
+    "index": 1,
+    "name": "Shukla Pratipada",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Shukla Pratipada)": {
+      "create": 3,
+      "social": 3
+     }
+    }
+   },
+   {
+    "index": 2,
+    "name": "Shukla Dwitiya",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Shukla Dwitiya)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 3,
+    "name": "Shukla Tritiya",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Shukla Tritiya)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 4,
+    "name": "Shukla Chaturthi",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Shukla Chaturthi)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 5,
+    "name": "Shukla Panchami",
+    "group": "Purna",
+    "effects": {
+     "Purna tithi (Shukla Panchami)": {
+      "start": 3,
+      "money": 3
+     }
+    }
+   },
+   {
+    "index": 6,
+    "name": "Shukla Shashthi",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Shukla Shashthi)": {
+      "create": 3,
+      "social": 3
+     }
+    }
+   },
+   {
+    "index": 7,
+    "name": "Shukla Saptami",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Shukla Saptami)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 8,
+    "name": "Shukla Ashtami",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Shukla Ashtami)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 9,
+    "name": "Shukla Navami",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Shukla Navami)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 10,
+    "name": "Shukla Dashami",
+    "group": "Purna",
+    "effects": {
+     "Purna tithi (Shukla Dashami)": {
+      "start": 3,
+      "money": 3
+     }
+    }
+   },
+   {
+    "index": 11,
+    "name": "Shukla Ekadashi",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Shukla Ekadashi)": {
+      "create": 3,
+      "social": 3
+     },
+     "Ekadashi": {
+      "spirit": 4
+     }
+    }
+   },
+   {
+    "index": 12,
+    "name": "Shukla Dwadashi",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Shukla Dwadashi)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 13,
+    "name": "Shukla Trayodashi",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Shukla Trayodashi)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 14,
+    "name": "Shukla Chaturdashi",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Shukla Chaturdashi)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 15,
+    "name": "Purnima",
+    "group": "Purna",
+    "effects": {
+     "Purna tithi (Purnima)": {
+      "start": 3,
+      "money": 3
+     },
+     "Purnima": {
+      "spirit": 3
+     }
+    }
+   },
+   {
+    "index": 16,
+    "name": "Krishna Pratipada",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Krishna Pratipada)": {
+      "create": 3,
+      "social": 3
+     }
+    }
+   },
+   {
+    "index": 17,
+    "name": "Krishna Dwitiya",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Krishna Dwitiya)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 18,
+    "name": "Krishna Tritiya",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Krishna Tritiya)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 19,
+    "name": "Krishna Chaturthi",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Krishna Chaturthi)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 20,
+    "name": "Krishna Panchami",
+    "group": "Purna",
+    "effects": {
+     "Purna tithi (Krishna Panchami)": {
+      "start": 3,
+      "money": 3
+     }
+    }
+   },
+   {
+    "index": 21,
+    "name": "Krishna Shashthi",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Krishna Shashthi)": {
+      "create": 3,
+      "social": 3
+     }
+    }
+   },
+   {
+    "index": 22,
+    "name": "Krishna Saptami",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Krishna Saptami)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 23,
+    "name": "Krishna Ashtami",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Krishna Ashtami)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 24,
+    "name": "Krishna Navami",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Krishna Navami)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 25,
+    "name": "Krishna Dashami",
+    "group": "Purna",
+    "effects": {
+     "Purna tithi (Krishna Dashami)": {
+      "start": 3,
+      "money": 3
+     }
+    }
+   },
+   {
+    "index": 26,
+    "name": "Krishna Ekadashi",
+    "group": "Nanda",
+    "effects": {
+     "Nanda tithi (Krishna Ekadashi)": {
+      "create": 3,
+      "social": 3
+     },
+     "Ekadashi": {
+      "spirit": 4
+     }
+    }
+   },
+   {
+    "index": 27,
+    "name": "Krishna Dwadashi",
+    "group": "Bhadra",
+    "effects": {
+     "Bhadra tithi (Krishna Dwadashi)": {
+      "property": 3,
+      "money": 2
+     }
+    }
+   },
+   {
+    "index": 28,
+    "name": "Krishna Trayodashi",
+    "group": "Jaya",
+    "effects": {
+     "Jaya tithi (Krishna Trayodashi)": {
+      "dispute": 4,
+      "sport": 3
+     }
+    }
+   },
+   {
+    "index": 29,
+    "name": "Krishna Chaturdashi",
+    "group": "Rikta",
+    "effects": {
+     "Rikta tithi (Krishna Chaturdashi)": {
+      "start": -6,
+      "travel": -4,
+      "money": -4,
+      "property": -4,
+      "love": -3,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 30,
+    "name": "Amavasya",
+    "group": "Amavasya",
+    "effects": {
+     "Amavasya": {
+      "start": -8,
+      "travel": -6,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -6,
+      "spirit": 4
+     }
+    }
+   }
+  ],
+  "karana": [
+   {
+    "index": 1,
+    "name": "Kimstughna",
+    "effects": {}
+   },
+   {
+    "index": 2,
+    "name": "Bava",
+    "effects": {}
+   },
+   {
+    "index": 3,
+    "name": "Balava",
+    "effects": {}
+   },
+   {
+    "index": 4,
+    "name": "Kaulava",
+    "effects": {}
+   },
+   {
+    "index": 5,
+    "name": "Taitila",
+    "effects": {}
+   },
+   {
+    "index": 6,
+    "name": "Garaja",
+    "effects": {}
+   },
+   {
+    "index": 7,
+    "name": "Vanija",
+    "effects": {}
+   },
+   {
+    "index": 8,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 15,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 22,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 29,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 36,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 43,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 50,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 57,
+    "name": "Vishti",
+    "effects": {
+     "Vishti karana": {
+      "start": -8,
+      "travel": -8,
+      "money": -4,
+      "property": -4,
+      "love": -4,
+      "decide": -4,
+      "dispute": 4
+     }
+    }
+   },
+   {
+    "index": 58,
+    "name": "Shakuni",
+    "effects": {}
+   },
+   {
+    "index": 59,
+    "name": "Chatushpada",
+    "effects": {}
+   },
+   {
+    "index": 60,
+    "name": "Naga",
+    "effects": {}
+   }
+  ],
+  "yoga": [
+   {
+    "index": 1,
+    "name": "Vishkambha",
+    "effects": {}
+   },
+   {
+    "index": 2,
+    "name": "Priti",
+    "effects": {}
+   },
+   {
+    "index": 3,
+    "name": "Ayushman",
+    "effects": {}
+   },
+   {
+    "index": 4,
+    "name": "Saubhagya",
+    "effects": {}
+   },
+   {
+    "index": 5,
+    "name": "Shobhana",
+    "effects": {}
+   },
+   {
+    "index": 6,
+    "name": "Atiganda",
+    "effects": {}
+   },
+   {
+    "index": 7,
+    "name": "Sukarma",
+    "effects": {}
+   },
+   {
+    "index": 8,
+    "name": "Dhriti",
+    "effects": {}
+   },
+   {
+    "index": 9,
+    "name": "Shula",
+    "effects": {}
+   },
+   {
+    "index": 10,
+    "name": "Ganda",
+    "effects": {}
+   },
+   {
+    "index": 11,
+    "name": "Vriddhi",
+    "effects": {}
+   },
+   {
+    "index": 12,
+    "name": "Dhruva",
+    "effects": {}
+   },
+   {
+    "index": 13,
+    "name": "Vyaghata",
+    "effects": {}
+   },
+   {
+    "index": 14,
+    "name": "Harshana",
+    "effects": {}
+   },
+   {
+    "index": 15,
+    "name": "Vajra",
+    "effects": {}
+   },
+   {
+    "index": 16,
+    "name": "Siddhi",
+    "effects": {}
+   },
+   {
+    "index": 17,
+    "name": "Vyatipata",
+    "effects": {
+     "Vyatipata yoga": {
+      "start": -8,
+      "travel": -6,
+      "money": -4,
+      "property": -4,
+      "decide": -6
+     }
+    }
+   },
+   {
+    "index": 18,
+    "name": "Variyan",
+    "effects": {}
+   },
+   {
+    "index": 19,
+    "name": "Parigha",
+    "effects": {}
+   },
+   {
+    "index": 20,
+    "name": "Shiva",
+    "effects": {}
+   },
+   {
+    "index": 21,
+    "name": "Siddha",
+    "effects": {}
+   },
+   {
+    "index": 22,
+    "name": "Sadhya",
+    "effects": {}
+   },
+   {
+    "index": 23,
+    "name": "Shubha",
+    "effects": {}
+   },
+   {
+    "index": 24,
+    "name": "Shukla",
+    "effects": {}
+   },
+   {
+    "index": 25,
+    "name": "Brahma",
+    "effects": {}
+   },
+   {
+    "index": 26,
+    "name": "Indra",
+    "effects": {}
+   },
+   {
+    "index": 27,
+    "name": "Vaidhriti",
+    "effects": {
+     "Vaidhriti yoga": {
+      "start": -8,
+      "travel": -6,
+      "money": -4,
+      "property": -4,
+      "decide": -6
+     }
+    }
+   }
+  ],
+  "abhijitMuhurta": {
+   "definition": "the 8th of the 15 daytime muhurtas",
+   "effects": {
+    "Abhijit muhurta": {
+     "start": 6,
+     "decide": 4,
+     "career": 3
+    }
+   }
+  }
+ },
+ "nakshatras": [
+  {
+   "index": 1,
+   "name": "Ashwini",
+   "nature": "Kshipra",
+   "natureMeaning": "swift",
+   "lord": "Ketu"
+  },
+  {
+   "index": 2,
+   "name": "Bharani",
+   "nature": "Ugra",
+   "natureMeaning": "fierce",
+   "lord": "Venus"
+  },
+  {
+   "index": 3,
+   "name": "Krittika",
+   "nature": "Mishra",
+   "natureMeaning": "mixed",
+   "lord": "Sun"
+  },
+  {
+   "index": 4,
+   "name": "Rohini",
+   "nature": "Dhruva",
+   "natureMeaning": "fixed",
+   "lord": "Moon"
+  },
+  {
+   "index": 5,
+   "name": "Mrigashira",
+   "nature": "Mridu",
+   "natureMeaning": "soft",
+   "lord": "Mars"
+  },
+  {
+   "index": 6,
+   "name": "Ardra",
+   "nature": "Tikshna",
+   "natureMeaning": "sharp",
+   "lord": "Rahu"
+  },
+  {
+   "index": 7,
+   "name": "Punarvasu",
+   "nature": "Chara",
+   "natureMeaning": "movable",
+   "lord": "Jupiter"
+  },
+  {
+   "index": 8,
+   "name": "Pushya",
+   "nature": "Kshipra",
+   "natureMeaning": "swift",
+   "lord": "Saturn"
+  },
+  {
+   "index": 9,
+   "name": "Ashlesha",
+   "nature": "Tikshna",
+   "natureMeaning": "sharp",
+   "lord": "Mercury"
+  },
+  {
+   "index": 10,
+   "name": "Magha",
+   "nature": "Ugra",
+   "natureMeaning": "fierce",
+   "lord": "Ketu"
+  },
+  {
+   "index": 11,
+   "name": "Purva Phalguni",
+   "nature": "Ugra",
+   "natureMeaning": "fierce",
+   "lord": "Venus"
+  },
+  {
+   "index": 12,
+   "name": "Uttara Phalguni",
+   "nature": "Dhruva",
+   "natureMeaning": "fixed",
+   "lord": "Sun"
+  },
+  {
+   "index": 13,
+   "name": "Hasta",
+   "nature": "Kshipra",
+   "natureMeaning": "swift",
+   "lord": "Moon"
+  },
+  {
+   "index": 14,
+   "name": "Chitra",
+   "nature": "Mridu",
+   "natureMeaning": "soft",
+   "lord": "Mars"
+  },
+  {
+   "index": 15,
+   "name": "Swati",
+   "nature": "Chara",
+   "natureMeaning": "movable",
+   "lord": "Rahu"
+  },
+  {
+   "index": 16,
+   "name": "Vishakha",
+   "nature": "Mishra",
+   "natureMeaning": "mixed",
+   "lord": "Jupiter"
+  },
+  {
+   "index": 17,
+   "name": "Anuradha",
+   "nature": "Mridu",
+   "natureMeaning": "soft",
+   "lord": "Saturn"
+  },
+  {
+   "index": 18,
+   "name": "Jyeshtha",
+   "nature": "Tikshna",
+   "natureMeaning": "sharp",
+   "lord": "Mercury"
+  },
+  {
+   "index": 19,
+   "name": "Mula",
+   "nature": "Tikshna",
+   "natureMeaning": "sharp",
+   "lord": "Ketu"
+  },
+  {
+   "index": 20,
+   "name": "Purva Ashadha",
+   "nature": "Ugra",
+   "natureMeaning": "fierce",
+   "lord": "Venus"
+  },
+  {
+   "index": 21,
+   "name": "Uttara Ashadha",
+   "nature": "Dhruva",
+   "natureMeaning": "fixed",
+   "lord": "Sun"
+  },
+  {
+   "index": 22,
+   "name": "Shravana",
+   "nature": "Chara",
+   "natureMeaning": "movable",
+   "lord": "Moon"
+  },
+  {
+   "index": 23,
+   "name": "Dhanishta",
+   "nature": "Chara",
+   "natureMeaning": "movable",
+   "lord": "Mars"
+  },
+  {
+   "index": 24,
+   "name": "Shatabhisha",
+   "nature": "Chara",
+   "natureMeaning": "movable",
+   "lord": "Rahu"
+  },
+  {
+   "index": 25,
+   "name": "Purva Bhadrapada",
+   "nature": "Ugra",
+   "natureMeaning": "fierce",
+   "lord": "Jupiter"
+  },
+  {
+   "index": 26,
+   "name": "Uttara Bhadrapada",
+   "nature": "Dhruva",
+   "natureMeaning": "fixed",
+   "lord": "Saturn"
+  },
+  {
+   "index": 27,
+   "name": "Revati",
+   "nature": "Mridu",
+   "natureMeaning": "soft",
+   "lord": "Mercury"
+  }
+ ],
+ "rashis": [
+  "Mesha",
+  "Vrishabha",
+  "Mithuna",
+  "Karka",
+  "Simha",
+  "Kanya",
+  "Tula",
+  "Vrischika",
+  "Dhanu",
+  "Makara",
+  "Kumbha",
+  "Meena"
+ ],
+ "gochara": {
+  "favourableHousesFromMoonWithVedha": {
+   "Sun": {
+    "3": 9,
+    "6": 12,
+    "10": 4,
+    "11": 5
+   },
+   "Moon": {
+    "1": 5,
+    "3": 9,
+    "6": 12,
+    "7": 2,
+    "10": 4,
+    "11": 8
+   },
+   "Mars": {
+    "3": 12,
+    "6": 9,
+    "11": 5
+   },
+   "Mercury": {
+    "2": 5,
+    "4": 3,
+    "6": 9,
+    "8": 1,
+    "10": 8,
+    "11": 12
+   },
+   "Jupiter": {
+    "2": 12,
+    "5": 4,
+    "7": 3,
+    "9": 10,
+    "11": 8
+   },
+   "Venus": {
+    "1": 8,
+    "2": 7,
+    "3": 1,
+    "4": 10,
+    "5": 9,
+    "8": 5,
+    "9": 11,
+    "11": 6,
+    "12": 3
+   },
+   "Saturn": {
+    "3": 12,
+    "6": 9,
+    "11": 5
+   },
+   "Rahu": {
+    "3": 12,
+    "6": 9,
+    "11": 5
+   },
+   "Ketu": {
+    "3": 12,
+    "6": 9,
+    "11": 5
+   }
+  },
+  "noVedhaPairs": [
+   "Sun|Saturn",
+   "Saturn|Sun",
+   "Moon|Mercury",
+   "Mercury|Moon"
+  ]
+ },
+ "specialAspects": {
+  "Mars": [
+   4,
+   7,
+   8
+  ],
+  "Jupiter": [
+   5,
+   7,
+   9
+  ],
+  "Saturn": [
+   3,
+   7,
+   10
+  ],
+  "Rahu": [
+   5,
+   7,
+   9
+  ],
+  "Ketu": [
+   5,
+   7,
+   9
+  ]
+ },
+ "moon": {
+  "chandrabalaHousesFromNatalMoon": [
+   1,
+   3,
+   6,
+   7,
+   10,
+   11
+  ],
+  "taras": [
+   "Janma",
+   "Sampat",
+   "Vipat",
+   "Kshema",
+   "Pratyari",
+   "Sadhaka",
+   "Naidhana",
+   "Mitra",
+   "Parama Mitra"
+  ],
+  "goodTaras": [
+   "Sampat",
+   "Kshema",
+   "Sadhaka",
+   "Mitra",
+   "Parama Mitra"
+  ],
+  "weakTaras": [
+   "Vipat",
+   "Pratyari",
+   "Naidhana"
+  ],
+  "chandrashtama": "8th sign from the natal Moon"
+ },
+ "ashtakavarga": {
+  "kakshyaLords": [
+   "Saturn",
+   "Jupiter",
+   "Mars",
+   "Sun",
+   "Venus",
+   "Mercury",
+   "Moon",
+   "Lagna"
+  ],
+  "binduHousesBy": {
+   "Sun": {
+    "Sun": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Moon": [
+     3,
+     6,
+     10,
+     11
+    ],
+    "Mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Mercury": [
+     3,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Jupiter": [
+     5,
+     6,
+     9,
+     11
+    ],
+    "Venus": [
+     6,
+     7,
+     12
+    ],
+    "Saturn": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Lagna": [
+     3,
+     4,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "Moon": {
+    "Sun": [
+     3,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Moon": [
+     1,
+     3,
+     6,
+     7,
+     10,
+     11
+    ],
+    "Mars": [
+     2,
+     3,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "Mercury": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Jupiter": [
+     1,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12
+    ],
+    "Venus": [
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11
+    ],
+    "Saturn": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "Lagna": [
+     3,
+     6,
+     10,
+     11
+    ]
+   },
+   "Mars": {
+    "Sun": [
+     3,
+     5,
+     6,
+     10,
+     11
+    ],
+    "Moon": [
+     3,
+     6,
+     11
+    ],
+    "Mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Mercury": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "Jupiter": [
+     6,
+     10,
+     11,
+     12
+    ],
+    "Venus": [
+     6,
+     8,
+     11,
+     12
+    ],
+    "Saturn": [
+     1,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Lagna": [
+     1,
+     3,
+     6,
+     10,
+     11
+    ]
+   },
+   "Mercury": {
+    "Sun": [
+     5,
+     6,
+     9,
+     11,
+     12
+    ],
+    "Moon": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     11
+    ],
+    "Mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Mercury": [
+     1,
+     3,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Jupiter": [
+     6,
+     8,
+     11,
+     12
+    ],
+    "Venus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11
+    ],
+    "Saturn": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Lagna": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10,
+     11
+    ]
+   },
+   "Jupiter": {
+    "Sun": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Moon": [
+     2,
+     5,
+     7,
+     9,
+     11
+    ],
+    "Mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Mercury": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "Jupiter": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Venus": [
+     2,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "Saturn": [
+     3,
+     5,
+     6,
+     12
+    ],
+    "Lagna": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11
+    ]
+   },
+   "Venus": {
+    "Sun": [
+     8,
+     11,
+     12
+    ],
+    "Moon": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12
+    ],
+    "Mars": [
+     3,
+     5,
+     6,
+     9,
+     11,
+     12
+    ],
+    "Mercury": [
+     3,
+     5,
+     6,
+     9,
+     11
+    ],
+    "Jupiter": [
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Venus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Saturn": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Lagna": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11
+    ]
+   },
+   "Saturn": {
+    "Sun": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "Moon": [
+     3,
+     6,
+     11
+    ],
+    "Mars": [
+     3,
+     5,
+     6,
+     10,
+     11,
+     12
+    ],
+    "Mercury": [
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Jupiter": [
+     5,
+     6,
+     11,
+     12
+    ],
+    "Venus": [
+     6,
+     11,
+     12
+    ],
+    "Saturn": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "Lagna": [
+     1,
+     3,
+     4,
+     6,
+     10,
+     11
+    ]
+   }
+  },
+  "totals": {
+   "Sun": 48,
+   "Moon": 49,
+   "Mars": 39,
+   "Mercury": 54,
+   "Jupiter": 56,
+   "Venus": 52,
+   "Saturn": 39
+  }
+ },
+ "dayFrame": {
+  "weekdayLords": [
+   "Sun",
+   "Moon",
+   "Mars",
+   "Mercury",
+   "Jupiter",
+   "Venus",
+   "Saturn"
+  ],
+  "horaOrder": [
+   "Saturn",
+   "Jupiter",
+   "Mars",
+   "Sun",
+   "Venus",
+   "Mercury",
+   "Moon"
+  ],
+  "eighthOfDaytime": {
+   "rahuKalam": [
+    8,
+    2,
+    7,
+    5,
+    6,
+    4,
+    3
+   ],
+   "yamaganda": [
+    5,
+    4,
+    3,
+    2,
+    1,
+    7,
+    6
+   ],
+   "gulika": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "index": "Sunday first"
+  }
+ },
+ "vimshottari": {
+  "order": [
+   "Ketu",
+   "Venus",
+   "Sun",
+   "Moon",
+   "Mars",
+   "Rahu",
+   "Jupiter",
+   "Saturn",
+   "Mercury"
+  ],
+  "years": {
+   "Ketu": 7,
+   "Venus": 20,
+   "Sun": 6,
+   "Moon": 10,
+   "Mars": 7,
+   "Rahu": 18,
+   "Jupiter": 16,
+   "Saturn": 19,
+   "Mercury": 17
+  },
+  "levels": [
+   "Maha",
+   "Antar",
+   "Pratyantar",
+   "Sookshma",
+   "Prana"
+  ]
+ },
+ "naturalFriendship": {
+  "note": "[friends, enemies]; the rest neutral (BPHS)",
+  "table": {
+   "Sun": [
+    [
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ],
+    [
+     "Venus",
+     "Saturn"
+    ]
+   ],
+   "Moon": [
+    [
+     "Sun",
+     "Mercury"
+    ],
+    []
+   ],
+   "Mars": [
+    [
+     "Sun",
+     "Moon",
+     "Jupiter"
+    ],
+    [
+     "Mercury"
+    ]
+   ],
+   "Mercury": [
+    [
+     "Sun",
+     "Venus"
+    ],
+    [
+     "Moon"
+    ]
+   ],
+   "Jupiter": [
+    [
+     "Sun",
+     "Moon",
+     "Mars"
+    ],
+    [
+     "Mercury",
+     "Venus"
+    ]
+   ],
+   "Venus": [
+    [
+     "Mercury",
+     "Saturn"
+    ],
+    [
+     "Sun",
+     "Moon"
+    ]
+   ],
+   "Saturn": [
+    [
+     "Mercury",
+     "Venus"
+    ],
+    [
+     "Sun",
+     "Moon",
+     "Mars"
+    ]
+   ]
+  }
+ }
+}

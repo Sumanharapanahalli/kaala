@@ -1,0 +1,27 @@
+# Decisions
+
+Each entry gives what was decided, why, and when. The newest are at the bottom.
+
+1. **One offline HTML file, no backend** (2026-12). It can be saved on a phone, sent to a friend or opened from a folder. iOS can't run a saved HTML file, so iPhones need a hosted link, for example GitHub Pages (see README).
+2. **astronomy-engine with a fitted Lahiri ayanamsha in the app, Swiss Ephemeris only in the reference.** astronomy-engine is small and MIT; Swiss Ephemeris is AGPL and large. A cubic fit matches Swiss Lahiri to under 0.01″. The cost is the Moon's 8″ mean error (see ACCURACY).
+3. **A Python reference as the test oracle, with parity for the five areas.** The app was ported from a Python pipeline that used Swiss Ephemeris. Parity keeps the port honest, so the area arithmetic and rounding stay identical.
+4. **Conventions:** mean node, whole-sign houses, 365.25-day dasha years, unequal Chaldean horas. These are common defaults; the Python reference and docs/JYOTISH.md name the alternatives.
+5. **Behavioural language in the main views; astrology only in the "Why" boxes, Dasha tab and popovers.** The owner wanted assertive, point-wise outcomes, with the reasoning still there for an astrologer to verify.
+6. **Green and red tone palette,** validated for contrast in light and dark, with shared tone bands for every mark.
+7. **Rahu Kalam is scored only when natal Rahu's sign lord is a malefic.** The owner pointed out that Rahu Kalam isn't bad for everyone.
+8. **Feedback and rating features removed** at the owner's request. The Python reference still holds the old rating hooks, unused.
+9. **18 activities on top of the five areas,** sharing the same house activations plus karakas and muhurta rules (2026-12-13).
+10. **Activity calibration across 40 random charts** (mean 50, spread 9). Raw activity scores had formula bias; for example, Talks sat low on every chart. Calibration removes the bias but keeps chart effects, such as a yogakaraka period.
+11. **Panchanga rules affect activities only.** Area scores keep reference parity; muhurta is about timing an activity.
+12. **The Abhijit "not on Wednesday" exception is not applied.** It is uncorroborated across the sources checked.
+13. **Dasha down to Prana, not Deha,** with the precision shown per chart. Birth times rarely support finer levels: one minute of birth time moves dates by days.
+14. **Fuel-gauge dials with tap-to-explain factor bars** (2026-12-13). The owner asked for a gauge per parameter with the icon in the middle. Every explanation adds up.
+15. **One Day timeline:** rising-sign slots with their exact-minute changes nested inside. This replaced two lists that showed the same timeline.
+16. **Lite day plans (same arithmetic, no explanations) and a packed year cache** (2026-12-14). They make the Year view and the finder affordable on phones.
+17. **Finder rules:**
+    - rank by the stretch's mean;
+    - no strained day up to a week, at most one per week beyond;
+    - the departure day decides for travel and starts;
+    - show five stretches that don't overlap, with their rank in the range.
+18. **The repo is agent-first** (2026-12-14): `AGENTS.md`, `llms.txt`, focused docs, generated `docs/rules.json`, privacy guard. The owner wants agents to find what they need by searching.
+19. **MIT for the app and tools.** The shipped app holds only permissive components (MIT, OFL). The AGPL packages are used only by the reference tooling and are not included.

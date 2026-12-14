@@ -1,0 +1,2466 @@
+[
+ {
+  "case": {
+   "date": "2026-12-10",
+   "place": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": "Europe/London"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2026-12-10",
+   "timezone": "Europe/London",
+   "place": "London",
+   "day_average": {
+    "Work": 55,
+    "Money": 55,
+    "Personal": 40,
+    "Health": 60,
+    "Mind": 60
+   },
+   "note": "Strongest today: Health and Mind (60%). Weakest: Personal (40%). Best window for health: 18:29-21:18. Go easy on personal around 10:25-11:39.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 07:54-08:34",
+    "Om Bhraam Bhreem Bhraum Sah Rahave Namah: 108x to ease Rahu, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2026-12-10T05:53:37+00:00",
+     "end": "2026-12-10T08:30:17+00:00",
+     "label": "05:53-08:30",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Creative work, learning",
+     "minutes": 157,
+     "comment": "Creative work, learning: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T08:30:17+00:00",
+     "end": "2026-12-10T10:25:36+00:00",
+     "label": "08:30-10:25",
+     "scores": {
+      "Work": 55,
+      "Money": 50,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 55
+     },
+     "theme": "Chores, fixing problems",
+     "minutes": 115,
+     "comment": "Chores, fixing problems: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T10:25:36+00:00",
+     "end": "2026-12-10T11:39:46+00:00",
+     "label": "10:25-11:39",
+     "scores": {
+      "Work": 45,
+      "Money": 50,
+      "Personal": 30,
+      "Health": 60,
+      "Mind": 55
+     },
+     "theme": "Partners and clients",
+     "minutes": 74,
+     "comment": "Partners and clients: avoid touchy conversations"
+    },
+    {
+     "start": "2026-12-10T11:39:46+00:00",
+     "end": "2026-12-10T12:33:51+00:00",
+     "label": "11:39-12:33",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 50,
+      "Mind": 50
+     },
+     "theme": "Research; avoid risks",
+     "minutes": 54,
+     "comment": "Research; avoid risks: rest, go easy on the body"
+    },
+    {
+     "start": "2026-12-10T12:33:51+00:00",
+     "end": "2026-12-10T13:25:04+00:00",
+     "label": "12:33-13:25",
+     "scores": {
+      "Work": 60,
+      "Money": 60,
+      "Personal": 35,
+      "Health": 60,
+      "Mind": 65
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 51,
+     "comment": "Mentors, planning, faith: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T13:25:04+00:00",
+     "end": "2026-12-10T14:29:05+00:00",
+     "label": "13:25-14:29",
+     "scores": {
+      "Work": 60,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Career spotlight",
+     "minutes": 64,
+     "comment": "Career spotlight: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T14:29:05+00:00",
+     "end": "2026-12-10T16:06:33+00:00",
+     "label": "14:29-16:06",
+     "scores": {
+      "Work": 50,
+      "Money": 40,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Networking and gains",
+     "minutes": 97,
+     "comment": "Networking and gains: hold off on spending"
+    },
+    {
+     "start": "2026-12-10T16:06:33+00:00",
+     "end": "2026-12-10T18:29:51+00:00",
+     "label": "16:06-18:29",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 143,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T18:29:51+00:00",
+     "end": "2026-12-10T21:18:15+00:00",
+     "label": "18:29-21:18",
+     "scores": {
+      "Work": 65,
+      "Money": 60,
+      "Personal": 45,
+      "Health": 70,
+      "Mind": 75
+     },
+     "theme": "Self and health",
+     "minutes": 168,
+     "comment": "Self and health: clear head: plan, study, decide"
+    },
+    {
+     "start": "2026-12-10T21:18:15+00:00",
+     "end": "2026-12-11T00:00:00+00:00",
+     "label": "21:18-00:00",
+     "scores": {
+      "Work": 60,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 60,
+      "Mind": 65
+     },
+     "theme": "Money, family, speech",
+     "minutes": 162,
+     "comment": "Money, family, speech: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Good energy, exercise",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2027-03-28",
+   "place": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": "Europe/London"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2027-03-28",
+   "timezone": "Europe/London",
+   "place": "London",
+   "day_average": {
+    "Work": 50,
+    "Money": 50,
+    "Personal": 40,
+    "Health": 65,
+    "Mind": 75
+   },
+   "note": "Strongest today: Mind (75%). Weakest: Personal (40%). Best window for mind: 06:29-07:20. Go easy on personal around 20:54-23:45.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 12:02-13:06",
+    "Om Praam Preem Praum Sah Shanaishcharaya Namah: 108x to ease Saturn, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2027-03-28T06:29:13+01:00",
+     "end": "2027-03-28T07:20:26+01:00",
+     "label": "06:29-07:20",
+     "scores": {
+      "Work": 55,
+      "Money": 60,
+      "Personal": 45,
+      "Health": 60,
+      "Mind": 85
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 51,
+     "comment": "Mentors, planning, faith: clear head: plan, study, decide"
+    },
+    {
+     "start": "2027-03-28T07:20:26+01:00",
+     "end": "2027-03-28T08:24:26+01:00",
+     "label": "07:20-08:24",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 45,
+      "Health": 60,
+      "Mind": 75
+     },
+     "theme": "Career spotlight",
+     "minutes": 64,
+     "comment": "Career spotlight: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-28T08:24:26+01:00",
+     "end": "2027-03-28T10:01:55+01:00",
+     "label": "08:24-10:01",
+     "scores": {
+      "Work": 50,
+      "Money": 45,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 75
+     },
+     "theme": "Networking and gains",
+     "minutes": 97,
+     "comment": "Networking and gains: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-28T10:01:55+01:00",
+     "end": "2027-03-28T12:25:14+01:00",
+     "label": "10:01-12:25",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 45,
+      "Health": 60,
+      "Mind": 75
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 143,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-28T12:25:14+01:00",
+     "end": "2027-03-28T15:13:38+01:00",
+     "label": "12:25-15:13",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 45,
+      "Health": 70,
+      "Mind": 80
+     },
+     "theme": "Self and health",
+     "minutes": 168,
+     "comment": "Self and health: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-28T15:13:38+01:00",
+     "end": "2027-03-28T18:04:17+01:00",
+     "label": "15:13-18:04",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 75
+     },
+     "theme": "Money, family, speech",
+     "minutes": 171,
+     "comment": "Money, family, speech: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-28T18:04:17+01:00",
+     "end": "2027-03-28T20:54:20+01:00",
+     "label": "18:04-20:54",
+     "scores": {
+      "Work": 50,
+      "Money": 60,
+      "Personal": 40,
+      "Health": 65,
+      "Mind": 70
+     },
+     "theme": "Calls, writing, errands",
+     "minutes": 170,
+     "comment": "Calls, writing, errands: money decisions are fine"
+    },
+    {
+     "start": "2027-03-28T20:54:20+01:00",
+     "end": "2027-03-28T23:45:05+01:00",
+     "label": "20:54-23:45",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 65,
+      "Mind": 55
+     },
+     "theme": "Home and rest",
+     "minutes": 171,
+     "comment": "Home and rest: mood may dip, keep it light"
+    }
+   ],
+   "do": [
+    "Clear head: plan, study, decide",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2027-10-31",
+   "place": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": "Europe/London"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2027-10-31",
+   "timezone": "Europe/London",
+   "place": "London",
+   "day_average": {
+    "Work": 50,
+    "Money": 60,
+    "Personal": 45,
+    "Health": 55,
+    "Mind": 60
+   },
+   "note": "Strongest today: Money and Mind (60%). Weakest: Personal (45%). Best window for money: 17:07-18:44. Go easy on personal around 13:03-14:18.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 10:55-11:43",
+    "Om Bhraam Bhreem Bhraum Sah Rahave Namah: 108x to ease Rahu, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2027-10-31T05:41:09+00:00",
+     "end": "2027-10-31T08:31:54+00:00",
+     "label": "05:41-08:31",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Home and rest",
+     "minutes": 171,
+     "comment": "Home and rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T08:31:54+00:00",
+     "end": "2027-10-31T11:08:34+00:00",
+     "label": "08:31-11:08",
+     "scores": {
+      "Work": 45,
+      "Money": 60,
+      "Personal": 45,
+      "Health": 55,
+      "Mind": 60
+     },
+     "theme": "Creative work, learning",
+     "minutes": 157,
+     "comment": "Creative work, learning: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T11:08:34+00:00",
+     "end": "2027-10-31T13:03:51+00:00",
+     "label": "11:08-13:03",
+     "scores": {
+      "Work": 55,
+      "Money": 60,
+      "Personal": 45,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Chores, fixing problems",
+     "minutes": 115,
+     "comment": "Chores, fixing problems: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T13:03:51+00:00",
+     "end": "2027-10-31T14:18:01+00:00",
+     "label": "13:03-14:18",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 30,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Partners and clients",
+     "minutes": 74,
+     "comment": "Partners and clients: avoid touchy conversations"
+    },
+    {
+     "start": "2027-10-31T14:18:01+00:00",
+     "end": "2027-10-31T15:12:06+00:00",
+     "label": "14:18-15:12",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 45,
+      "Health": 50,
+      "Mind": 50
+     },
+     "theme": "Research; avoid risks",
+     "minutes": 54,
+     "comment": "Research; avoid risks: mood may dip, keep it light"
+    },
+    {
+     "start": "2027-10-31T15:12:06+00:00",
+     "end": "2027-10-31T16:03:19+00:00",
+     "label": "15:12-16:03",
+     "scores": {
+      "Work": 50,
+      "Money": 60,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 65
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 51,
+     "comment": "Mentors, planning, faith: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T16:03:19+00:00",
+     "end": "2027-10-31T17:07:20+00:00",
+     "label": "16:03-17:07",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 55,
+      "Mind": 60
+     },
+     "theme": "Career spotlight",
+     "minutes": 64,
+     "comment": "Career spotlight: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T17:07:20+00:00",
+     "end": "2027-10-31T18:44:50+00:00",
+     "label": "17:07-18:44",
+     "scores": {
+      "Work": 55,
+      "Money": 65,
+      "Personal": 50,
+      "Health": 55,
+      "Mind": 65
+     },
+     "theme": "Networking and gains",
+     "minutes": 98,
+     "comment": "Networking and gains: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T18:44:50+00:00",
+     "end": "2027-10-31T21:08:08+00:00",
+     "label": "18:44-21:08",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 45,
+      "Health": 50,
+      "Mind": 55
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 143,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-10-31T21:08:08+00:00",
+     "end": "2027-10-31T23:56:33+00:00",
+     "label": "21:08-23:56",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 45,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Self and health",
+     "minutes": 168,
+     "comment": "Self and health: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Money decisions are fine",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2026-12-10",
+   "place": "Chennai",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "tz": "Asia/Kolkata"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2026-12-10",
+   "timezone": "Asia/Kolkata",
+   "place": "Chennai",
+   "day_average": {
+    "Work": 55,
+    "Money": 50,
+    "Personal": 35,
+    "Health": 55,
+    "Mind": 55
+   },
+   "note": "Strongest today: Work and Health and Mind (55%). Weakest: Personal (35%). Best window for work: 06:51-08:58. Go easy on personal around 08:58-10:51.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 06:20-07:16",
+    "Om Braam Breem Braum Sah Budhaya Namah: 108x to ease Mercury, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2026-12-10T06:51:37+05:30",
+     "end": "2026-12-10T08:58:41+05:30",
+     "label": "06:51-08:58",
+     "scores": {
+      "Work": 60,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Chores, fixing problems",
+     "minutes": 127,
+     "comment": "Chores, fixing problems: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T08:58:41+05:30",
+     "end": "2026-12-10T10:51:59+05:30",
+     "label": "08:58-10:51",
+     "scores": {
+      "Work": 45,
+      "Money": 50,
+      "Personal": 25,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Partners and clients",
+     "minutes": 113,
+     "comment": "Partners and clients: avoid touchy conversations"
+    },
+    {
+     "start": "2026-12-10T10:51:59+05:30",
+     "end": "2026-12-10T12:33:46+05:30",
+     "label": "10:51-12:33",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 50
+     },
+     "theme": "Research; avoid risks",
+     "minutes": 102,
+     "comment": "Research; avoid risks: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T12:33:46+05:30",
+     "end": "2026-12-10T14:13:29+05:30",
+     "label": "12:33-14:13",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 65
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 100,
+     "comment": "Mentors, planning, faith: clear head: plan, study, decide"
+    },
+    {
+     "start": "2026-12-10T14:13:29+05:30",
+     "end": "2026-12-10T16:01:31+05:30",
+     "label": "14:13-16:01",
+     "scores": {
+      "Work": 60,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Career spotlight",
+     "minutes": 108,
+     "comment": "Career spotlight: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T16:01:31+05:30",
+     "end": "2026-12-10T18:03:48+05:30",
+     "label": "16:01-18:03",
+     "scores": {
+      "Work": 50,
+      "Money": 40,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Networking and gains",
+     "minutes": 122,
+     "comment": "Networking and gains: hold off on spending"
+    },
+    {
+     "start": "2026-12-10T18:03:48+05:30",
+     "end": "2026-12-10T20:15:19+05:30",
+     "label": "18:03-20:15",
+     "scores": {
+      "Work": 50,
+      "Money": 45,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 132,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2026-12-10T20:15:19+05:30",
+     "end": "2026-12-10T22:24:37+05:30",
+     "label": "20:15-22:24",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 65,
+      "Mind": 60
+     },
+     "theme": "Self and health",
+     "minutes": 129,
+     "comment": "Self and health: good energy, exercise"
+    },
+    {
+     "start": "2026-12-10T22:24:37+05:30",
+     "end": "2026-12-11T00:00:00+05:30",
+     "label": "22:24-00:00",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 55
+     },
+     "theme": "Money, family, speech",
+     "minutes": 95,
+     "comment": "Money, family, speech: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Push key work and meetings",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2027-06-21",
+   "place": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2027-06-21",
+   "timezone": "America/New_York",
+   "place": "New York",
+   "day_average": {
+    "Work": 40,
+    "Money": 45,
+    "Personal": 20,
+    "Health": 60,
+    "Mind": 45
+   },
+   "note": "Strongest today: Health (60%). Weakest: Personal (20%). Best window for health: 07:24-09:56. Go easy on personal around 05:06-07:24.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 07:55-09:11",
+    "Om Shraam Shreem Shraum Sah Chandraya Namah: 108x to ease Moon, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2027-06-21T05:06:30-04:00",
+     "end": "2027-06-21T07:24:35-04:00",
+     "label": "05:06-07:24",
+     "scores": {
+      "Work": 35,
+      "Money": 40,
+      "Personal": 15,
+      "Health": 55,
+      "Mind": 40
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 138,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T07:24:35-04:00",
+     "end": "2027-06-21T09:56:35-04:00",
+     "label": "07:24-09:56",
+     "scores": {
+      "Work": 40,
+      "Money": 45,
+      "Personal": 15,
+      "Health": 65,
+      "Mind": 50
+     },
+     "theme": "Self and health",
+     "minutes": 152,
+     "comment": "Self and health: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T09:56:35-04:00",
+     "end": "2027-06-21T12:28:25-04:00",
+     "label": "09:56-12:28",
+     "scores": {
+      "Work": 40,
+      "Money": 45,
+      "Personal": 20,
+      "Health": 55,
+      "Mind": 40
+     },
+     "theme": "Money, family, speech",
+     "minutes": 152,
+     "comment": "Money, family, speech: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T12:28:25-04:00",
+     "end": "2027-06-21T14:59:35-04:00",
+     "label": "12:28-14:59",
+     "scores": {
+      "Work": 35,
+      "Money": 45,
+      "Personal": 20,
+      "Health": 60,
+      "Mind": 40
+     },
+     "theme": "Calls, writing, errands",
+     "minutes": 151,
+     "comment": "Calls, writing, errands: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T14:59:35-04:00",
+     "end": "2027-06-21T17:32:22-04:00",
+     "label": "14:59-17:32",
+     "scores": {
+      "Work": 40,
+      "Money": 45,
+      "Personal": 15,
+      "Health": 60,
+      "Mind": 40
+     },
+     "theme": "Home and rest",
+     "minutes": 153,
+     "comment": "Home and rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T17:32:22-04:00",
+     "end": "2027-06-21T19:58:11-04:00",
+     "label": "17:32-19:58",
+     "scores": {
+      "Work": 45,
+      "Money": 50,
+      "Personal": 30,
+      "Health": 55,
+      "Mind": 50
+     },
+     "theme": "Creative work, learning",
+     "minutes": 146,
+     "comment": "Creative work, learning: good for family and partner time"
+    },
+    {
+     "start": "2027-06-21T19:58:11-04:00",
+     "end": "2027-06-21T21:58:42-04:00",
+     "label": "19:58-21:58",
+     "scores": {
+      "Work": 40,
+      "Money": 40,
+      "Personal": 20,
+      "Health": 55,
+      "Mind": 40
+     },
+     "theme": "Chores, fixing problems",
+     "minutes": 121,
+     "comment": "Chores, fixing problems: steady, routine tasks"
+    },
+    {
+     "start": "2027-06-21T21:58:42-04:00",
+     "end": "2027-06-21T23:29:18-04:00",
+     "label": "21:58-23:29",
+     "scores": {
+      "Work": 35,
+      "Money": 45,
+      "Personal": 20,
+      "Health": 60,
+      "Mind": 50
+     },
+     "theme": "Partners and clients",
+     "minutes": 91,
+     "comment": "Partners and clients: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Good energy, exercise",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2027-01-15",
+   "place": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": "Australia/Sydney"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2027-01-15",
+   "timezone": "Australia/Sydney",
+   "place": "Sydney",
+   "day_average": {
+    "Work": 50,
+    "Money": 55,
+    "Personal": 35,
+    "Health": 60,
+    "Mind": 55
+   },
+   "note": "Strongest today: Health (60%). Weakest: Personal (35%). Best window for health: 20:01-21:39. Go easy on personal around 06:03-08:27.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 10:42-11:53",
+    "Om Bhraam Bhreem Bhraum Sah Rahave Namah: 108x to ease Rahu, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2027-01-15T06:03:04+11:00",
+     "end": "2027-01-15T08:27:56+11:00",
+     "label": "06:03-08:27",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 25,
+      "Health": 60,
+      "Mind": 55
+     },
+     "theme": "Partners and clients",
+     "minutes": 145,
+     "comment": "Partners and clients: avoid touchy conversations"
+    },
+    {
+     "start": "2027-01-15T08:27:56+11:00",
+     "end": "2027-01-15T10:50:59+11:00",
+     "label": "08:27-10:50",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 50
+     },
+     "theme": "Research; avoid risks",
+     "minutes": 143,
+     "comment": "Research; avoid risks: steady, routine tasks"
+    },
+    {
+     "start": "2027-01-15T10:50:59+11:00",
+     "end": "2027-01-15T13:13:11+11:00",
+     "label": "10:50-13:13",
+     "scores": {
+      "Work": 60,
+      "Money": 65,
+      "Personal": 35,
+      "Health": 60,
+      "Mind": 65
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 142,
+     "comment": "Mentors, planning, faith: money decisions are fine"
+    },
+    {
+     "start": "2027-01-15T13:13:11+11:00",
+     "end": "2027-01-15T15:37:54+11:00",
+     "label": "13:13-15:37",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 60,
+      "Mind": 50
+     },
+     "theme": "Career spotlight",
+     "minutes": 145,
+     "comment": "Career spotlight: steady, routine tasks"
+    },
+    {
+     "start": "2027-01-15T15:37:54+11:00",
+     "end": "2027-01-15T17:59:16+11:00",
+     "label": "15:37-17:59",
+     "scores": {
+      "Work": 45,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 60,
+      "Mind": 50
+     },
+     "theme": "Networking and gains",
+     "minutes": 141,
+     "comment": "Networking and gains: steady, routine tasks"
+    },
+    {
+     "start": "2027-01-15T17:59:16+11:00",
+     "end": "2027-01-15T20:01:54+11:00",
+     "label": "17:59-20:01",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 50
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 123,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-01-15T20:01:54+11:00",
+     "end": "2027-01-15T21:39:37+11:00",
+     "label": "20:01-21:39",
+     "scores": {
+      "Work": 55,
+      "Money": 60,
+      "Personal": 40,
+      "Health": 65,
+      "Mind": 55
+     },
+     "theme": "Self and health",
+     "minutes": 98,
+     "comment": "Self and health: steady, routine tasks"
+    },
+    {
+     "start": "2027-01-15T21:39:37+11:00",
+     "end": "2027-01-15T23:01:17+11:00",
+     "label": "21:39-23:01",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 30,
+      "Health": 60,
+      "Mind": 50
+     },
+     "theme": "Money, family, speech",
+     "minutes": 82,
+     "comment": "Money, family, speech: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Good energy, exercise",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ },
+ {
+  "case": {
+   "date": "2027-03-01",
+   "place": "Reykjavik",
+   "lat": 64.1466,
+   "lon": -21.9426,
+   "tz": "Atlantic/Reykjavik"
+  },
+  "plan": {
+   "scoring_version": 1,
+   "date": "2027-03-01",
+   "timezone": "Atlantic/Reykjavik",
+   "place": "Reykjavik",
+   "day_average": {
+    "Work": 50,
+    "Money": 55,
+    "Personal": 30,
+    "Health": 60,
+    "Mind": 65
+   },
+   "note": "Strongest today: Mind (65%). Weakest: Personal (30%). Best window for mind: 08:49-09:01. Go easy on personal around 08:10-08:36.",
+   "mantras": [
+    "Om Graam Greem Graum Sah Gurave Namah: 108x to strengthen Jupiter, your running period lord, best in its hora 10:17-11:08",
+    "Om Bhraam Bhreem Bhraum Sah Rahave Namah: 108x to ease Rahu, the day's main strain"
+   ],
+   "slots": [
+    {
+     "start": "2027-03-01T06:38:24+00:00",
+     "end": "2027-03-01T08:10:24+00:00",
+     "label": "06:38-08:10",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 70
+     },
+     "theme": "Chores, fixing problems",
+     "minutes": 92,
+     "comment": "Chores, fixing problems: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-01T08:10:24+00:00",
+     "end": "2027-03-01T08:36:26+00:00",
+     "label": "08:10-08:36",
+     "scores": {
+      "Work": 40,
+      "Money": 55,
+      "Personal": 25,
+      "Health": 55,
+      "Mind": 70
+     },
+     "theme": "Partners and clients",
+     "minutes": 26,
+     "comment": "Partners and clients: keep work to routine"
+    },
+    {
+     "start": "2027-03-01T08:36:26+00:00",
+     "end": "2027-03-01T08:49:47+00:00",
+     "label": "08:36-08:49",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 40,
+      "Health": 55,
+      "Mind": 70
+     },
+     "theme": "Research; avoid risks",
+     "minutes": 13,
+     "comment": "Research; avoid risks: good for family and partner time"
+    },
+    {
+     "start": "2027-03-01T08:49:47+00:00",
+     "end": "2027-03-01T09:01:52+00:00",
+     "label": "08:49-09:01",
+     "scores": {
+      "Work": 50,
+      "Money": 60,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 80
+     },
+     "theme": "Mentors, planning, faith",
+     "minutes": 12,
+     "comment": "Mentors, planning, faith: clear head: plan, study, decide"
+    },
+    {
+     "start": "2027-03-01T09:01:52+00:00",
+     "end": "2027-03-01T09:20:29+00:00",
+     "label": "09:01-09:20",
+     "scores": {
+      "Work": 55,
+      "Money": 60,
+      "Personal": 40,
+      "Health": 60,
+      "Mind": 75
+     },
+     "theme": "Career spotlight",
+     "minutes": 19,
+     "comment": "Career spotlight: clear head: plan, study, decide"
+    },
+    {
+     "start": "2027-03-01T09:20:29+00:00",
+     "end": "2027-03-01T10:15:32+00:00",
+     "label": "09:20-10:15",
+     "scores": {
+      "Work": 45,
+      "Money": 55,
+      "Personal": 30,
+      "Health": 55,
+      "Mind": 75
+     },
+     "theme": "Networking and gains",
+     "minutes": 55,
+     "comment": "Networking and gains: clear head: plan, study, decide"
+    },
+    {
+     "start": "2027-03-01T10:15:32+00:00",
+     "end": "2027-03-01T13:02:08+00:00",
+     "label": "10:15-13:02",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 35,
+      "Health": 55,
+      "Mind": 60
+     },
+     "theme": "Quiet solo work, rest",
+     "minutes": 167,
+     "comment": "Quiet solo work, rest: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-01T13:02:08+00:00",
+     "end": "2027-03-01T16:38:42+00:00",
+     "label": "13:02-16:38",
+     "scores": {
+      "Work": 50,
+      "Money": 50,
+      "Personal": 30,
+      "Health": 65,
+      "Mind": 60
+     },
+     "theme": "Self and health",
+     "minutes": 217,
+     "comment": "Self and health: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-01T16:38:42+00:00",
+     "end": "2027-03-01T20:10:05+00:00",
+     "label": "16:38-20:10",
+     "scores": {
+      "Work": 55,
+      "Money": 55,
+      "Personal": 30,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Money, family, speech",
+     "minutes": 211,
+     "comment": "Money, family, speech: steady, routine tasks"
+    },
+    {
+     "start": "2027-03-01T20:10:05+00:00",
+     "end": "2027-03-01T23:39:15+00:00",
+     "label": "20:10-23:39",
+     "scores": {
+      "Work": 50,
+      "Money": 55,
+      "Personal": 30,
+      "Health": 60,
+      "Mind": 60
+     },
+     "theme": "Calls, writing, errands",
+     "minutes": 209,
+     "comment": "Calls, writing, errands: steady, routine tasks"
+    }
+   ],
+   "do": [
+    "Clear head: plan, study, decide",
+    "Avoid touchy conversations"
+   ]
+  },
+  "natal_points": {
+   "Sun": {
+    "longitude": 60.0839,
+    "rashi": "Mithuna",
+    "degree": 0.0839,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "nakshatra_lord": "Mars",
+    "navamsa": "Tula",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Moon": {
+    "longitude": 317.1964,
+    "rashi": "Kumbha",
+    "degree": 17.1964,
+    "nakshatra": "Shatabhisha",
+    "pada": 4,
+    "nakshatra_lord": "Rahu",
+    "navamsa": "Meena",
+    "house": 8,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mars": {
+    "longitude": 347.0743,
+    "rashi": "Meena",
+    "degree": 17.0743,
+    "nakshatra": "Revati",
+    "pada": 1,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Dhanu",
+    "house": 9,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Mercury": {
+    "longitude": 41.394,
+    "rashi": "Vrishabha",
+    "degree": 11.394,
+    "nakshatra": "Rohini",
+    "pada": 1,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Mesha",
+    "house": 11,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Jupiter": {
+    "longitude": 82.09,
+    "rashi": "Mithuna",
+    "degree": 22.09,
+    "nakshatra": "Punarvasu",
+    "pada": 1,
+    "nakshatra_lord": "Jupiter",
+    "navamsa": "Mesha",
+    "house": 12,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Venus": {
+    "longitude": 24.6584,
+    "rashi": "Mesha",
+    "degree": 24.6584,
+    "nakshatra": "Bharani",
+    "pada": 4,
+    "nakshatra_lord": "Venus",
+    "navamsa": "Vrischika",
+    "house": 10,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   },
+   "Saturn": {
+    "longitude": 270.3241,
+    "rashi": "Makara",
+    "degree": 0.3241,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 2,
+    "nakshatra_lord": "Sun",
+    "navamsa": "Makara",
+    "house": 7,
+    "dignity": "own",
+    "retrograde": true,
+    "combust": false
+   },
+   "Rahu": {
+    "longitude": 285.9883,
+    "rashi": "Makara",
+    "degree": 15.9883,
+    "nakshatra": "Shravana",
+    "pada": 2,
+    "nakshatra_lord": "Moon",
+    "navamsa": "Vrishabha",
+    "house": 7,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Ketu": {
+    "longitude": 105.9883,
+    "rashi": "Karka",
+    "degree": 15.9883,
+    "nakshatra": "Pushya",
+    "pada": 4,
+    "nakshatra_lord": "Saturn",
+    "navamsa": "Vrischika",
+    "house": 1,
+    "dignity": "",
+    "retrograde": true,
+    "combust": false
+   },
+   "Lagna": {
+    "longitude": 111.1748,
+    "rashi": "Karka",
+    "degree": 21.1748,
+    "nakshatra": "Ashlesha",
+    "pada": 2,
+    "nakshatra_lord": "Mercury",
+    "navamsa": "Makara",
+    "house": 1,
+    "dignity": "",
+    "retrograde": false,
+    "combust": false
+   }
+  },
+  "mahadashas": [
+   {
+    "lord": "Rahu",
+    "start": "1976-03-28",
+    "end": "1994-03-28"
+   },
+   {
+    "lord": "Jupiter",
+    "start": "1994-03-28",
+    "end": "2010-03-28"
+   },
+   {
+    "lord": "Saturn",
+    "start": "2010-03-28",
+    "end": "2029-03-28"
+   },
+   {
+    "lord": "Mercury",
+    "start": "2029-03-28",
+    "end": "2046-03-28"
+   },
+   {
+    "lord": "Ketu",
+    "start": "2046-03-28",
+    "end": "2053-03-28"
+   },
+   {
+    "lord": "Venus",
+    "start": "2053-03-28",
+    "end": "2073-03-28"
+   },
+   {
+    "lord": "Sun",
+    "start": "2073-03-28",
+    "end": "2079-03-29"
+   },
+   {
+    "lord": "Moon",
+    "start": "2079-03-29",
+    "end": "2089-03-28"
+   },
+   {
+    "lord": "Mars",
+    "start": "2089-03-28",
+    "end": "2096-03-28"
+   },
+   {
+    "lord": "Rahu",
+    "start": "2096-03-28",
+    "end": "2114-03-29"
+   }
+  ]
+ }
+]

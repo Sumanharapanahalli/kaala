@@ -1,0 +1,46 @@
+# Kaala
+
+> Kaala is a single-file, offline Vedic astrology (Jyotish) day planner.
+> - It reads a birth chart: sidereal Lahiri, whole-sign houses, Vimshottari dashas.
+> - It scores five life areas and 18 activities for every slot of every day.
+> - It explains each score in points, and adds the Panchanga, a year view, a best-time finder and a five-level dasha explorer.
+> - The app is plain JavaScript with no dependencies beyond astronomy-engine. A Python reference built on Swiss Ephemeris provides the test oracle.
+
+Key facts:
+- Everything runs on the user's device. The repo must never contain a real person's birth details; tests use the fictional chart in test/sample.js.
+- The five life-area scores keep parity with the Python reference.
+- Activity scores are calibrated to mean 50 and spread 9 across 40 random charts. Explanations add up exactly.
+- Positions match Swiss Ephemeris within 13″ for the planets and 45″ for the Moon (mean 8″). Dasha dates depend on the natal Moon and on the birth time.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): commands, the rules that must hold, where to change what, definition of done
+- [README.md](README.md): what the app does, how to use and share it
+
+## Docs
+
+- [Architecture](docs/ARCHITECTURE.md): files, data flow from birth chart to day plan, function map of engine.js and ui.js, storage, performance
+- [Scoring](docs/SCORING.md): every score source with its formula, muhurta and Panchanga rules, calibration, rounding, display thresholds, finder ranking
+- [Rules (JSON)](docs/rules.json): every table and weight, generated from the engine
+- [Jyotish](docs/JYOTISH.md): terms and conventions (ayanamsha, houses, dashas, gochara, Ashtakavarga, tara, Panchanga, day frame), with sources
+- [Accuracy](docs/ACCURACY.md): measured agreement with Swiss Ephemeris and the Python reference, the birth-time sensitivity, known gaps
+- [Testing](docs/TESTING.md): each test, the sample chart, reference data, calibration
+- [Privacy](docs/PRIVACY.md): on-device storage, the shareable and personal builds, keeping personal details out of git
+- [Decisions](docs/DECISIONS.md): why the app works the way it does
+
+## Source
+
+- [src/engine.js](src/engine.js): all astronomy and astrology as `JE` (natalChart, dayPlan, dashas, Panchanga, transits); no DOM; also loads in Node
+- [src/ui.js](src/ui.js): all views (Now, Day, Week, Month, Year, Dasha, Settings), dials, explanations, chant mode, reminders, year cache
+- [src/style.css](src/style.css): styles and the green/red tone palette for light and dark
+- [src/index.html](src/index.html): the single-file template
+- [src/cities.js](src/cities.js): the city list for place search
+- [tools/build.py](tools/build.py): builds dist/kaala.html, plus a personal copy from the git-ignored personal.json
+- [tools/calibrate.js](tools/calibrate.js): measures and checks the activity calibration
+- [tools/export_rules.js](tools/export_rules.js): writes docs/rules.json
+
+## Optional
+
+- [reference/README.md](reference/README.md): the Python reference (Swiss Ephemeris) that generates the test data
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): astronomy-engine (MIT), Tiro Devanagari Sanskrit (OFL), and the AGPL tools the reference uses
+- [test/run_all.sh](test/run_all.sh): every check in one command
