@@ -31,7 +31,7 @@ Key facts:
 ## Source
 
 - [src/engine.js](src/engine.js): all astronomy and astrology as `JE` (natalChart, dayPlan, dashas, Panchanga, transits); no DOM; also loads in Node
-- [src/vedic.js](src/vedic.js): the Chart page's Jyotish extras as `JV`: the 16 divisional charts, birth-time margins, Ashta Koota; display only
+- [src/vedic.js](src/vedic.js): the Chart page's Jyotish extras as `JV`: the 16 divisional charts, birth-time margins, Ashta Koota, yogas and doshas; display only
 - [src/ui.js](src/ui.js): all views (Now, Day, Week, Month, Year, Chart, Settings), dials, explanations, chant mode, reminders, year cache
 - [src/style.css](src/style.css): styles and the green/red tone palette for light and dark
 - [src/index.html](src/index.html): the single-file template

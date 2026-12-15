@@ -37,6 +37,8 @@ function rules() {
     divisionalCharts: { rules: 'Parashari (BPHS), table in docs/JYOTISH.md; code src/vedic.js varga()', charts: JV.VARGAS.map(([n, name, readFor]) => ({ n, name, readFor })) },
     ashtaKoota: { rules: 'North Indian Guna Milan; variants and differences from PyJHora in docs/JYOTISH.md; code src/vedic.js ashtaKoota()',
       kootas: JV.KOOTAS.map(([key, name, max, readFor]) => ({ key, name, max, readFor })), tables: JV.KOOTA_TABLES },
+    yogasAndDoshas: { rules: 'XALEN\'s set by whole signs; notes and PyJHora differences in docs/JYOTISH.md; code src/vedic.js yogas()',
+      list: JV.yogas({ points: Object.fromEntries(JV.POINTS.map(g => [g, { lon: 0, sign: 0 }])) }).map(({ key, name, kind, rule }) => ({ key, name: key === 'kala_sarpa' ? 'Kaal Sarp or Kaal Amrit' : name, kind, rule })) },
   };
 }
 module.exports = { rules, file: path.join(__dirname, '..', 'docs', 'rules.json') };

@@ -438,6 +438,7 @@ button.chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .vtbl .av-good { background: color-mix(in srgb, var(--f2) 28%, transparent); }
 .vtbl .av-weak { background: color-mix(in srgb, var(--s2) 22%, transparent); }
 .vtbl tr.sav th, .vtbl tr.sav td { font-weight: 700; border-top: 2px solid var(--line); }
+.pts .note { color: var(--ink-2); }
 .kbars li { grid-template-columns: minmax(0, 1.2fr) 1fr 44px; }
 .kbars .kb { position: relative; height: 8px; border-radius: 4px; background: var(--track); }
 .kbars .kb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--tone); }

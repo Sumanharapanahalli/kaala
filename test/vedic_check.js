@@ -54,6 +54,34 @@ for (const [bn, bp, gn, gp, ...v] of kref.rows) {
 console.log(`Ashta Koota vs PyJHora over ${kref.rows.length} pairs: ${KEYS.map(k => `${k} ${kdiff[k] ? `${kdiff[k]} documented differences` : 'identical'}`).join(', ')}`);
 unexplained.slice(0, 8).forEach(u => fails.push(u));
 // eclipses: date (UTC) and kind, from the published catalogues
+// yogas and doshas against PyJHora (black box) over 1000 random charts; its stricter readings are pinned exactly, never "may differ"
+const yref = require('./ref_yogas.json'), ycol = n => yref.names.indexOf(n), ydiff = {};
+const SAME = ['ruchaka', 'bhadra', 'hamsa', 'maalavya', 'sasa', 'budha_aaditya', 'chandra_mangala', 'kala_sarpa', 'guru_chandala', 'shrapit'];
+const LORD = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
+const yh = (a, b) => ((a - b + 12) % 12) + 1;
+for (const [lons] of [[[0, 100.2, 0, 100.4, 200, 300, 100.9, 50, 10, 190]], [[0, 0, 0, 359.6, 200, 0.3, 120, 50, 10, 190]]]) { // planetary war, across 0° too
+  const war = JV.yogas({ points: Object.fromEntries(JV.POINTS.map((g, i) => [g, { lon: lons[i], sign: Math.floor(lons[i] / 30) }])) }).find(x => x.key === 'graha_yuddha');
+  if (!war.present || war.notes.length !== 1) fails.push(`graha yuddha missed for ${lons}: ${war.notes}`);
+}
+for (const [lons, out] of yref.rows) {
+  const s = lons.map(l => Math.floor(l / 30)), [L, Sun, Moon, , , Jup, , , Rahu, Ketu] = s, at = g => s[JV.POINTS.indexOf(g)];
+  const ys = Object.fromEntries(JV.yogas({ points: Object.fromEntries(JV.POINTS.map((g, i) => [g, { lon: lons[i], sign: s[i] }])) }).map(x => [x.key, x]));
+  const check = (key, theirs, expected, why, ours = expected) => { if (theirs !== expected) fails.push(`${key} ${JSON.stringify(s)}: PyJHora ${theirs}, expected ${expected} (${why})`); else if (theirs !== ours) ydiff[key] = (ydiff[key] || 0) + 1; };
+  for (const k of SAME) check(k, out[ycol(k)], ys[k].present, 'same rule');
+  [['manglik_lagna', 'lagna'], ['manglik_moon', 'Moon'], ['manglik_venus', 'Venus']].forEach(([k, l]) => check('manglik', out[ycol(k)], ys.manglik.from.includes(l), `from the ${l}`));
+  // Gaja Kesari: PyJHora applies the stricter reading (not debilitated, enemy sign or combust), judging combustion by sharing the Sun's sign
+  check('gaja_kesari', out[ycol('gaja_kesari')], ys.gaja_kesari.present && Jup !== 9 && ![1, 2, 5, 6].includes(Jup) && Jup !== Sun, 'stricter reading', ys.gaja_kesari.present);
+  // Kemadruma: PyJHora also counts the nodes beside the Moon, and cancels for any graha with the Moon or Sun..Ketu in a kendra from the lagna
+  const others = ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
+  check('kemadruma', out[ycol('kemadruma')], ys.kemadruma.present && ![Rahu, Ketu].some(x => [2, 12].includes(yh(x, Moon))) && !others.some(g => at(g) === Moon)
+    && !['Sun', ...others].some(g => [1, 4, 7, 10].includes(yh(at(g), L))), 'PyJHora cancellations', ys.kemadruma.present);
+  // Viparita: PyJHora counts only the lord in its own house; for Scorpio and Aquarius it may take Ketu or Rahu as the lord
+  for (const [k, n] of [['harsha', 6], ['sarala', 8], ['vimala', 12]]) {
+    const sign = (L + n - 1) % 12, own = at(LORD[sign]) === sign, theirs = out[ycol(k)];
+    check(k, theirs, [7, 10].includes(sign) && own ? theirs : ys[k].present && own, 'own house only', ys[k].present);
+  }
+}
+console.log(`yogas and doshas vs PyJHora over ${yref.rows.length} charts: ${SAME.join(', ')} and Manglik (3 references) identical; documented stricter readings in PyJHora: ${Object.entries(ydiff).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

@@ -125,7 +125,47 @@
       s.gana === 0 && 'Gana dosha'].filter(Boolean);
     return { scores: s, total, doshas, info: { boy: { animal: ANIMALS[YONI_OF[bn]], gana: GANA[bn], nadi: NADI[bn], sign: bs }, girl: { animal: ANIMALS[YONI_OF[gn]], gana: GANA[gn], nadi: NADI[gn], sign: gs } } };
   }
+  // ---- named yogas and doshas: XALEN's set, by whole signs, each with the rule used; qualifiers and cancellations are notes, never applied
+  const OWN = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+  const EXALT = { Sun: 0, Moon: 1, Mars: 9, Mercury: 5, Jupiter: 3, Venus: 11, Saturn: 6 };
+  const FIVE = ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'], SEVEN = ['Sun', 'Moon', ...FIVE];
+  const SARP_TYPE = ['Anant', 'Kulik', 'Vasuki', 'Shankhpal', 'Padma', 'Mahapadma', 'Takshak', 'Karkotak', 'Shankhachud', 'Ghatak', 'Vishdhar', 'Sheshnag'];
+  const H = (x, from) => ((x - from + 12) % 12) + 1;
+  function yogas(N) { // N.points[g]: { lon, sign, combust? }. Returns [{ key, name, kind, present, rule, notes, from? }]
+    const p = N.points, sg = Object.fromEntries(POINTS.map(g => [g, p[g].sign])), hs = (g, from = 'Lagna') => H(sg[g], sg[from]);
+    const kendra = h => [1, 4, 7, 10].includes(h), lord = n => SIGN_LORD[(sg.Lagna + n - 1) % 12], list = a => a.join(', ');
+    const y = (key, name, kind, present, rule, notes = []) => ({ key, name, kind, present, rule, notes: present ? notes.filter(Boolean) : [] });
+    const mahapurusha = (g, name, key) => y(key, `${name} (Mahapurusha)`, 'yoga', (OWN[g].includes(sg[g]) || EXALT[g] === sg[g]) && kendra(hs(g)), `${g} in its own or exaltation sign in a kendra from the lagna`);
+    const jupWeak = [sg.Jupiter === (EXALT.Jupiter + 6) % 12 && 'debilitated', FRIEND.Jupiter[1].includes(SIGN_LORD[sg.Jupiter]) && "in an enemy's sign", p.Jupiter.combust && 'combust'].filter(Boolean);
+    const kendraPlanets = ['Sun', ...FIVE].filter(g => kendra(hs(g)) || kendra(hs(g, 'Moon')));
+    const vip = (n, name, key) => y(key, `${name} (Viparita Raja)`, 'yoga', [6, 8, 12].includes(hs(lord(n))), `the ${n}th lord (${lord(n)}) in the 6th, 8th or 12th`);
+    const war = [];
+    FIVE.forEach((a, i) => FIVE.slice(i + 1).forEach(b => { const d = Math.abs(p[a].lon - p[b].lon) % 360, s = Math.min(d, 360 - d); if (s <= 1) war.push(`${a} and ${b} ${s.toFixed(2)}° apart`); }));
+    const mangFrom = [['Lagna', 'lagna'], ['Moon', 'Moon'], ['Venus', 'Venus']].filter(([g]) => [1, 2, 4, 7, 8, 12].includes(hs('Mars', g))).map(([, l]) => l);
+    const marsNak = Math.floor((p.Mars.lon % 360) * 27 / 360);
+    const mangCancel = [OWN.Mars.includes(sg.Mars) && 'Mars in its own sign', sg.Mars === EXALT.Mars && 'Mars exalted', [5, 7, 9].includes(hs('Mars', 'Jupiter')) && 'Jupiter aspects Mars',
+      [4, 13, 22].includes(marsNak) && 'Mars in Mrigashira, Chitra or Dhanishta'].filter(Boolean);
+    const fromRahu = SEVEN.map(g => hs(g, 'Rahu')), sarp = fromRahu.every(h => h <= 7), amrit = !sarp && fromRahu.every(h => h >= 7 || h === 1);
+    return [
+      mahapurusha('Mars', 'Ruchaka', 'ruchaka'), mahapurusha('Mercury', 'Bhadra', 'bhadra'), mahapurusha('Jupiter', 'Hamsa', 'hamsa'),
+      mahapurusha('Venus', 'Malavya', 'maalavya'), mahapurusha('Saturn', 'Sasa', 'sasa'),
+      y('gaja_kesari', 'Gaja Kesari', 'yoga', kendra(hs('Jupiter', 'Moon')), 'Jupiter in a kendra from the Moon',
+        [jupWeak.length ? `weaker: Jupiter ${list(jupWeak)}` : 'Jupiter is not debilitated, in an enemy\'s sign or combust (the stricter reading also holds)']),
+      y('budha_aaditya', 'Budha-Aditya', 'yoga', sg.Sun === sg.Mercury, 'Sun and Mercury in the same sign', [p.Mercury.combust && 'weaker: Mercury combust']),
+      y('chandra_mangala', 'Chandra-Mangala', 'yoga', sg.Moon === sg.Mars, 'Moon and Mars in the same sign'),
+      vip(6, 'Harsha', 'harsha'), vip(8, 'Sarala', 'sarala'), vip(12, 'Vimala', 'vimala'),
+      y('kemadruma', 'Kemadruma', 'dosha', FIVE.every(g => ![2, 12].includes(hs(g, 'Moon'))), 'no planet (Mars to Saturn) 2nd or 12th from the Moon',
+        [kendraPlanets.length ? `often taken as cancelled: ${list(kendraPlanets)} in a kendra from the lagna or the Moon` : 'no planet in a kendra from the lagna or the Moon to cancel it']),
+      { ...y('manglik', 'Manglik (Mangal dosha)', 'dosha', mangFrom.length > 0, 'Mars in the 1st, 2nd, 4th, 7th, 8th or 12th from the lagna, the Moon or Venus',
+        [`counted from the ${list(mangFrom)}`, mangCancel.length && `cancellations often cited: ${list(mangCancel)}`]), from: mangFrom },
+      y('kala_sarpa', amrit ? 'Kaal Amrit' : 'Kaal Sarp', 'dosha', sarp || amrit, 'all seven planets on one side of the Rahu-Ketu axis',
+        [`${SARP_TYPE[hs('Rahu') - 1]} type (Rahu in the ${hs('Rahu')}${['st', 'nd', 'rd'][hs('Rahu') - 1] || 'th'} house)`, SEVEN.some(g => sg[g] === sg.Rahu || sg[g] === sg.Ketu) && 'partial: a planet shares a sign with Rahu or Ketu']),
+      y('guru_chandala', 'Guru Chandala', 'dosha', sg.Jupiter === sg.Rahu || sg.Jupiter === sg.Ketu, 'Jupiter with Rahu or Ketu'),
+      y('shrapit', 'Shrapit', 'dosha', sg.Saturn === sg.Rahu, 'Saturn with Rahu'),
+      y('graha_yuddha', 'Graha Yuddha (planetary war)', 'dosha', war.length > 0, 'two of Mars to Saturn within 1° of longitude', war),
+    ];
+  }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas };
 });

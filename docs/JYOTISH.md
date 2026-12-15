@@ -116,10 +116,33 @@ North Indian Guna Milan, 36 points, from the two Moons' nakshatra and pada. Role
 
 XALEN's own Ashta Koota calls itself an approximation (Varna by nakshatra, simplified Vashya, all-or-nothing Tara), so it is not used as a reference here.
 
+## Yogas and doshas (Chart page)
+
+The set is XALEN's (its `yoga.rs` and `dosha.rs`), plus three that need no judgement (Chandra-Mangala, Guru Chandala, Shrapit). Houses are whole signs from the lagna. The plain rule decides whether a yoga is present; stricter readings and cancellations are shown as notes and never applied. `test/vedic_check.js` compares every rule with PyJHora (black box) on 1,000 random charts (`test/ref_yogas.json`); where PyJHora reads a yoga more strictly, its exact rule is pinned there.
+
+| Name | Present when | Notes shown | Against PyJHora |
+|---|---|---|---|
+| Ruchaka, Bhadra, Hamsa, Malavya, Sasa (Pancha Mahapurusha) | Mars, Mercury, Jupiter, Venus or Saturn in its own or exaltation sign, in a kendra from the lagna | | identical |
+| Gaja Kesari | Jupiter in a kendra from the Moon (XALEN's rule) | weaker when Jupiter is debilitated, in an enemy's sign (Mercury's or Venus's) or combust, the stricter reading many texts give | PyJHora applies the stricter reading, judging combustion by Jupiter sharing the Sun's sign; exact with that (149 charts differ from the plain rule) |
+| Budha-Aditya | the Sun and Mercury in the same sign | weaker when Mercury is combust | identical |
+| Chandra-Mangala | the Moon and Mars in the same sign | | identical |
+| Harsha, Sarala, Vimala (Viparita Raja) | the 6th, 8th or 12th lord in the 6th, 8th or 12th | | PyJHora counts only the lord in its own house, and for Scorpio or Aquarius may take Ketu or Rahu as the lord; XALEN counts only the other two houses. Kaala keeps the inclusive reading. |
+| Kemadruma | no planet (Mars to Saturn) 2nd or 12th from the Moon (XALEN's rule) | the planets (Sun, Mars to Saturn) in a kendra from the lagna or the Moon, often taken as cancelling it | PyJHora also counts Rahu and Ketu beside the Moon, and cancels it for any graha with the Moon or for the Sun, Mars to Saturn, Rahu or Ketu in a kendra from the lagna; exact with those (392 charts differ) |
+| Manglik (Mangal dosha) | Mars in the 1st, 2nd, 4th, 7th, 8th or 12th from the lagna, the Moon or Venus. The 2nd is included as in South Indian usage; some texts leave it out. | which of the three it counts from; the cancellations XALEN lists: Mars in its own sign or exalted, Jupiter aspecting Mars (Mars 5th, 7th or 9th from Jupiter), Mars in Mrigashira, Chitra or Dhanishta | identical from each of the three (PyJHora's exceptions off) |
+| Kaal Sarp or Kaal Amrit | all seven planets between Rahu and Ketu: Kaal Sarp counting forward from Rahu, Kaal Amrit forward from Ketu | the type by Rahu's house (Anant, Kulik, Vasuki, Shankhpal, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag); partial when a planet shares a sign with a node | identical (PyJHora does not name the direction) |
+| Guru Chandala | Jupiter with Rahu or Ketu | | identical |
+| Shrapit | Saturn with Rahu | | identical |
+| Graha Yuddha (planetary war) | two of Mars to Saturn within 1° of longitude | the pair and the gap. The winner depends on brightness and latitude at the time and is not judged. | not in PyJHora's checked set; synthetic charts, including across 0° |
+
+Combustion itself (XALEN's orbs, narrower for retrograde Mercury and Venus) was already in the engine and shows in the chart table.
+
+Left out:
+- **Pitra dosha.** XALEN's triggers (the Sun with Saturn in the 9th, Rahu or Saturn in the 9th, the 9th lord debilitated) and PyJHora's agree on 243 of 1,000 charts, and PyJHora finds one in most charts. There is no settled definition to check against.
+- **Sunapha, Anapha, Durudhura, Vesi, Vasi, Ubhayachari, Adhi and Amala.** They are not in XALEN's set, and PyJHora reads each differently from the textbook rule.
+
 ## Not implemented (yet)
 
 These are the next Chart-page batches, each to be checked against an independent implementation:
-- Yogas and doshas (Mangal or Kuja dosha, Kaal Sarp and others).
 - Shadbala.
 - Jaimini chara karakas, arudhas and Chara dasha.
 - KP star and sub lords with Placidus cusps.
@@ -128,8 +151,7 @@ These are the next Chart-page batches, each to be checked against an independent
 Also not implemented:
 - Prashna (horary): it reads the chart of the moment a question is asked, so it would be a separate mode.
 - Durmuhurta, Varjyam and Amrit Kalam: their tables vary between sources.
-- Shadbala and Vimshopaka.
-- Divisional charts beyond D9.
+- Vimshopaka.
 - Yogini or Chara dashas as cross-checks.
 - Birth-time rectification: best done from dated life events against dasha periods; not in the app.
 

@@ -2680,5 +2680,112 @@
    ],
    "varnaRank": "water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl"
   }
+ },
+ "yogasAndDoshas": {
+  "rules": "XALEN's set by whole signs; notes and PyJHora differences in docs/JYOTISH.md; code src/vedic.js yogas()",
+  "list": [
+   {
+    "key": "ruchaka",
+    "name": "Ruchaka (Mahapurusha)",
+    "kind": "yoga",
+    "rule": "Mars in its own or exaltation sign in a kendra from the lagna"
+   },
+   {
+    "key": "bhadra",
+    "name": "Bhadra (Mahapurusha)",
+    "kind": "yoga",
+    "rule": "Mercury in its own or exaltation sign in a kendra from the lagna"
+   },
+   {
+    "key": "hamsa",
+    "name": "Hamsa (Mahapurusha)",
+    "kind": "yoga",
+    "rule": "Jupiter in its own or exaltation sign in a kendra from the lagna"
+   },
+   {
+    "key": "maalavya",
+    "name": "Malavya (Mahapurusha)",
+    "kind": "yoga",
+    "rule": "Venus in its own or exaltation sign in a kendra from the lagna"
+   },
+   {
+    "key": "sasa",
+    "name": "Sasa (Mahapurusha)",
+    "kind": "yoga",
+    "rule": "Saturn in its own or exaltation sign in a kendra from the lagna"
+   },
+   {
+    "key": "gaja_kesari",
+    "name": "Gaja Kesari",
+    "kind": "yoga",
+    "rule": "Jupiter in a kendra from the Moon"
+   },
+   {
+    "key": "budha_aaditya",
+    "name": "Budha-Aditya",
+    "kind": "yoga",
+    "rule": "Sun and Mercury in the same sign"
+   },
+   {
+    "key": "chandra_mangala",
+    "name": "Chandra-Mangala",
+    "kind": "yoga",
+    "rule": "Moon and Mars in the same sign"
+   },
+   {
+    "key": "harsha",
+    "name": "Harsha (Viparita Raja)",
+    "kind": "yoga",
+    "rule": "the 6th lord (Mercury) in the 6th, 8th or 12th"
+   },
+   {
+    "key": "sarala",
+    "name": "Sarala (Viparita Raja)",
+    "kind": "yoga",
+    "rule": "the 8th lord (Mars) in the 6th, 8th or 12th"
+   },
+   {
+    "key": "vimala",
+    "name": "Vimala (Viparita Raja)",
+    "kind": "yoga",
+    "rule": "the 12th lord (Jupiter) in the 6th, 8th or 12th"
+   },
+   {
+    "key": "kemadruma",
+    "name": "Kemadruma",
+    "kind": "dosha",
+    "rule": "no planet (Mars to Saturn) 2nd or 12th from the Moon"
+   },
+   {
+    "key": "manglik",
+    "name": "Manglik (Mangal dosha)",
+    "kind": "dosha",
+    "rule": "Mars in the 1st, 2nd, 4th, 7th, 8th or 12th from the lagna, the Moon or Venus"
+   },
+   {
+    "key": "kala_sarpa",
+    "name": "Kaal Sarp or Kaal Amrit",
+    "kind": "dosha",
+    "rule": "all seven planets on one side of the Rahu-Ketu axis"
+   },
+   {
+    "key": "guru_chandala",
+    "name": "Guru Chandala",
+    "kind": "dosha",
+    "rule": "Jupiter with Rahu or Ketu"
+   },
+   {
+    "key": "shrapit",
+    "name": "Shrapit",
+    "kind": "dosha",
+    "rule": "Saturn with Rahu"
+   },
+   {
+    "key": "graha_yuddha",
+    "name": "Graha Yuddha (planetary war)",
+    "kind": "dosha",
+    "rule": "two of Mars to Saturn within 1° of longitude"
+   }
+  ]
  }
 }
