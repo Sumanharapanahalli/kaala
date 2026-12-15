@@ -901,7 +901,8 @@
       <p class="hint">The year starts <b>${esc(fmtDT(v.ms))}</b>, when the Sun returns to its birth position (sidereal).</p>
       ${chartView(pos, v.points.Lagna.sign, { title: `Year ${by + age}`, sub: 'cast for where you live now', tint: new Set([v.muntha]) })}
       <ul class="pts"><li><b>Year lagna:</b> ${JE.RASHI_NAME[v.points.Lagna.sign]}.</li>
-        <li><b>Muntha</b> (tinted): ${JE.RASHI_NAME[v.muntha]}, the ${ordn(v.munthaHouse)} house of the year chart. Its lord ${v.munthaLord} is in the ${ordn(lordHouse)}.</li></ul>
+        <li><b>Muntha</b> (tinted): ${JE.RASHI_NAME[v.muntha]}, the ${ordn(v.munthaHouse)} house of the year chart. Its lord ${v.munthaLord} is in the ${ordn(lordHouse)}.</li>
+        <li><b>Sudarshana chakra:</b> this year wakes the ${ordn((age % 12) + 1)} house from the lagna, the Moon and the Sun: ${['Lagna', 'Moon', 'Sun'].map(g => JE.RASHI_NAME[(N.points[g].sign + age) % 12]).join(', ')}${new Set(['Lagna', 'Moon', 'Sun'].map(g => (N.points[g].sign + age) % 12)).size < 3 ? '; a sign woken twice makes the year stronger for it' : ''}.</li></ul>
       <p class="hint">The Muntha starts in the birth lagna and moves one sign a year. The year lord, chosen from five office-bearers by Tajaka strength, and the Tajaka yogas are not computed. The return time is checked against an independent implementation.</p></div>`;
   }
   function matchCard(N) { // Ashta Koota: your Moon with a partner's nakshatra and pada (kept on this device only)

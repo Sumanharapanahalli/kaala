@@ -185,6 +185,7 @@ The Tajaka year chart (Tajaka Neelakanthi).
   - Against PyJHora's `annual_chart` (Swiss Ephemeris, Lahiri) on the sample chart, ages 1 to 60, the start agrees within 37 s for 1991 to 2026 and 42 s to 2050. The year lagna matches for every year.
 - **The chart is cast for where you live now.** The year chart traditionally uses the place where the native is at the return. PyJHora defaults to the birth place, which the test uses.
 - **The Muntha** starts in the birth lagna and moves one sign per completed year. The card gives its house in the year chart and where its lord sits.
+- **The Sudarshana chakra year** (XALEN's `sudarshana.rs`, which cites BPHS chapter 29): each year wakes the (completed years mod 12 + 1)th house from the lagna, the Moon and the Sun. A sign woken in two wheels marks the year. It is plain arithmetic, like the Muntha, which equals its lagna wheel.
 - **Not computed:**
   - The year lord (Varsheshwara): Tajaka picks it from five office-bearers by Panchavargeeya strength. XALEN's year lord is the weekday ruler of its approximate return; PyJHora's `lord_of_the_year` fails for some years.
   - Tri-Pataki, Tajaka aspects and yogas (Ithasala and the rest), and sahams.
