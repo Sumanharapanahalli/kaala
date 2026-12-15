@@ -109,6 +109,28 @@ for (const [age, local, lagna, muntha] of vref.rows) {
 }
 if (worstReturn > 60) fails.push(`solar return off by ${worstReturn.toFixed(0)} s`);
 console.log(`Varshaphala vs PyJHora, sample chart ages 1-60: solar return within ${worstPast.toFixed(1)} s to 2026 and ${worstReturn.toFixed(1)} s to 2050; year lagna identical${edgeLagnas ? ` but for ${edgeLagnas} within that time of a sign edge` : ''}; Muntha by the classical rule`);
+// Day-frame extras against PyJHora (black box): Choghadiya names and boundaries, Brahma muhurta, Disha Shool.
+// PyJHora's sunrise is a few minutes later and its sunset earlier (another sunrise definition), so a boundary may differ by no more
+// than the sunrise or sunset gap it is interpolated between, plus 2 s of rounding
+const mref = require('./ref_muhurta.json'), CHOG = ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'], DIRS = ['east', 'south', 'west', 'north'];
+const MPLACE = { chennai: { lat: 13.0827, lon: 80.2707, tz: 'Asia/Kolkata' }, london: { lat: 51.5074, lon: -0.1278, tz: 'Europe/London' } };
+let worstGap = 0;
+for (const [key, date, chog, brahma, shool] of mref.rows) {
+  const loc = MPLACE[key], r = JE.dayPlan(N, loc, date).reason, [y, mo, d] = date.split('-').map(Number), midnight = JE.localTime(y, mo, d, 0, loc.tz);
+  let prev = -1;
+  const local = hms => { let h = hms.split(':').reduce((a, v, i) => a + Number(v) / 60 ** i, 0); if (h < prev) h += 24; prev = h; return midnight + h * 3600e3; };
+  const theirs = chog.map(([i, start, end]) => [CHOG[i], local(start), local(end)]);
+  const gap = [r.choghadiya[0].start - theirs[0][1], r.choghadiya[8].start - theirs[8][1], r.choghadiya[15].end - theirs[15][2]].map(Math.abs);
+  worstGap = Math.max(worstGap, ...gap);
+  theirs.forEach(([name, start], k) => {
+    if (r.choghadiya[k].name !== name) fails.push(`choghadiya ${key} ${date} #${k + 1}: ours ${r.choghadiya[k].name}, PyJHora ${name}`);
+    if (Math.abs(r.choghadiya[k].start - start) > Math.max(...(k < 8 ? gap.slice(0, 2) : gap.slice(1))) + 2000) fails.push(`choghadiya ${key} ${date} #${k + 1} starts off`);
+  });
+  const allow = gap[0] + (2 * (gap[0] + gap[1])) / 15 + 2000; // the rise, and twice a fifteenth of the night's length
+  brahma.forEach((h, k) => { if (Math.abs(r.brahma[k] - (midnight + h * 3600e3)) > allow) fails.push(`brahma muhurta ${key} ${date} off by ${((r.brahma[k] - (midnight + h * 3600e3)) / 1000).toFixed(0)} s`); });
+  if (r.dishaShool !== DIRS[shool]) fails.push(`disha shool ${key} ${date}: ours ${r.dishaShool}, PyJHora ${DIRS[shool]}`);
+}
+console.log(`day-frame extras vs PyJHora, ${mref.rows.length} days in Chennai and London: Choghadiya names identical and boundaries within the sunrise and sunset gaps (at most ${(worstGap / 1000).toFixed(0)} s, another sunrise definition); Brahma muhurta by the same night rule; Disha Shool identical`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

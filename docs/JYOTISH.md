@@ -23,6 +23,9 @@ This page covers the terms, the choices made, and what is left out. The numbers 
 | Horas | Unequal: daytime ÷ 12 and night ÷ 12, in Chaldean order (Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon) starting from the weekday's lord at sunrise |
 | Rahu Kalam, Yamaganda, Gulika | One eighth of daytime each. Rahu Kalam parts are Sun 8, Mon 2, Tue 7, Wed 5, Thu 6, Fri 4, Sat 3; Yamaganda 5, 4, 3, 2, 1, 7, 6; Gulika 7, 6, 5, 4, 3, 2, 1. Only Rahu Kalam is scored, and only when natal Rahu's sign lord is a malefic. |
 | Abhijit muhurta | The 8th of the 15 daytime muhurtas. The "not on Wednesday" exception found in some texts could not be corroborated, so it is not applied. |
+| Choghadiya (shown in the day's Why box, not scored) | Daytime ÷ 8 and night ÷ 8. Each part is ruled by a planet: Sun Udveg, Venus Char, Mercury Labh, Moon Amrit, Saturn Kaal, Jupiter Shubh, Mars Rog. Amrit, Shubh and Labh are the good parts. The day starts with the weekday lord's part and steps forward through Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars. The night starts two places back and steps back two at a time, so Sunday night begins with Shubh. XALEN's `muhurta.rs` continues the day order into the night, which gives other night parts, so it is not followed. The names, order and boundaries are checked against PyJHora (`gauri_choghadiya`) on 32 days in Chennai and London. PyJHora's sunrise is 3–7 minutes later here (another sunrise definition), and the boundaries differ only by that. |
+| Brahma muhurta (shown, not scored) | The 14th of the night's 15 muhurtas: two night-muhurtas before sunrise to one, measured on the night that ends at that sunrise, as PyJHora does. XALEN uses a fixed 48 minutes. |
+| Disha Shool (shown, not scored) | The direction to avoid travelling toward, by weekday: Monday and Saturday east; Tuesday and Wednesday north; Thursday south; Friday and Sunday west. The same as XALEN and PyJHora. |
 
 ## Panchanga
 
@@ -175,6 +178,7 @@ These are the next Chart-page batches, each to be checked against an independent
 Also not implemented:
 - Prashna (horary): it reads the chart of the moment a question is asked, so it would be a separate mode.
 - Durmuhurta, Varjyam and Amrit Kalam: their tables vary between sources.
+- **Panchaka.** XALEN's `(weekday + nakshatra) mod 9` is not the classical rule. The classical rule counts tithi, weekday, nakshatra and the rising sign, so it changes with each lagna through the day.
 - Vimshopaka.
 - Yogini or Chara dashas as cross-checks.
 - Birth-time rectification: best done from dated life events against dasha periods; not in the app.

@@ -55,6 +55,7 @@ Other engine entry points:
 | `score` | One row: every source added through house weights (see `docs/SCORING.md`), with or without explanations |
 | `actRule`, `panchaRules`, `calibrate` | Muhurta rules, Panchanga rules, and activity calibration |
 | `dayFrame`, `panchanga`, `slowEvents`, `transitAt` | The day's frame, the Panchanga spans, the year's turning points, the sky at a moment |
+| `choghadiya`, `CHOG_ORDER`, `DISHA_SHOOL` | Display-only day extras added to a full plan's `reason` (`choghadiya`, `brahma`, `dishaShool`); not in lite plans, not scored |
 | `dayPlan` | The day, as above |
 | `parts`, `localTime`, `offsetMin`, `hhmm` | Time-zone arithmetic through `Intl` in the profile's zone, never the device's |
 

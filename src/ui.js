@@ -281,7 +281,9 @@
         <li>Abhijit muhurta ${t(r.abhijit[0])}–${t(r.abhijit[1])}. Yamaganda ${t(r.yama[0])}–${t(r.yama[1])}, Gulika ${t(r.gulika[0])}–${t(r.gulika[1])} (shown, not scored).</li></ul>
       ${saturnLine(r.saturnFromMoon)}
       <h4>Day frame</h4><ul class="pts"><li>${r.vara}'s day. Sunrise ${t(r.sunrise)}, sunset ${t(r.sunset)}. Rahu Kalam ${t(r.rk[0])}–${t(r.rk[1])}; it counts only when natal Rahu's sign lord is a malefic.</li>
-        <li>Horas: ${r.horas.map(h => `${t(h.start)} ${h.lord} (${h.nature})`).join(', ')}.</li></ul>
+        <li>Horas: ${r.horas.map(h => `${t(h.start)} ${h.lord} (${h.nature})`).join(', ')}.</li>
+        <li>Choghadiya (shown, not scored; Amrit, Shubh and Labh are the good ones): ${r.choghadiya.map(c => `${t(c.start)} ${c.good ? `<b>${c.name}</b>` : c.name}`).join(', ')}.</li>
+        <li>Brahma muhurta ${t(r.brahma[0])}–${t(r.brahma[1])}. Disha Shool: travel toward the ${r.dishaShool} is traditionally avoided today.</li></ul>
       ${r.contacts.length ? `<h4>Exact contacts with the birth chart</h4><ul class="pts">${r.contacts.map(c => `<li>${t(c.at)}: transit ${c.transit} ${c.aspect} natal ${c.natal}.</li>`).join('')}</ul>` : ''}
       <h4>What drove each slot (points across the five areas)</h4><ul class="pts">
         ${pl.slots.map(s => `<li><b>${s.label}</b> ${s.why.lagna} rising, ${ordn(s.why.house)} house${s.why.rising.length ? ` (natal ${s.why.rising.join(', ')})` : ''}: ${s.why.drivers.map(([g, v]) => `${g} ${signed(v)}`).join(', ')}.</li>`).join('')}</ul>

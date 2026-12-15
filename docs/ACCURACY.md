@@ -32,6 +32,8 @@ Seven days across five cities, including both European clock changes (`test/comp
 
 Tithi, karana and yoga change times agree with Swiss Ephemeris within 9 s on four New Delhi days (`test/timing_check.js`).
 
+Sunrise and sunset are the apparent ones (upper limb, standard refraction). PyJHora's default sunrise is 3–4 minutes later and its sunset as much earlier in Chennai, and 6–7 minutes in London's winter. Day-frame parts derived from them, such as Choghadiya, differ by no more than that (`test/vedic_check.js`).
+
 ## Varshaphala
 
 The year's start (the sidereal solar return) agrees with PyJHora (Swiss Ephemeris, Lahiri) within 37 s for 1991 to 2026 and within 42 s to 2050. This was measured on the sample chart, ages 1 to 60 (`test/vedic_check.js`). The year lagna is identical in all 60 years. The Muntha is plain arithmetic (birth lagna plus completed years), so matching it is not independent evidence.

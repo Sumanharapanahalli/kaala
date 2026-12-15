@@ -532,6 +532,20 @@
     return { ms, lagna: rashi(lagna), lagnaDeg: lagna % 30, planets };
   }
 
+  // Choghadiya (shown, not scored): the day's eighths step forward through CHOG_ORDER from the weekday lord;
+  // the night's start two places back and step back two at a time
+  const CHOG_ORDER = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'];
+  const CHOG_NAME = { Sun: 'Udveg', Venus: 'Char', Mercury: 'Labh', Moon: 'Amrit', Saturn: 'Kaal', Jupiter: 'Shubh', Mars: 'Rog' };
+  const DISHA_SHOOL = { Sun: 'west', Moon: 'east', Mars: 'north', Mercury: 'north', Jupiter: 'south', Venus: 'west', Saturn: 'east' };
+  function choghadiya(f) {
+    const d0 = CHOG_ORDER.indexOf(f.vara);
+    return Array.from({ length: 16 }, (_, i) => {
+      const day = i < 8, k = i % 8, len = day ? (f.set - f.rise) / 8 : (f.next - f.set) / 8, start = (day ? f.rise : f.set) + k * len;
+      const name = CHOG_NAME[CHOG_ORDER[day ? (d0 + k) % 7 : (((d0 - 2 * (k + 1)) % 7) + 7) % 7]];
+      return { start, end: start + len, name, good: ['Amrit', 'Shubh', 'Labh'].includes(name) };
+    });
+  }
+
   // ---- one local day
   function dayFrame(date, loc) { // sunrise-based horas and Rahu Kalam for the local date
     const [y, m, d] = ymd(date), obs = new A.Observer(loc.lat, loc.lon, 0);
@@ -764,6 +778,10 @@
     // the reasoning, for an astrologer to check: period, Moon through the day, planets, day frame, exact contacts
     const today = frame, reason = { vara: today.vara, sunrise: today.rise, sunset: today.set, rk: today.rk, yama: today.yama, gulika: today.gulika,
       abhijit: today.abhijit, saturnFromMoon: noonSlow.Saturn.fromMoon };
+    const night = frames.length > 1 ? today.rise - frames[0].set : today.next - today.set; // the night that ends at this sunrise
+    reason.choghadiya = choghadiya(today);
+    reason.brahma = [today.rise - (2 * night) / 15, today.rise - night / 15]; // the 14th of the night's 15 muhurtas
+    reason.dishaShool = DISHA_SHOOL[today.vara];
     reason.panchanga = { tithi: pan.tithi.map(([s, e, i]) => ({ start: s, end: e, name: tithiName(i), group: i === 29 ? 'Amavasya' : TITHI_GROUP[(i % 15) % 5] })),
       karana: pan.karana.map(([s, e, i]) => ({ start: s, end: e, name: karanaName(i) })), yoga: pan.yoga.map(([s, e, i]) => ({ start: s, end: e, name: YOGA[i] })) };
     reason.dasha = dashaAt(N.mahas, noon).map((p, i) => ({ level: ['Maha', 'Antar', 'Pratyantar'][i], lord: p[0], start: p[1], end: p[2],

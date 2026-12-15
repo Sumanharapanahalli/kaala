@@ -13,7 +13,8 @@ This is the Python pipeline the app was ported from. It computes with Swiss Ephe
 | `pyjhora_yogas.py` | Writes `test/ref_yogas.json`: PyJHora's yogas and doshas for 1,000 random charts (longitudes kept), used as a black box; run in the cross-check image |
 | `pyjhora_jaimini.py` | Writes `test/ref_jaimini.json`: PyJHora's chara karakas and arudha padas for 1,000 random charts, used as a black box; run in the cross-check image |
 | `pyjhora_varsha.py` | Writes `test/ref_varsha.json`: PyJHora's annual charts (return moment, year lagna, Muntha, year lord) for the sample chart's ages 1–60, used as a black box; run in the cross-check image |
-| `pyjhora_probe.py` … `pyjhora_probe6.py` | List what PyJHora offers and how its functions are called, for the Chart-page batches; run in the cross-check image |
+| `pyjhora_muhurta.py` | Writes `test/ref_muhurta.json`: PyJHora's Choghadiya, Brahma muhurta and Disha Shool on 32 days in Chennai and London, used as a black box; run in the cross-check image |
+| `pyjhora_probe.py` … `pyjhora_probe7.py` | List what PyJHora offers and how its functions are called, for the Chart-page batches; run in the cross-check image |
 | `crosscheck.py` | An independent check of `engine.py`'s birth chart against PyJHora (Lahiri, mean node), in its own image (`crosscheck.Dockerfile`) |
 
 ## Run
