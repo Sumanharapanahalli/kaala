@@ -181,6 +181,21 @@
       return { n: i + 1, name, sign, lord: SIGN_LORD[h], coLord: CO_LORD[h], alt: alt === sign ? null : alt };
     });
   }
+  // ---- sensitive degrees: Gandanta (3°20′ either side of a water-fire junction), Pushkara navamsa and bhaga, Mrityu bhaga (1° orbs)
+  const PUSHKARA_NAV = [[7, 9], [3, 5], [6, 8], [1, 3]]; // the navamsas (1-9 within the sign) of fire, earth, air and water signs
+  const PUSHKARA_BHAGA = [21, 14, 24, 7]; // the 21st degree of fire signs, 14th of earth, 24th of air, 7th of water
+  const MRITYU = { // the commonly quoted table, degree in each sign from Aries; nodes and lagna left out (their rows vary)
+    Sun: [20, 9, 12, 6, 8, 24, 16, 17, 22, 2, 3, 23], Moon: [26, 12, 13, 25, 24, 11, 26, 14, 13, 25, 5, 12], Mars: [19, 28, 25, 23, 29, 28, 14, 21, 2, 15, 11, 6],
+    Mercury: [15, 14, 13, 12, 8, 18, 20, 10, 21, 22, 7, 5], Jupiter: [19, 29, 12, 27, 6, 4, 13, 10, 17, 11, 15, 28], Venus: [28, 15, 11, 17, 10, 13, 4, 6, 27, 12, 29, 19],
+    Saturn: [10, 4, 7, 9, 12, 16, 3, 18, 28, 14, 13, 15] };
+  function degrees(N) { // for the lagna and the nine grahas
+    return POINTS.map(g => {
+      const lon = N.points[g].lon, s = Math.floor(lon / 30), d = lon % 30, pb = PUSHKARA_BHAGA[s % 4];
+      return { point: g, gandanta: Math.min(...[0, 120, 240, 360].map(b => Math.abs(lon - b))) <= 10 / 3,
+        pushkaraNavamsa: PUSHKARA_NAV[s % 4].includes(Math.floor(d / (10 / 3)) + 1), pushkaraBhaga: d > pb - 1 && d <= pb,
+        mrityu: MRITYU[g] ? Math.abs(d - MRITYU[g][s]) <= 1 : false };
+    });
+  }
   // ---- Varshaphala (Tajaka): the chart of the moment the Sun returns to its birth sidereal longitude
   const SID_YEAR = 365.256363 * 864e5, wrap180 = d => ((d % 360) + 540) % 360 - 180;
   function varsha(N, JE, age, lat = N.birthLat, lon = N.birthLon) { // age: completed years; lat, lon: where the year is cast
@@ -197,5 +212,5 @@
   }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha, degrees };
 });

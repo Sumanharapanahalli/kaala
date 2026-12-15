@@ -143,6 +143,17 @@ Left out:
 - **Pitra dosha.** XALEN's triggers (the Sun with Saturn in the 9th, Rahu or Saturn in the 9th, the 9th lord debilitated) and PyJHora's agree on 243 of 1,000 charts, and PyJHora finds one in most charts. There is no settled definition to check against.
 - **Sunapha, Anapha, Durudhura, Vesi, Vasi, Ubhayachari, Adhi and Amala.** They are not in XALEN's set, and PyJHora reads each differently from the textbook rule.
 
+## Sensitive degrees (Chart page)
+
+XALEN's `gandanta.rs`, `pushkara.rs` and `mrityu_bhaga.rs`, checked against PyJHora (black box) on 1,000 random charts (`test/ref_degrees.json`).
+
+| Placement | Rule | Against PyJHora |
+|---|---|---|
+| Gandanta | within 3°20′ (one pada) of a water–fire junction: 0°, 120°, 240° | PyJHora has none; edges checked on synthetic longitudes |
+| Pushkara navamsa | fire signs: the 7th and 9th navamsas; earth: 3rd and 5th; air: 6th and 8th; water: 1st and 3rd (as XALEN) | identical for the nine grahas (PyJHora does not check the lagna) |
+| Pushkara bhaga | the 21st degree of fire signs, 14th of earth, 24th of air, 7th of water, counted as that degree (20–21° and so on) | identical. XALEN uses a per-sign table it attributes to Jataka Parijata; the element rule was taken because an independent implementation agrees with it exactly. |
+| Mrityu bhaga | within 1° (XALEN's orb) of the commonly quoted degree for the planet and sign, Sun to Saturn | every placement PyJHora finds is found here; its orb is narrower, so Kaala flags 297 more. XALEN's Moon row differs from the common one (it resembles the lagna row), so the common Moon row is used. The node and lagna rows vary between sources and are left out. |
+
 ## Jaimini (Chart page)
 
 XALEN's `jaimini.rs` set: chara karakas and arudha padas. `test/vedic_check.js` compares both with PyJHora (black box) on 1,000 random charts (`test/ref_jaimini.json`).

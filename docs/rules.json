@@ -2708,6 +2708,9 @@
    "A12 Upapada"
   ]
  },
+ "sensitiveDegrees": {
+  "rules": "Gandanta: within 3°20′ of 0°, 120°, 240°. Pushkara navamsa: fire 7th and 9th, earth 3rd and 5th, air 6th and 8th, water 1st and 3rd. Pushkara bhaga: the 21st degree of fire signs, 14th earth, 24th air, 7th water. Mrityu bhaga: within 1° of the commonly quoted table, Sun to Saturn. Code src/vedic.js degrees(); variants in docs/JYOTISH.md"
+ },
  "varshaphala": {
   "rules": "year starts at the sidereal solar return (Newton search on the Sun); year chart cast for the current place; Muntha = birth lagna sign + completed years; year lord, Tajaka yogas and sahams not computed; code src/vedic.js varsha()"
  },

@@ -131,6 +131,26 @@ for (const [key, date, chog, brahma, shool] of mref.rows) {
   if (r.dishaShool !== DIRS[shool]) fails.push(`disha shool ${key} ${date}: ours ${r.dishaShool}, PyJHora ${DIRS[shool]}`);
 }
 console.log(`day-frame extras vs PyJHora, ${mref.rows.length} days in Chennai and London: Choghadiya names identical and boundaries within the sunrise and sunset gaps (at most ${(worstGap / 1000).toFixed(0)} s, another sunrise definition); Brahma muhurta by the same night rule; Disha Shool identical`);
+// Sensitive degrees against PyJHora (black box), 1000 random charts; Gandanta on synthetic longitudes either side of each edge
+const dref = require('./ref_degrees.json'), GID = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
+let wider = 0;
+for (const [lons, [nav, bhaga], mrit] of dref.rows) {
+  const ND = { points: Object.fromEntries(JV.POINTS.map((g, i) => [g, { lon: lons[i], sign: Math.floor(lons[i] / 30) }])) };
+  const mine = Object.fromEntries(JV.degrees(ND).map(x => [x.point, x])), tag = JSON.stringify(lons);
+  GID.forEach((g, i) => {
+    if (mine[g].pushkaraNavamsa !== nav.includes(i)) fails.push(`pushkara navamsa ${g} ${tag}`);
+    if (mine[g].pushkaraBhaga !== bhaga.includes(i)) fails.push(`pushkara bhaga ${g} ${tag}`);
+    if (i < 7) { // PyJHora's orb is narrower than the 1° used here: everything it finds must be found here too
+      const theirs = mrit.some(m => m[0] === i);
+      if (theirs && !mine[g].mrityu) fails.push(`mrityu bhaga ${g} ${tag}: PyJHora finds it, Kaala does not`); else if (mine[g].mrityu && !theirs) wider++;
+    }
+  });
+}
+for (const [lon, expect] of [[0.5, true], [358, true], [116.7, true], [116.6, false], [123.3, true], [123.4, false], [243.3, true], [243.4, false], [60, false]]) {
+  const x = JV.degrees({ points: Object.fromEntries(JV.POINTS.map(g => [g, { lon, sign: Math.floor(lon / 30) }])) })[0];
+  if (x.gandanta !== expect) fails.push(`gandanta at ${lon}°: ${x.gandanta}`);
+}
+console.log(`sensitive degrees vs PyJHora over ${dref.rows.length} charts: Pushkara navamsa and bhaga identical for the nine grahas; Mrityu bhaga (Sun to Saturn) finds all of PyJHora's, plus ${wider} from the wider 1° orb; Gandanta edges exact`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

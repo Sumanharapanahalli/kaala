@@ -820,13 +820,13 @@
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-degrees', 'Degrees'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${jaiminiCard(N)}${varshaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${degreesCard(N)}${jaiminiCard(N)}${varshaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -863,6 +863,12 @@
     };
     return `<div class="card" id="c-yoga"><h3 class="h3">Yogas and doshas</h3>${part('yoga', 'Yogas')}${part('dosha', 'Doshas')}
       <p class="hint">Whole-sign houses. Each line gives the rule used; stricter readings and cancellations are notes, not applied. Checked against an independent implementation (docs/JYOTISH.md).</p></div>`;
+  }
+  function degreesCard(N) { // Gandanta, Pushkara and Mrityu bhaga placements; display only
+    const hits = JV.degrees(N).map(x => [x.point, [x.gandanta && 'Gandanta', x.pushkaraNavamsa && 'Pushkara navamsa', x.pushkaraBhaga && 'Pushkara bhaga', x.mrityu && 'Mrityu bhaga'].filter(Boolean)]).filter(([, f]) => f.length);
+    return `<div class="card" id="c-degrees"><h3 class="h3">Sensitive degrees</h3>
+      ${hits.length ? `<ul class="pts">${hits.map(([g, f]) => `<li><b>${g === 'Lagna' ? 'Lagna' : g}</b> (${JE.RASHI_NAME[N.points[g].sign]} ${(N.points[g].lon % 30).toFixed(1)}°): ${f.join(', ')}.</li>`).join('')}</ul>` : '<p class="hint">No point sits on a sensitive degree.</p>'}
+      <p class="hint">Gandanta: within 3°20′ of a water–fire sign junction, a knot read as delicate. Pushkara navamsa and Pushkara bhaga: nourishing parts that strengthen a planet. Mrityu bhaga: within 1° of the planet's weakening degree for its sign (Sun to Saturn). Tables differ between texts (docs/JYOTISH.md).</p></div>`;
   }
   function jaiminiCard(N) { // chara karakas in both schemes and the twelve arudha padas; display only
     const k7 = Object.fromEntries(JV.charaKarakas(N, false).map(k => [k.karaka, k])), cell = k => (k ? `${k.planet} ${k.deg.toFixed(1)}°` : '–');
