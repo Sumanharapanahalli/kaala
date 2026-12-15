@@ -152,7 +152,7 @@ XALEN's `gandanta.rs`, `pushkara.rs` and `mrityu_bhaga.rs`, checked against PyJH
 | Gandanta | within 3°20′ (one pada) of a water–fire junction: 0°, 120°, 240° | PyJHora has none; edges checked on synthetic longitudes |
 | Pushkara navamsa | fire signs: the 7th and 9th navamsas; earth: 3rd and 5th; air: 6th and 8th; water: 1st and 3rd (as XALEN) | identical for the nine grahas (PyJHora does not check the lagna) |
 | Pushkara bhaga | the 21st degree of fire signs, 14th of earth, 24th of air, 7th of water, counted as that degree (20–21° and so on) | identical. XALEN uses a per-sign table it attributes to Jataka Parijata; the element rule was taken because an independent implementation agrees with it exactly. |
-| Mrityu bhaga | within 1° (XALEN's orb) of the commonly quoted degree for the planet and sign, Sun to Saturn | every placement PyJHora finds is found here; its orb is narrower, so Kaala flags 297 more. XALEN's Moon row differs from the common one (it resembles the lagna row), so the common Moon row is used. The node and lagna rows vary between sources and are left out. |
+| Mrityu bhaga | within 1° (XALEN's orb) of the commonly quoted degree for the planet and sign, Sun to Saturn | every placement PyJHora finds is found here; its orb is narrower, so Kaala flags 297 more. All 84 table cells are confirmed one by one (`reference/pyjhora_mrityu_cells.py`). XALEN's Moon row differs from the common one (it resembles the lagna row), so the common Moon row is used. The node and lagna rows vary between sources and are left out. |
 
 ## Other dashas (Chart page)
 
@@ -162,7 +162,9 @@ XALEN's `yogini.rs` and `ashtottari.rs`, with antardashas added. Both run from t
 - **Ashtottari, 108 years.** Sun 6, Moon 15, Mars 8, Mercury 17, Saturn 10, Jupiter 19, Rahu 12 and Venus 21 years. Each lord rules a group of nakshatras from Ardra, in groups of 4, 3, 4, 3, 3, 3, 4 and 3 (Abhijit dropped). The balance is the unrun part of the whole group, as in BPHS.
   - XALEN takes the balance from the birth nakshatra alone. That puts its dates years away from the group rule, so it is not followed.
   - BPHS applies Ashtottari when Rahu is in a kendra or trikona from the lagna lord, but not in the lagna. The card says so rather than deciding.
-- **Against PyJHora (black box), ten fictional births over 108 years** (`test/ref_dashas.json`): maha and antar lords identical. Maha starts agree within 4 days and antar starts within 5. PyJHora's period lengths follow its own year count, hence the small drift.
+- **Against PyJHora (black box), ten fictional births over 108 years** (`test/ref_dashas.json`): maha and antar lords identical. Maha starts agree within 4 days and antar starts within 5. Two causes:
+  - The balance at birth differs by up to about 3 days, and that gap stays roughly constant through the life.
+  - PyJHora's years run 365.240–365.250 days against Kaala's 365.25, adding under a day over 108 years.
 
 ## Jaimini (Chart page)
 
