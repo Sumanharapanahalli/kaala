@@ -97,10 +97,28 @@ Vargottama means the same sign in D1 and D9. All 16 agree with XALEN Ephemeris a
 - They match the published 2026–2028 catalogue in date and kind.
 - They are shown, not scored. Traditionally new starts pause around them.
 
+## Ashta Koota (Chart page, Match)
+
+North Indian Guna Milan, 36 points, from the two Moons' nakshatra and pada. Roles follow the classical groom (boy) and bride (girl) tables, which are not symmetric.
+
+| Koota | Points | Kaala's rule | Against PyJHora (North style), all 11,664 pada pairs |
+|---|---|---|---|
+| Varna | 1 | By Moon sign: water Brahmin, fire Kshatriya, air Vaishya, earth Shudra. 1 when the groom ranks at or above the bride. Some sources swap air and earth; this follows Jagannatha Hora. | identical |
+| Vashya | 2 | Categories quadruped, human, aquatic, wild (Leo) and insect (Scorpio). Sagittarius is human then quadruped, Capricorn quadruped then aquatic, each split at 15°. The score table matches PyJHora. | differs only when a Moon is in Sagittarius or Capricorn (1,830 pairs): PyJHora splits those signs by each nakshatra's first and last two padas |
+| Tara | 3 | Count from each Moon's nakshatra to the other's; taras 3, 5 and 7 (Vipat, Pratyari, Naidhana) are bad; 1.5 points per good direction | differs in 3,888 pairs: PyJHora scores 0 exactly where both directions are good (same nakshatra, or Sampat with Parama Mitra) |
+| Yoni | 4 | 14 animals by nakshatra; sworn enemies score 0 (horse and buffalo, elephant and lion, sheep and monkey, serpent and mongoose, dog and deer, cat and rat, cow and tiger) | identical |
+| Graha Maitri | 5 | The Moon-sign lords' natural friendship, each seen by the other: 5, 4, 3, 1, 0.5, 0 | identical |
+| Gana | 6 | Deva, Manushya, Rakshasa by nakshatra. Groom Deva with bride Manushya scores 5; groom Deva with bride Rakshasa scores 1. | identical |
+| Bhakoot | 7 | 0 when the Moon signs are 2-12, 5-9 or 6-8 apart | differs in 81 pairs: PyJHora gives 7 for a Cancer groom with an Aquarius bride |
+| Nadi | 8 | Adi, Madhya, Antya by nakshatra; the same Nadi scores 0 | identical |
+
+18 points or more is the traditional minimum. Cancellations of Nadi or Bhakoot dosha, for example when the Moon-sign lords are the same or friends, are mentioned but not applied.
+
+XALEN's own Ashta Koota calls itself an approximation (Varna by nakshatra, simplified Vashya, all-or-nothing Tara), so it is not used as a reference here.
+
 ## Not implemented (yet)
 
 These are the next Chart-page batches, each to be checked against an independent implementation:
-- Ashta Koota matching (Guna Milan): tables vary between traditions; the chosen variant will be named.
 - Yogas and doshas (Mangal or Kuja dosha, Kaal Sarp and others).
 - Shadbala.
 - Jaimini chara karakas, arudhas and Chara dasha.

@@ -572,6 +572,9 @@ button.chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .vtbl .av-good { background: color-mix(in srgb, var(--f2) 28%, transparent); }
 .vtbl .av-weak { background: color-mix(in srgb, var(--s2) 22%, transparent); }
 .vtbl tr.sav th, .vtbl tr.sav td { font-weight: 700; border-top: 2px solid var(--line); }
+.kbars li { grid-template-columns: minmax(0, 1.2fr) 1fr 44px; }
+.kbars .kb { position: relative; height: 8px; border-radius: 4px; background: var(--track); }
+.kbars .kb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--tone); }
 .vtbl tr.marg td { font-size: 10.5px; color: var(--ink-2); white-space: nowrap; line-height: 1.3; }
 .vtbl tr.marg:first-of-type th, .vtbl tr.marg:first-of-type td { border-top: 2px solid var(--line); }
 .sc-mid { grid-column: 2 / span 2; grid-row: 2 / span 2; background: var(--card); display: grid; place-content: center; text-align: center; gap: 2px; font-size: 12.5px; padding: 6px; }
@@ -1864,7 +1867,66 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
       return [n, edge(-1), edge(1)];
     });
   }
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins };
+  // ---- Ashta Koota (North Indian Guna Milan, 36 points) from the two Moons' nakshatra and pada.
+  // Varna, Yoni, Graha Maitri, Gana and Nadi are the classical tables. Vashya follows Jagannatha Hora / PyJHora (North
+  // style): Sagittarius human throughout, Capricorn split. Tara and Bhakoot are classical; see docs/JYOTISH.md for the
+  // differences from PyJHora. Roles are the classical boy (groom) and girl (bride); the tables are not symmetric.
+  const ANIMALS = ['Horse', 'Elephant', 'Sheep', 'Serpent', 'Dog', 'Cat', 'Rat', 'Cow', 'Buffalo', 'Tiger', 'Deer', 'Monkey', 'Mongoose', 'Lion'];
+  const YONI_OF = [0, 1, 2, 3, 3, 4, 5, 2, 5, 6, 6, 7, 8, 9, 8, 9, 10, 10, 4, 11, 12, 11, 13, 0, 13, 7, 1]; // by nakshatra
+  const YONI = [ // boy animal (row) with girl animal (column), order of ANIMALS
+    [4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 1, 3, 2, 1], [2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0], [2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 2, 0, 3, 1],
+    [3, 3, 2, 4, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2], [2, 2, 1, 2, 4, 2, 1, 2, 2, 1, 0, 2, 1, 1], [2, 2, 2, 1, 2, 4, 0, 2, 2, 1, 3, 3, 2, 1],
+    [2, 2, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 1, 2], [1, 2, 3, 1, 2, 2, 2, 4, 3, 0, 3, 2, 2, 1], [0, 3, 3, 1, 2, 2, 2, 3, 4, 1, 2, 2, 2, 1],
+    [1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1], [1, 2, 2, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1], [3, 3, 0, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2],
+    [2, 2, 3, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2], [1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4]];
+  const GANA = ['Deva', 'Manushya', 'Rakshasa', 'Manushya', 'Deva', 'Manushya', 'Deva', 'Deva', 'Rakshasa', 'Rakshasa', 'Manushya', 'Manushya',
+    'Deva', 'Rakshasa', 'Deva', 'Rakshasa', 'Deva', 'Rakshasa', 'Rakshasa', 'Manushya', 'Manushya', 'Deva', 'Rakshasa', 'Rakshasa', 'Manushya', 'Manushya', 'Deva'];
+  const GANA_PTS = { Deva: { Deva: 6, Manushya: 5, Rakshasa: 1 }, Manushya: { Deva: 6, Manushya: 6, Rakshasa: 0 }, Rakshasa: { Deva: 0, Manushya: 0, Rakshasa: 6 } }; // [boy][girl]
+  const NADI = ['Adi', 'Madhya', 'Antya', 'Antya', 'Madhya', 'Adi', 'Adi', 'Madhya', 'Antya', 'Antya', 'Madhya', 'Adi', 'Adi', 'Madhya', 'Antya',
+    'Antya', 'Madhya', 'Adi', 'Adi', 'Madhya', 'Antya', 'Antya', 'Madhya', 'Adi', 'Adi', 'Madhya', 'Antya'];
+  const SIGN_LORD = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
+  const FRIEND = { Sun: [['Moon', 'Mars', 'Jupiter'], ['Venus', 'Saturn']], Moon: [['Sun', 'Mercury'], []], Mars: [['Sun', 'Moon', 'Jupiter'], ['Mercury']],
+    Mercury: [['Sun', 'Venus'], ['Moon']], Jupiter: [['Sun', 'Moon', 'Mars'], ['Mercury', 'Venus']], Venus: [['Mercury', 'Saturn'], ['Sun', 'Moon']],
+    Saturn: [['Mercury', 'Venus'], ['Sun', 'Moon', 'Mars']] }; // naisargika (BPHS): [friends, enemies]
+  // classical split by degree: Sagittarius human then quadruped, Capricorn quadruped then aquatic, at 15°
+  const VASHYA_CAT = (s, deg) => (s === 8 ? (deg < 15 ? 'M' : 'C') : s === 9 ? (deg < 15 ? 'C' : 'J') : ['C', 'C', 'M', 'J', 'V', 'M', 'M', 'K', '', '', 'M', 'J'][s]);
+  const VASHYA = { C: { C: 2, M: 0.5, J: 1, V: 0, K: 1 }, M: { C: 0.5, M: 2, J: 0, V: 0, K: 0 }, J: { C: 1, M: 0, J: 2, V: 2, K: 1 },
+    V: { C: 0, M: 0, J: 2, V: 2, K: 0 }, K: { C: 2, M: 0, J: 2, V: 0, K: 2 } }; // [boy][girl]: Chatushpada, Manava, Jalachara, Vanachara, Keeta
+  const KOOTAS = [['varna', 'Varna', 1, 'temperament and ego'], ['vashya', 'Vashya', 2, 'mutual attraction and influence'], ['tara', 'Tara', 3, 'fortune and health together'],
+    ['yoni', 'Yoni', 4, 'physical and sexual compatibility'], ['maitri', 'Graha Maitri', 5, 'friendship of minds'], ['gana', 'Gana', 6, 'nature and behaviour'],
+    ['bhakoot', 'Bhakoot', 7, 'family welfare and finances'], ['nadi', 'Nadi', 8, 'health and children']];
+  const signOf = (nak, pada) => Math.floor((nak * 4 + pada - 1) / 9); // nak 0-26, pada 1-4
+  function moonNakPada(lon) { const k = Math.floor((((lon % 360) + 360) % 360) * 108 / 360); return [Math.floor(k / 4), (k % 4) + 1]; }
+  function maitri(a, b) { // the two Moon-sign lords, each seen by the other
+    if (a === b) return 5;
+    const view = (x, y) => (FRIEND[x][0].includes(y) ? 'f' : FRIEND[x][1].includes(y) ? 'e' : 'n'), k = [view(a, b), view(b, a)].sort().join('');
+    return { ff: 5, fn: 4, nn: 3, ef: 1, en: 0.5, ee: 0 }[k];
+  }
+  function ashtaKoota(boy, girl) { // boy and girl: [nakshatra 0-26, pada 1-4, Moon's degree in its sign (optional: else the pada's middle)]
+    const [bn, bp] = boy, [gn, gp] = girl, bs = signOf(bn, bp), gs = signOf(gn, gp);
+    const rank = s => [1, 3, 2, 0][s % 4]; // Brahmin 0 (water signs), Kshatriya 1 (fire), Vaishya 2 (air), Shudra 3 (earth), as Jagannatha Hora
+    const deg = (n, p, d) => (d !== undefined ? d : ((((n * 4 + p - 1) % 9) + 0.5) * 10) / 3);
+    const vcat = (s, n, p, d) => VASHYA_CAT(s, deg(n, p, d));
+    const taraOk = c => ![3, 5, 7].includes(((c - 1) % 9) + 1); // the count's tara: Vipat, Pratyari, Naidhana are bad
+    const count = (from, to) => ((to - from + 27) % 27) + 1, dist = ((bs - gs + 12) % 12) + 1;
+    const s = {
+      varna: rank(bs) <= rank(gs) ? 1 : 0,
+      vashya: VASHYA[vcat(bs, bn, bp, boy[2])][vcat(gs, gn, gp, girl[2])],
+      tara: 1.5 * (taraOk(count(gn, bn)) + taraOk(count(bn, gn))),
+      yoni: YONI[YONI_OF[bn]][YONI_OF[gn]],
+      maitri: maitri(SIGN_LORD[bs], SIGN_LORD[gs]),
+      gana: GANA_PTS[GANA[bn]][GANA[gn]],
+      bhakoot: [2, 12, 5, 9, 6, 8].includes(dist) ? 0 : 7,
+      nadi: NADI[bn] === NADI[gn] ? 0 : 8,
+    };
+    const total = Object.values(s).reduce((a, b) => a + b, 0);
+    const doshas = [s.nadi === 0 && 'Nadi dosha (same Nadi)', s.bhakoot === 0 && `Bhakoot dosha (Moon signs ${dist === 2 || dist === 12 ? '2-12' : dist === 5 || dist === 9 ? '5-9' : '6-8'})`,
+      s.gana === 0 && 'Gana dosha'].filter(Boolean);
+    return { scores: s, total, doshas, info: { boy: { animal: ANIMALS[YONI_OF[bn]], gana: GANA[bn], nadi: NADI[bn], sign: bs }, girl: { animal: ANIMALS[YONI_OF[gn]], gana: GANA[gn], nadi: NADI[gn], sign: gs } } };
+  }
+  const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
+    vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada };
 });
 
 </script>
@@ -2689,13 +2751,13 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -2723,6 +2785,23 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
       <div class="tblwrap"><table class="tbl vtbl"><thead><tr><th></th>${order.map((s, i) => `<th title="${JE.RASHI_NAME[s]}">${i + 1}<small>${RASHI_SHORT[s]}</small></th>`).join('')}<th>Sum</th></tr></thead>
       <tbody>${Object.keys(N.av.bav).map(g => `<tr><th scope="row">${g}</th>${order.map(s => cell(N.av.bav[g][s], 5, 2)).join('')}<td>${N.av.bav[g].reduce((a, b) => a + b, 0)}</td></tr>`).join('')}
         <tr class="sav"><th scope="row">All (SAV)</th>${order.map(s => cell(N.av.sav[s], 30, 24)).join('')}<td>${N.av.sav.reduce((a, b) => a + b, 0)}</td></tr></tbody></table></div></div>`;
+  }
+  function matchCard(N) { // Ashta Koota: your Moon with a partner's nakshatra and pada (kept on this device only)
+    const m = store.match || { nak: 0, pada: 1, role: 'boy' }, lon = N.points.Moon.lon, [mn, mp] = JV.moonNakPada(lon), me = [mn, mp, lon % 30], them = [m.nak, m.pada];
+    const r = m.role === 'boy' ? JV.ashtaKoota(me, them) : JV.ashtaKoota(them, me), who = m.role === 'boy' ? ['you', 'partner'] : ['partner', 'you'];
+    const verdict = r.total < 18 ? 'below the traditional minimum of 18' : r.total < 25 ? 'acceptable' : r.total < 33 ? 'good' : 'excellent';
+    const detail = { yoni: `${r.info.boy.animal} (${who[0]}) and ${r.info.girl.animal} (${who[1]})`, gana: `${r.info.boy.gana} and ${r.info.girl.gana}`, nadi: `${r.info.boy.nadi} and ${r.info.girl.nadi}`,
+      maitri: `Moon signs ${JE.RASHI_NAME[r.info.boy.sign]} and ${JE.RASHI_NAME[r.info.girl.sign]}`, bhakoot: `Moon signs ${JE.RASHI_NAME[r.info.boy.sign]} and ${JE.RASHI_NAME[r.info.girl.sign]}` };
+    const sel = (id, opts, v) => `<select id="${id}">${opts.map(([val, l]) => `<option value="${val}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    return `<div class="card" id="c-match"><h3 class="h3">Match (Ashta Koota)</h3>
+      <p class="hint">Your Moon: ${JE.NAK_NAME[mn]} pada ${mp}. Enter your partner's Moon nakshatra and pada (any Jyotish chart shows them). Saved on this device only.</p>
+      <div class="frow"><label>Partner's nakshatra ${sel('m-nak', JE.NAK_NAME.map((n, i) => [i, n]), m.nak)}</label><label>Pada ${sel('m-pada', [1, 2, 3, 4].map(p => [p, p]), m.pada)}</label>
+        <label>You are the ${sel('m-role', [['boy', 'groom'], ['girl', 'bride']], m.role)}</label></div>
+      <p class="lead"><b>${r.total} of 36</b>: ${verdict}.${r.doshas.length ? ` ${esc(r.doshas.join('; '))}.` : ''}</p>
+      <ul class="fbars kbars">${JV.KOOTAS.map(([k, name, max]) => { const f = r.scores[k] / max;
+        return `<li><span class="fl">${name}</span><span class="kb"><i class="${f >= 0.75 ? 't-f2' : f <= 0.25 ? 't-s2' : 't-n0'}" style="width:${(100 * f).toFixed(0)}%"></i></span><span class="fv">${r.scores[k]}/${max}</span></li>`; }).join('')}</ul>
+      <ul class="pts">${JV.KOOTAS.map(([k, name, max, use]) => `<li><b>${name}</b> (${use}): ${r.scores[k]} of ${max}${detail[k] ? `; ${esc(detail[k])}` : ''}.</li>`).join('')}</ul>
+      <p class="hint">North Indian Guna Milan; roles follow the classical groom and bride tables. Some traditions cancel Nadi or Bhakoot dosha (for example when the Moon-sign lords are the same or friends); not applied here. Variants used: Tara by the classical rule, Vashya split at 15° (see docs/JYOTISH.md).</p></div>`;
   }
   function eclipseLine(N, e, tz) { // when, where in the sky, whether it is seen here, and natal points it falls on
     const sign = Math.floor(e.lon / 30), near = Object.keys(ABBR).concat('Lagna').filter(g => Math.abs((((e.lon - N.points[g].lon) % 360) + 540) % 360 - 180) <= 3);
@@ -3197,6 +3276,11 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
   document.addEventListener('change', e => { // the year's filter and the finder
     const id = e.target.id;
     if (id === 'c-varga') { state.cvarga = Number(e.target.value); render(); $('#c-chart').scrollIntoView(); return; }
+    if (id === 'm-nak' || id === 'm-pada' || id === 'm-role') {
+      const m = store.match || { nak: 0, pada: 1, role: 'boy' };
+      if (id === 'm-nak') m.nak = Number(e.target.value); else if (id === 'm-pada') m.pada = Number(e.target.value); else m.role = e.target.value;
+      store.match = m; save(); $('#c-match').outerHTML = matchCard(natal()); return;
+    }
     if (id === 'y-filter') { state.yfilter = e.target.value; yrepaint(); return; }
     if (id === 'y-dim') { state.ydim = e.target.checked; yrepaint(); return; }
     if (id !== 'f-k' && id !== 'f-len' && id !== 'f-in') return;

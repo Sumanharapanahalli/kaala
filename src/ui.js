@@ -818,13 +818,13 @@
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -852,6 +852,23 @@
       <div class="tblwrap"><table class="tbl vtbl"><thead><tr><th></th>${order.map((s, i) => `<th title="${JE.RASHI_NAME[s]}">${i + 1}<small>${RASHI_SHORT[s]}</small></th>`).join('')}<th>Sum</th></tr></thead>
       <tbody>${Object.keys(N.av.bav).map(g => `<tr><th scope="row">${g}</th>${order.map(s => cell(N.av.bav[g][s], 5, 2)).join('')}<td>${N.av.bav[g].reduce((a, b) => a + b, 0)}</td></tr>`).join('')}
         <tr class="sav"><th scope="row">All (SAV)</th>${order.map(s => cell(N.av.sav[s], 30, 24)).join('')}<td>${N.av.sav.reduce((a, b) => a + b, 0)}</td></tr></tbody></table></div></div>`;
+  }
+  function matchCard(N) { // Ashta Koota: your Moon with a partner's nakshatra and pada (kept on this device only)
+    const m = store.match || { nak: 0, pada: 1, role: 'boy' }, lon = N.points.Moon.lon, [mn, mp] = JV.moonNakPada(lon), me = [mn, mp, lon % 30], them = [m.nak, m.pada];
+    const r = m.role === 'boy' ? JV.ashtaKoota(me, them) : JV.ashtaKoota(them, me), who = m.role === 'boy' ? ['you', 'partner'] : ['partner', 'you'];
+    const verdict = r.total < 18 ? 'below the traditional minimum of 18' : r.total < 25 ? 'acceptable' : r.total < 33 ? 'good' : 'excellent';
+    const detail = { yoni: `${r.info.boy.animal} (${who[0]}) and ${r.info.girl.animal} (${who[1]})`, gana: `${r.info.boy.gana} and ${r.info.girl.gana}`, nadi: `${r.info.boy.nadi} and ${r.info.girl.nadi}`,
+      maitri: `Moon signs ${JE.RASHI_NAME[r.info.boy.sign]} and ${JE.RASHI_NAME[r.info.girl.sign]}`, bhakoot: `Moon signs ${JE.RASHI_NAME[r.info.boy.sign]} and ${JE.RASHI_NAME[r.info.girl.sign]}` };
+    const sel = (id, opts, v) => `<select id="${id}">${opts.map(([val, l]) => `<option value="${val}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    return `<div class="card" id="c-match"><h3 class="h3">Match (Ashta Koota)</h3>
+      <p class="hint">Your Moon: ${JE.NAK_NAME[mn]} pada ${mp}. Enter your partner's Moon nakshatra and pada (any Jyotish chart shows them). Saved on this device only.</p>
+      <div class="frow"><label>Partner's nakshatra ${sel('m-nak', JE.NAK_NAME.map((n, i) => [i, n]), m.nak)}</label><label>Pada ${sel('m-pada', [1, 2, 3, 4].map(p => [p, p]), m.pada)}</label>
+        <label>You are the ${sel('m-role', [['boy', 'groom'], ['girl', 'bride']], m.role)}</label></div>
+      <p class="lead"><b>${r.total} of 36</b>: ${verdict}.${r.doshas.length ? ` ${esc(r.doshas.join('; '))}.` : ''}</p>
+      <ul class="fbars kbars">${JV.KOOTAS.map(([k, name, max]) => { const f = r.scores[k] / max;
+        return `<li><span class="fl">${name}</span><span class="kb"><i class="${f >= 0.75 ? 't-f2' : f <= 0.25 ? 't-s2' : 't-n0'}" style="width:${(100 * f).toFixed(0)}%"></i></span><span class="fv">${r.scores[k]}/${max}</span></li>`; }).join('')}</ul>
+      <ul class="pts">${JV.KOOTAS.map(([k, name, max, use]) => `<li><b>${name}</b> (${use}): ${r.scores[k]} of ${max}${detail[k] ? `; ${esc(detail[k])}` : ''}.</li>`).join('')}</ul>
+      <p class="hint">North Indian Guna Milan; roles follow the classical groom and bride tables. Some traditions cancel Nadi or Bhakoot dosha (for example when the Moon-sign lords are the same or friends); not applied here. Variants used: Tara by the classical rule, Vashya split at 15° (see docs/JYOTISH.md).</p></div>`;
   }
   function eclipseLine(N, e, tz) { // when, where in the sky, whether it is seen here, and natal points it falls on
     const sign = Math.floor(e.lon / 30), near = Object.keys(ABBR).concat('Lagna').filter(g => Math.abs((((e.lon - N.points[g].lon) % 360) + 540) % 360 - 180) <= 3);
@@ -1326,6 +1343,11 @@
   document.addEventListener('change', e => { // the year's filter and the finder
     const id = e.target.id;
     if (id === 'c-varga') { state.cvarga = Number(e.target.value); render(); $('#c-chart').scrollIntoView(); return; }
+    if (id === 'm-nak' || id === 'm-pada' || id === 'm-role') {
+      const m = store.match || { nak: 0, pada: 1, role: 'boy' };
+      if (id === 'm-nak') m.nak = Number(e.target.value); else if (id === 'm-pada') m.pada = Number(e.target.value); else m.role = e.target.value;
+      store.match = m; save(); $('#c-match').outerHTML = matchCard(natal()); return;
+    }
     if (id === 'y-filter') { state.yfilter = e.target.value; yrepaint(); return; }
     if (id === 'y-dim') { state.ydim = e.target.checked; yrepaint(); return; }
     if (id !== 'f-k' && id !== 'f-len' && id !== 'f-in') return;

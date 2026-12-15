@@ -35,6 +35,8 @@ function rules() {
     vimshottari: { order: M.DASHA_ORDER, years: JE.DASHA_YEARS, levels: JE.DASHA_LEVELS },
     naturalFriendship: { note: '[friends, enemies]; the rest neutral (BPHS)', table: JE.NAT_FRIEND },
     divisionalCharts: { rules: 'Parashari (BPHS), table in docs/JYOTISH.md; code src/vedic.js varga()', charts: JV.VARGAS.map(([n, name, readFor]) => ({ n, name, readFor })) },
+    ashtaKoota: { rules: 'North Indian Guna Milan; variants and differences from PyJHora in docs/JYOTISH.md; code src/vedic.js ashtaKoota()',
+      kootas: JV.KOOTAS.map(([key, name, max, readFor]) => ({ key, name, max, readFor })), tables: JV.KOOTA_TABLES },
   };
 }
 module.exports = { rules, file: path.join(__dirname, '..', 'docs', 'rules.json') };

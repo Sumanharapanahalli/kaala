@@ -34,6 +34,25 @@ for (const [n, early, late] of JV.birthMargins(N, JE)) {
   }
 }
 console.log(`birth-time margins of the ascendant, 16 divisions: agree with minute-by-minute stepping (worst rounding ${worstMargin.toFixed(2)} min)`);
+// Ashta Koota against PyJHora (North Indian), all 108 x 108 nakshatra-pada pairs, koota by koota. Two documented
+// differences: Tara (classical rule: PyJHora scores 0 where both counts fall on Janma, or on Sampat and Parama Mitra) and
+// Bhakoot (PyJHora scores 7 for a Cancer boy with an Aquarius girl, a 6-8 pair; classical 0).
+const kref = require('./ref_koota.json'), KEYS = ['varna', 'vashya', 'tara', 'yoni', 'maitri', 'gana', 'bhakoot', 'nadi'];
+const kdiff = Object.fromEntries(KEYS.map(k => [k, 0])), unexplained = [];
+for (const [bn, bp, gn, gp, ...v] of kref.rows) {
+  const r = JV.ashtaKoota([bn - 1, bp], [gn - 1, gp]);
+  KEYS.forEach((k, i) => {
+    if (r.scores[k] === v[i]) return;
+    kdiff[k]++;
+    const c1 = ((bn - gn + 27) % 27 + 1) % 9, c2 = ((gn - bn + 27) % 27 + 1) % 9, bs = Math.floor(((bn - 1) * 4 + bp - 1) / 9), gs = Math.floor(((gn - 1) * 4 + gp - 1) / 9);
+    const documented = (k === 'tara' && ['1|1', '0|2', '2|0'].includes(`${c1}|${c2}`) && r.scores.tara === 3 && v[i] === 0)
+      || (k === 'bhakoot' && bs === 3 && gs === 10 && r.scores.bhakoot === 0 && v[i] === 7)
+      || (k === 'vashya' && [bs, gs].some(s => s === 8 || s === 9)); // PyJHora splits Sagittarius and Capricorn by nakshatra halves, not at 15°
+    if (!documented) unexplained.push(`${k} boy ${bn}.${bp} girl ${gn}.${gp}: ours ${r.scores[k]}, PyJHora ${v[i]}`);
+  });
+}
+console.log(`Ashta Koota vs PyJHora over ${kref.rows.length} pairs: ${KEYS.map(k => `${k} ${kdiff[k] ? `${kdiff[k]} documented differences` : 'identical'}`).join(', ')}`);
+unexplained.slice(0, 8).forEach(u => fails.push(u));
 // eclipses: date (UTC) and kind, from the published catalogues
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
