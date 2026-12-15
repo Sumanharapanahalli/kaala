@@ -196,6 +196,27 @@
         mrityu: MRITYU[g] ? Math.abs(d - MRITYU[g][s]) <= 1 : false };
     });
   }
+  // ---- Yogini (36-year cycle) and Ashtottari (108 years) dashas from the natal Moon; years of 365.25 days, as for Vimshottari
+  const YOGINI = [['Mangala', 'Moon', 1], ['Pingala', 'Sun', 2], ['Dhanya', 'Jupiter', 3], ['Bhramari', 'Mars', 4], ['Bhadrika', 'Mercury', 5],
+    ['Ulka', 'Saturn', 6], ['Siddha', 'Venus', 7], ['Sankata', 'Rahu', 8]];
+  const ASHTOTTARI = [['Sun', 6], ['Moon', 15], ['Mars', 8], ['Mercury', 17], ['Saturn', 10], ['Jupiter', 19], ['Rahu', 12], ['Venus', 21]].map(([l, y]) => [l, l, y]);
+  const ASHTOTTARI_NAKS = [[5, 6, 7, 8], [9, 10, 11], [12, 13, 14, 15], [16, 17, 18], [19, 20, 21], [22, 23, 24], [25, 26, 0, 1], [2, 3, 4]]; // from Ardra; Abhijit dropped
+  function altDasha(N, system, upTo) { // mahas with their antars, from the one running at birth until upTo (ms)
+    const list = system === 'yogini' ? YOGINI : ASHTOTTARI, total = system === 'yogini' ? 36 : 108, YEAR = 365.25 * 864e5;
+    const pos = (N.points.Moon.lon * 27) / 360, nk = Math.floor(pos);
+    // the Yogini starts (nakshatra number + 3) mod 8 into its list; Ashtottari's balance runs over the whole group of nakshatras
+    const i0 = system === 'yogini' ? (nk + 3) % 8 : ASHTOTTARI_NAKS.findIndex(g => g.includes(nk));
+    const done = system === 'yogini' ? pos - nk : (ASHTOTTARI_NAKS[i0].indexOf(nk) + pos - nk) / ASHTOTTARI_NAKS[i0].length;
+    const out = [];
+    for (let k = 0, t = N.birthMs - done * list[i0][2] * YEAR; t < upTo; k++) {
+      const [name, lord, y] = list[(i0 + k) % 8];
+      let a = t;
+      const antars = list.map((_, j) => { const [n2, l2, y2] = list[(i0 + k + j) % 8], r = { name: n2, lord: l2, start: a, end: a + ((y * y2) / total) * YEAR }; a = r.end; return r; });
+      out.push({ name, lord, start: t, end: t + y * YEAR, antars });
+      t += y * YEAR;
+    }
+    return out;
+  }
   // ---- Varshaphala (Tajaka): the chart of the moment the Sun returns to its birth sidereal longitude
   const SID_YEAR = 365.256363 * 864e5, wrap180 = d => ((d % 360) + 540) % 360 - 180;
   function varsha(N, JE, age, lat = N.birthLat, lon = N.birthLon) { // age: completed years; lat, lon: where the year is cast
@@ -212,5 +233,5 @@
   }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha, degrees };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha, degrees, altDasha };
 });

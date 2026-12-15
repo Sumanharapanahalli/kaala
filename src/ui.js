@@ -820,13 +820,13 @@
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-degrees', 'Degrees'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-degrees', 'Degrees'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-altdasha', 'Other dashas'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${degreesCard(N)}${jaiminiCard(N)}${varshaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${degreesCard(N)}${jaiminiCard(N)}${varshaCard(N)}${altDashaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -879,6 +879,16 @@
       <h4>Arudha padas</h4><div class="tblwrap"><table class="tbl jtbl"><thead><tr><th>Pada</th><th>Sign</th><th>House</th></tr></thead><tbody>
         ${JV.arudhas(N).map(a => `<tr><th scope="row">A${a.n} ${a.name}</th><td>${JE.RASHI_NAME[a.sign]}${a.alt === null ? '' : `<br><small>${JE.RASHI_NAME[a.alt]} with ${a.coLord} as lord</small>`}</td><td>${fromL(a.sign)}${a.alt === null ? '' : `<br><small>${fromL(a.alt)}</small>`}</td></tr>`).join('')}</tbody></table></div>
       <p class="hint">Karakas rank the planets by degree within their sign, highest first; in the eight scheme Rahu counts back from the end of its sign. A pada counts from the house to its lord and as far again; if that lands on the house or the 7th from it, the 10th from there is taken. Scorpio and Aquarius have a second lord (Ketu, Rahu); where it gives another pada, both are shown.</p></div>`;
+  }
+  function altDashaCard(N) { // Yogini and Ashtottari: the running periods and the next ones; display only
+    const now = Date.now(), label = x => (x.name === x.lord ? x.lord : `${x.name} (${x.lord})`);
+    const part = (sys, title) => {
+      const ms = JV.altDasha(N, sys, now + 60 * 365.25 * 864e5), i = ms.findIndex(m => m.start <= now && now < m.end), a = ms[i].antars.find(x => x.start <= now && now < x.end);
+      return `<h4>${title}</h4><ul class="pts"><li><b>Now:</b> ${label(ms[i])} until ${longDate(ms[i].end)}; within it ${label(a)} until ${longDate(a.end)}.</li>
+        <li><b>Next:</b> ${ms.slice(i + 1, i + 4).map(x => `${label(x)} from ${longDate(x.start)}`).join(', ')}.</li></ul>`;
+    };
+    return `<div class="card" id="c-altdasha"><h3 class="h3">Other dashas</h3>${part('yogini', 'Yogini (36-year cycle)')}${part('ashtottari', 'Ashtottari (108 years)')}
+      <p class="hint">Both run from the natal Moon, with years of 365.25 days as for Vimshottari. BPHS uses Ashtottari when Rahu is in a kendra or trikona from the lagna lord, but not in the lagna. Period starts agree with an independent implementation within 5 days.</p></div>`;
   }
   function varshaCard(N) { // Tajaka year chart, cast for where you live now; display only
     let now = Math.floor((Date.now() - N.birthMs) / (365.256363 * 864e5));

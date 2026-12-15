@@ -2017,6 +2017,27 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
         mrityu: MRITYU[g] ? Math.abs(d - MRITYU[g][s]) <= 1 : false };
     });
   }
+  // ---- Yogini (36-year cycle) and Ashtottari (108 years) dashas from the natal Moon; years of 365.25 days, as for Vimshottari
+  const YOGINI = [['Mangala', 'Moon', 1], ['Pingala', 'Sun', 2], ['Dhanya', 'Jupiter', 3], ['Bhramari', 'Mars', 4], ['Bhadrika', 'Mercury', 5],
+    ['Ulka', 'Saturn', 6], ['Siddha', 'Venus', 7], ['Sankata', 'Rahu', 8]];
+  const ASHTOTTARI = [['Sun', 6], ['Moon', 15], ['Mars', 8], ['Mercury', 17], ['Saturn', 10], ['Jupiter', 19], ['Rahu', 12], ['Venus', 21]].map(([l, y]) => [l, l, y]);
+  const ASHTOTTARI_NAKS = [[5, 6, 7, 8], [9, 10, 11], [12, 13, 14, 15], [16, 17, 18], [19, 20, 21], [22, 23, 24], [25, 26, 0, 1], [2, 3, 4]]; // from Ardra; Abhijit dropped
+  function altDasha(N, system, upTo) { // mahas with their antars, from the one running at birth until upTo (ms)
+    const list = system === 'yogini' ? YOGINI : ASHTOTTARI, total = system === 'yogini' ? 36 : 108, YEAR = 365.25 * 864e5;
+    const pos = (N.points.Moon.lon * 27) / 360, nk = Math.floor(pos);
+    // the Yogini starts (nakshatra number + 3) mod 8 into its list; Ashtottari's balance runs over the whole group of nakshatras
+    const i0 = system === 'yogini' ? (nk + 3) % 8 : ASHTOTTARI_NAKS.findIndex(g => g.includes(nk));
+    const done = system === 'yogini' ? pos - nk : (ASHTOTTARI_NAKS[i0].indexOf(nk) + pos - nk) / ASHTOTTARI_NAKS[i0].length;
+    const out = [];
+    for (let k = 0, t = N.birthMs - done * list[i0][2] * YEAR; t < upTo; k++) {
+      const [name, lord, y] = list[(i0 + k) % 8];
+      let a = t;
+      const antars = list.map((_, j) => { const [n2, l2, y2] = list[(i0 + k + j) % 8], r = { name: n2, lord: l2, start: a, end: a + ((y * y2) / total) * YEAR }; a = r.end; return r; });
+      out.push({ name, lord, start: t, end: t + y * YEAR, antars });
+      t += y * YEAR;
+    }
+    return out;
+  }
   // ---- Varshaphala (Tajaka): the chart of the moment the Sun returns to its birth sidereal longitude
   const SID_YEAR = 365.256363 * 864e5, wrap180 = d => ((d % 360) + 540) % 360 - 180;
   function varsha(N, JE, age, lat = N.birthLat, lon = N.birthLon) { // age: completed years; lat, lon: where the year is cast
@@ -2033,7 +2054,7 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
   }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha, degrees };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha, degrees, altDasha };
 });
 
 </script>
@@ -2860,13 +2881,13 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-degrees', 'Degrees'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-degrees', 'Degrees'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-altdasha', 'Other dashas'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${degreesCard(N)}${jaiminiCard(N)}${varshaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${degreesCard(N)}${jaiminiCard(N)}${varshaCard(N)}${altDashaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -2919,6 +2940,16 @@ globalThis.KAALA_STORE = 'kaala.public.v1';
       <h4>Arudha padas</h4><div class="tblwrap"><table class="tbl jtbl"><thead><tr><th>Pada</th><th>Sign</th><th>House</th></tr></thead><tbody>
         ${JV.arudhas(N).map(a => `<tr><th scope="row">A${a.n} ${a.name}</th><td>${JE.RASHI_NAME[a.sign]}${a.alt === null ? '' : `<br><small>${JE.RASHI_NAME[a.alt]} with ${a.coLord} as lord</small>`}</td><td>${fromL(a.sign)}${a.alt === null ? '' : `<br><small>${fromL(a.alt)}</small>`}</td></tr>`).join('')}</tbody></table></div>
       <p class="hint">Karakas rank the planets by degree within their sign, highest first; in the eight scheme Rahu counts back from the end of its sign. A pada counts from the house to its lord and as far again; if that lands on the house or the 7th from it, the 10th from there is taken. Scorpio and Aquarius have a second lord (Ketu, Rahu); where it gives another pada, both are shown.</p></div>`;
+  }
+  function altDashaCard(N) { // Yogini and Ashtottari: the running periods and the next ones; display only
+    const now = Date.now(), label = x => (x.name === x.lord ? x.lord : `${x.name} (${x.lord})`);
+    const part = (sys, title) => {
+      const ms = JV.altDasha(N, sys, now + 60 * 365.25 * 864e5), i = ms.findIndex(m => m.start <= now && now < m.end), a = ms[i].antars.find(x => x.start <= now && now < x.end);
+      return `<h4>${title}</h4><ul class="pts"><li><b>Now:</b> ${label(ms[i])} until ${longDate(ms[i].end)}; within it ${label(a)} until ${longDate(a.end)}.</li>
+        <li><b>Next:</b> ${ms.slice(i + 1, i + 4).map(x => `${label(x)} from ${longDate(x.start)}`).join(', ')}.</li></ul>`;
+    };
+    return `<div class="card" id="c-altdasha"><h3 class="h3">Other dashas</h3>${part('yogini', 'Yogini (36-year cycle)')}${part('ashtottari', 'Ashtottari (108 years)')}
+      <p class="hint">Both run from the natal Moon, with years of 365.25 days as for Vimshottari. BPHS uses Ashtottari when Rahu is in a kendra or trikona from the lagna lord, but not in the lagna. Period starts agree with an independent implementation within 5 days.</p></div>`;
   }
   function varshaCard(N) { // Tajaka year chart, cast for where you live now; display only
     let now = Math.floor((Date.now() - N.birthMs) / (365.256363 * 864e5));

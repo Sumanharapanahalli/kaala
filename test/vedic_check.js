@@ -151,6 +151,23 @@ for (const [lon, expect] of [[0.5, true], [358, true], [116.7, true], [116.6, fa
   if (x.gandanta !== expect) fails.push(`gandanta at ${lon}°: ${x.gandanta}`);
 }
 console.log(`sensitive degrees vs PyJHora over ${dref.rows.length} charts: Pushkara navamsa and bhaga identical for the nine grahas; Mrityu bhaga (Sun to Saturn) finds all of PyJHora's, plus ${wider} from the wider 1° orb; Gandanta edges exact`);
+// Yogini and Ashtottari against PyJHora (black box) for ten fictional births: maha and antar lords in order, maha starts within 5 days
+const aref = require('./ref_dashas.json'), APID = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu'];
+const altWorst = { yogini: [0, 0], ashtottari: [0, 0] }; // [maha, antar] worst gap in days
+for (const b of aref.births) {
+  const NB = JE.natalChart({ birth: b.birth, lat: 13.0827, lon: 80.2707 }), ms = jd => (jd - 2440587.5) * 864e5 - 5.5 * 36e5;
+  for (const sys of ['yogini', 'ashtottari']) {
+    const rows = b[sys], ours = JV.altDasha(NB, sys, ms(rows[rows.length - 1][1]) + 1).flatMap(m => m.antars.map(a => [m, a]));
+    rows.forEach(([[ml, al], start], i) => {
+      const [m, a] = ours[i] || [];
+      if (!m || m.lord !== APID[ml] || a.lord !== APID[al]) { fails.push(`${sys} ${b.birth} row ${i}: ours ${m && m.lord}/${a && a.lord}, PyJHora ${APID[ml]}/${APID[al]}`); return; }
+      const gap = Math.abs(a.start - ms(start)) / 864e5;
+      if (ml === al) { altWorst[sys][0] = Math.max(altWorst[sys][0], gap); if (gap > 5) fails.push(`${sys} ${b.birth} maha ${m.lord} starts ${gap.toFixed(1)} days apart`); }
+      altWorst[sys][1] = Math.max(altWorst[sys][1], gap);
+    });
+  }
+}
+console.log(`Yogini and Ashtottari vs PyJHora, ${aref.births.length} births over 108 years: lords identical; maha starts within ${altWorst.yogini[0].toFixed(1)} and ${altWorst.ashtottari[0].toFixed(1)} days, antar starts within ${altWorst.yogini[1].toFixed(1)} and ${altWorst.ashtottari[1].toFixed(1)} days`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

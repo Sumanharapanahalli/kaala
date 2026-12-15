@@ -154,6 +154,16 @@ XALEN's `gandanta.rs`, `pushkara.rs` and `mrityu_bhaga.rs`, checked against PyJH
 | Pushkara bhaga | the 21st degree of fire signs, 14th of earth, 24th of air, 7th of water, counted as that degree (20–21° and so on) | identical. XALEN uses a per-sign table it attributes to Jataka Parijata; the element rule was taken because an independent implementation agrees with it exactly. |
 | Mrityu bhaga | within 1° (XALEN's orb) of the commonly quoted degree for the planet and sign, Sun to Saturn | every placement PyJHora finds is found here; its orb is narrower, so Kaala flags 297 more. XALEN's Moon row differs from the common one (it resembles the lagna row), so the common Moon row is used. The node and lagna rows vary between sources and are left out. |
 
+## Other dashas (Chart page)
+
+XALEN's `yogini.rs` and `ashtottari.rs`, with antardashas added. Both run from the natal Moon, with years of 365.25 days as for Vimshottari. Each antardasha takes its share in proportion (maha years × antar years ÷ the cycle), starting with the maha lord.
+
+- **Yogini, a 36-year cycle.** The eight yoginis are Mangala (Moon, 1 year), Pingala (Sun, 2), Dhanya (Jupiter, 3), Bhramari (Mars, 4), Bhadrika (Mercury, 5), Ulka (Saturn, 6), Siddha (Venus, 7) and Sankata (Rahu, 8). The first is (birth nakshatra number + 3) mod 8, and its balance is the unrun part of the birth nakshatra.
+- **Ashtottari, 108 years.** Sun 6, Moon 15, Mars 8, Mercury 17, Saturn 10, Jupiter 19, Rahu 12 and Venus 21 years. Each lord rules a group of nakshatras from Ardra, in groups of 4, 3, 4, 3, 3, 3, 4 and 3 (Abhijit dropped). The balance is the unrun part of the whole group, as in BPHS.
+  - XALEN takes the balance from the birth nakshatra alone. That puts its dates years away from the group rule, so it is not followed.
+  - BPHS applies Ashtottari when Rahu is in a kendra or trikona from the lagna lord, but not in the lagna. The card says so rather than deciding.
+- **Against PyJHora (black box), ten fictional births over 108 years** (`test/ref_dashas.json`): maha and antar lords identical. Maha starts agree within 4 days and antar starts within 5. PyJHora's period lengths follow its own year count, hence the small drift.
+
 ## Jaimini (Chart page)
 
 XALEN's `jaimini.rs` set: chara karakas and arudha padas. `test/vedic_check.js` compares both with PyJHora (black box) on 1,000 random charts (`test/ref_jaimini.json`).
@@ -191,7 +201,7 @@ Also not implemented:
 - Durmuhurta, Varjyam and Amrit Kalam: their tables vary between sources.
 - **Panchaka.** XALEN's `(weekday + nakshatra) mod 9` is not the classical rule. The classical rule counts tithi, weekday, nakshatra and the rising sign, so it changes with each lagna through the day.
 - Vimshopaka.
-- Yogini or Chara dashas as cross-checks.
+- Jaimini Chara dasha: a sign-based dasha whose rules vary between schools.
 - Birth-time rectification: best done from dated life events against dasha periods; not in the app.
 
 ## Sources
