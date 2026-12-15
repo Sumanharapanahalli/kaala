@@ -2681,6 +2681,33 @@
    "varnaRank": "water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl"
   }
  },
+ "jaimini": {
+  "rules": "chara karakas by degree in sign (eight scheme: Rahu counted back from the end of its sign); arudha pada = as far from the lord as the lord is from the house, the 1st or 7th from the house becoming the 10th from there; Scorpio and Aquarius also with Ketu and Rahu as lord; code src/vedic.js",
+  "karakasEight": [
+   "Atmakaraka",
+   "Amatyakaraka",
+   "Bhratrikaraka",
+   "Matrikaraka",
+   "Pitrikaraka",
+   "Putrakaraka",
+   "Gnatikaraka",
+   "Darakaraka"
+  ],
+  "padas": [
+   "A1 Arudha Lagna",
+   "A2 Dhana",
+   "A3 Vikrama",
+   "A4 Matri",
+   "A5 Mantra",
+   "A6 Roga",
+   "A7 Dara",
+   "A8 Mrityu",
+   "A9 Pitri",
+   "A10 Rajya",
+   "A11 Labha",
+   "A12 Upapada"
+  ]
+ },
  "yogasAndDoshas": {
   "rules": "XALEN's set by whole signs; notes and PyJHora differences in docs/JYOTISH.md; code src/vedic.js yogas()",
   "list": [

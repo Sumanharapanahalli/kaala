@@ -165,7 +165,23 @@
       y('graha_yuddha', 'Graha Yuddha (planetary war)', 'dosha', war.length > 0, 'two of Mars to Saturn within 1° of longitude', war),
     ];
   }
+  // ---- Jaimini: chara karakas (Jaimini's seven, Parashara's eight with Rahu) and the twelve arudha padas
+  const KARAKAS = ['Atmakaraka', 'Amatyakaraka', 'Bhratrikaraka', 'Matrikaraka', 'Pitrikaraka', 'Putrakaraka', 'Gnatikaraka', 'Darakaraka'];
+  function charaKarakas(N, eight) { // highest degree in its sign first; in the eight scheme Rahu counts back from the end of its sign
+    const deg = g => (g === 'Rahu' ? 30 - (N.points.Rahu.lon % 30) : N.points[g].lon % 30);
+    const names = eight ? KARAKAS : KARAKAS.filter(k => k !== 'Pitrikaraka');
+    return [...SEVEN, ...(eight ? ['Rahu'] : [])].sort((a, b) => deg(b) - deg(a)).map((planet, i) => ({ karaka: names[i], planet, deg: deg(planet) }));
+  }
+  const PADAS = ['Arudha Lagna', 'Dhana', 'Vikrama', 'Matri', 'Mantra', 'Roga', 'Dara', 'Mrityu', 'Pitri', 'Rajya', 'Labha', 'Upapada'];
+  const CO_LORD = { 7: 'Ketu', 10: 'Rahu' }; // Scorpio and Aquarius have a second lord in Jaimini
+  function arudhas(N) { // A1..A12: count from the house to its lord, as far again; the 1st or 7th from the house becomes the 10th from there
+    const sg = g => N.points[g].sign, pada = (h, l) => { const p = (2 * l - h + 24) % 12, d = (p - h + 12) % 12; return d === 0 || d === 6 ? (p + 9) % 12 : p; };
+    return PADAS.map((name, i) => {
+      const h = (sg('Lagna') + i) % 12, sign = pada(h, sg(SIGN_LORD[h])), alt = CO_LORD[h] ? pada(h, sg(CO_LORD[h])) : sign;
+      return { n: i + 1, name, sign, lord: SIGN_LORD[h], coLord: CO_LORD[h], alt: alt === sign ? null : alt };
+    });
+  }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas };
 });

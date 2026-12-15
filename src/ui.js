@@ -818,13 +818,13 @@
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-jaimini', 'Jaimini'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${jaiminiCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -861,6 +861,16 @@
     };
     return `<div class="card" id="c-yoga"><h3 class="h3">Yogas and doshas</h3>${part('yoga', 'Yogas')}${part('dosha', 'Doshas')}
       <p class="hint">Whole-sign houses. Each line gives the rule used; stricter readings and cancellations are notes, not applied. Checked against an independent implementation (docs/JYOTISH.md).</p></div>`;
+  }
+  function jaiminiCard(N) { // chara karakas in both schemes and the twelve arudha padas; display only
+    const k7 = Object.fromEntries(JV.charaKarakas(N, false).map(k => [k.karaka, k])), cell = k => (k ? `${k.planet} ${k.deg.toFixed(1)}°` : '–');
+    const fromL = s => ordn(((s - N.points.Lagna.sign + 12) % 12) + 1);
+    return `<div class="card" id="c-jaimini"><h3 class="h3">Jaimini</h3>
+      <h4>Chara karakas</h4><div class="tblwrap"><table class="tbl jtbl"><thead><tr><th></th><th>Seven (Jaimini)</th><th>Eight (Parashara)</th></tr></thead><tbody>
+        ${JV.charaKarakas(N, true).map(k => `<tr><th scope="row">${k.karaka}</th><td>${cell(k7[k.karaka])}</td><td>${cell(k)}</td></tr>`).join('')}</tbody></table></div>
+      <h4>Arudha padas</h4><div class="tblwrap"><table class="tbl jtbl"><thead><tr><th>Pada</th><th>Sign</th><th>House</th></tr></thead><tbody>
+        ${JV.arudhas(N).map(a => `<tr><th scope="row">A${a.n} ${a.name}</th><td>${JE.RASHI_NAME[a.sign]}${a.alt === null ? '' : `<br><small>${JE.RASHI_NAME[a.alt]} with ${a.coLord} as lord</small>`}</td><td>${fromL(a.sign)}${a.alt === null ? '' : `<br><small>${fromL(a.alt)}</small>`}</td></tr>`).join('')}</tbody></table></div>
+      <p class="hint">Karakas rank the planets by degree within their sign, highest first; in the eight scheme Rahu counts back from the end of its sign. A pada counts from the house to its lord and as far again; if that lands on the house or the 7th from it, the 10th from there is taken. Scorpio and Aquarius have a second lord (Ketu, Rahu); where it gives another pada, both are shown.</p></div>`;
   }
   function matchCard(N) { // Ashta Koota: your Moon with a partner's nakshatra and pada (kept on this device only)
     const m = store.match || { nak: 0, pada: 1, role: 'boy' }, lon = N.points.Moon.lon, [mn, mp] = JV.moonNakPada(lon), me = [mn, mp, lon % 30], them = [m.nak, m.pada];

@@ -82,6 +82,21 @@ for (const [lons, out] of yref.rows) {
   }
 }
 console.log(`yogas and doshas vs PyJHora over ${yref.rows.length} charts: ${SAME.join(', ')} and Manglik (3 references) identical; documented stricter readings in PyJHora: ${Object.entries(ydiff).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+// Jaimini against PyJHora (black box): its eight-karaka scheme exactly, the seven-karaka order inside it, and the arudha padas;
+// for a house in Scorpio or Aquarius PyJHora picks the stronger of the two lords, so its pada must be one of the two Kaala shows
+const jref = require('./ref_jaimini.json'), PID = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu'];
+let dualPicks = 0;
+for (const [lons, kar, aru] of jref.rows) {
+  const NJ = { points: Object.fromEntries(JV.POINTS.map((g, i) => [g, { lon: lons[i], sign: Math.floor(lons[i] / 30) }])) }, tag = JSON.stringify(lons);
+  const k8 = JV.charaKarakas(NJ, true).map(x => x.planet), k7 = JV.charaKarakas(NJ, false).map(x => x.planet), theirs = kar.map(i => PID[i]);
+  if (k8.join() !== theirs.join()) fails.push(`karakas ${tag}: ours ${k8}, PyJHora ${theirs}`);
+  if (k7.join() !== theirs.filter(g => g !== 'Rahu').join()) fails.push(`seven karakas ${tag}: ${k7}`);
+  JV.arudhas(NJ).forEach((a, i) => {
+    if (a.coLord ? ![a.sign, a.alt ?? a.sign].includes(aru[i]) : a.sign !== aru[i]) fails.push(`A${a.n} ${tag}: ours ${a.sign}/${a.alt}, PyJHora ${aru[i]}`);
+    else if (a.alt !== null && aru[i] === a.alt) dualPicks++;
+  });
+}
+console.log(`Jaimini vs PyJHora over ${jref.rows.length} charts: eight chara karakas identical, seven in the same order; arudha padas identical, PyJHora taking the second lord of Scorpio or Aquarius in ${dualPicks} padas (both shown here)`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

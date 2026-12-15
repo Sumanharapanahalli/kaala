@@ -8,7 +8,7 @@ Kaala is one HTML file. `tools/build.py` inlines everything into `dist/kaala.htm
 | `src/style.css` | All styles. Tone classes `t-s3 … t-f3` set `--tone`; the palette is validated for light and dark. Fonts are inlined as base64. |
 | `src/cities.js` | `globalThis.KAALA_CITIES`: `[name, country, lat, lon, IANA zone]` for place search |
 | `src/engine.js` | `JE`: all astronomy and astrology, with no DOM. As a UMD module it is `globalThis.JE` in the browser and `require()` in Node, which the tests use. |
-| `src/vedic.js` | `JV`: the Chart page's extras as pure functions over longitudes and natal charts. The sixteen divisional charts (`varga`, `vargaChart`, `vargaTable`), birth-time margins (`birthMargins`), Ashta Koota (`ashtaKoota`, `KOOTAS`, `KOOTA_TABLES`, `moonNakPada`) and named yogas and doshas (`yogas`). Display only. UMD like the engine. |
+| `src/vedic.js` | `JV`: the Chart page's extras as pure functions over longitudes and natal charts. The sixteen divisional charts (`varga`, `vargaChart`, `vargaTable`), birth-time margins (`birthMargins`), Ashta Koota (`ashtaKoota`, `KOOTAS`, `KOOTA_TABLES`, `moonNakPada`) named yogas and doshas (`yogas`), and Jaimini chara karakas and arudha padas (`charaKarakas`, `arudhas`). Display only. UMD like the engine. |
 | `src/ui.js` | All rendering and interaction. It reads `JE` and `JV`, and keeps state in `localStorage`. |
 | `vendor/astronomy.browser.min.js` | astronomy-engine (MIT): Sun, Moon and planet positions, sunrise, sidereal time. Tests use `vendor/astronomy.js`. |
 | `vendor/font/` | Tiro Devanagari Sanskrit subsets (OFL) for the mantras |
@@ -67,7 +67,7 @@ Other engine entry points:
 | Day | `viewDay`, `guideCard` (dials), `timelineCard` (ribbon plus slots with exact changes), `ribbon`, `chants`, `whyDay` |
 | Week, Month | `viewWeek`, `viewMonth`, `fillMonth` (fills progressively), `periodPlan`, `whyPeriod`, `shifts` |
 | Year, finder | `viewYear`, `yearScan`, `yfill` (lite plans in 40 ms bursts, nearest days first), `yget`, `ycls`, `findHtml`, `yload`, `ysave` |
-| Chart page | `viewChart` (one page, sticky section links `CHART_SECTIONS`). Dasha: `viewDasha`, `dashaWhy`, `relation`. Charts: `chartView` → `southGrid` or `northChart`, also used by `southChart` in the dasha reasoning. Cards: `chartCard` (any division), `vargaCard`, `avCard`, `yogaCard`, `matchCard` (partner kept in `store.match`), `eclipseCard`, `eclipseLine` (also used for the Year turning points). |
+| Chart page | `viewChart` (one page, sticky section links `CHART_SECTIONS`). Dasha: `viewDasha`, `dashaWhy`, `relation`. Charts: `chartView` → `southGrid` or `northChart`, also used by `southChart` in the dasha reasoning. Cards: `chartCard` (any division), `vargaCard`, `avCard`, `yogaCard`, `jaiminiCard`, `matchCard` (partner kept in `store.match`), `eclipseCard`, `eclipseLine` (also used for the Year turning points). |
 | Explanations | `popHtml` (kinds: moment, slot or wheel, cell, day, yday, gauge), `gauge`, `factorBars`, `barRows`, `planetTable`, `actFactors` |
 | Settings | `viewSettings`, `wireSettings`, `saveCopy` (a copy of this page with or without your details), `addToCalendar` (.ics) |
 | Chant mode | `openJapa`, `countJapa`, `japaControl`, `drawJapa`, `beep`, `audioOn`, `earOn`, `mediaMeta` |

@@ -140,11 +140,23 @@ Left out:
 - **Pitra dosha.** XALEN's triggers (the Sun with Saturn in the 9th, Rahu or Saturn in the 9th, the 9th lord debilitated) and PyJHora's agree on 243 of 1,000 charts, and PyJHora finds one in most charts. There is no settled definition to check against.
 - **Sunapha, Anapha, Durudhura, Vesi, Vasi, Ubhayachari, Adhi and Amala.** They are not in XALEN's set, and PyJHora reads each differently from the textbook rule.
 
+## Jaimini (Chart page)
+
+XALEN's `jaimini.rs` set: chara karakas and arudha padas. `test/vedic_check.js` compares both with PyJHora (black box) on 1,000 random charts (`test/ref_jaimini.json`).
+
+- **Chara karakas.** The planets rank by their degree within their sign, highest first: Atmakaraka, Amatyakaraka, Bhratrikaraka, Matrikaraka, (Pitrikaraka,) Putrakaraka, Gnatikaraka, Darakaraka.
+  - Both schemes are shown. Jaimini's seven uses the Sun to Saturn, as XALEN does. Parashara's eight (BPHS) adds Rahu, counting its degree back from the end of its sign, as PyJHora does.
+  - The eight match PyJHora exactly, and the seven keep the same order without Rahu.
+- **Arudha padas A1 to A12.** Count from the house to its lord, then as far again. If that lands on the house itself or the 7th from it, the 10th from there is taken (BPHS; XALEN's rule).
+  - A1 is the Arudha Lagna and A12 the Upapada.
+  - Scorpio and Aquarius have a second lord in Jaimini (Ketu and Rahu). Which lord is stronger is judged differently across texts, so where the second lord gives another pada, both are shown.
+  - PyJHora picks one by its own strength rule. In 835 of those padas it took the second lord, and its answer is always one of the two shown.
+- **Not shown:** rashi drishti (sign aspects) is a fixed table rather than chart data. Chara dasha is not in XALEN's set.
+
 ## Not implemented (yet)
 
 These are the next Chart-page batches, each to be checked against an independent implementation:
 - Shadbala.
-- Jaimini chara karakas, arudhas and Chara dasha.
 - KP star and sub lords with Placidus cusps.
 - Varshaphala (solar return, muntha).
 

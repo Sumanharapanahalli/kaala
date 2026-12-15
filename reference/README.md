@@ -11,7 +11,8 @@ This is the Python pipeline the app was ported from. It computes with Swiss Ephe
 | `xalen_refs.mjs` | Writes `test/ref_vargas.json` from XALEN Ephemeris, used as a black box: Node, with the pinned `@xalen/wasm@0.7.0` unpacked locally; the steps are in the file |
 | `pyjhora_koota.py` | Writes `test/ref_koota.json`: PyJHora's North Indian Ashta Koota for every pada pair, used as a black box; run in the cross-check image |
 | `pyjhora_yogas.py` | Writes `test/ref_yogas.json`: PyJHora's yogas and doshas for 1,000 random charts (longitudes kept), used as a black box; run in the cross-check image |
-| `pyjhora_probe.py` … `pyjhora_probe4.py` | List what PyJHora offers and how its functions are called, for the Chart-page batches; run in the cross-check image |
+| `pyjhora_jaimini.py` | Writes `test/ref_jaimini.json`: PyJHora's chara karakas and arudha padas for 1,000 random charts, used as a black box; run in the cross-check image |
+| `pyjhora_probe.py` … `pyjhora_probe5.py` | List what PyJHora offers and how its functions are called, for the Chart-page batches; run in the cross-check image |
 | `crosscheck.py` | An independent check of `engine.py`'s birth chart against PyJHora (Lahiri, mean node), in its own image (`crosscheck.Dockerfile`) |
 
 ## Run

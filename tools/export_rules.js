@@ -37,6 +37,9 @@ function rules() {
     divisionalCharts: { rules: 'Parashari (BPHS), table in docs/JYOTISH.md; code src/vedic.js varga()', charts: JV.VARGAS.map(([n, name, readFor]) => ({ n, name, readFor })) },
     ashtaKoota: { rules: 'North Indian Guna Milan; variants and differences from PyJHora in docs/JYOTISH.md; code src/vedic.js ashtaKoota()',
       kootas: JV.KOOTAS.map(([key, name, max, readFor]) => ({ key, name, max, readFor })), tables: JV.KOOTA_TABLES },
+    jaimini: { rules: 'chara karakas by degree in sign (eight scheme: Rahu counted back from the end of its sign); arudha pada = as far from the lord as the lord is from the house, the 1st or 7th from the house becoming the 10th from there; Scorpio and Aquarius also with Ketu and Rahu as lord; code src/vedic.js',
+      karakasEight: JV.charaKarakas({ points: Object.fromEntries(JV.POINTS.map(g => [g, { lon: 0, sign: 0 }])) }, true).map(k => k.karaka),
+      padas: JV.arudhas({ points: Object.fromEntries(JV.POINTS.map(g => [g, { lon: 0, sign: 0 }])) }).map(a => `A${a.n} ${a.name}`) },
     yogasAndDoshas: { rules: 'XALEN\'s set by whole signs; notes and PyJHora differences in docs/JYOTISH.md; code src/vedic.js yogas()',
       list: JV.yogas({ points: Object.fromEntries(JV.POINTS.map(g => [g, { lon: 0, sign: 0 }])) }).map(({ key, name, kind, rule }) => ({ key, name: key === 'kala_sarpa' ? 'Kaal Sarp or Kaal Amrit' : name, kind, rule })) },
   };
