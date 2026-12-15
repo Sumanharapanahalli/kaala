@@ -49,6 +49,16 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work python:3.11-slim pyth
 docker run --rm -v "$PWD":/app -w /app node:20-slim sh /app/test/run_all.sh
 ```
 
+## For your AI agent
+
+Your personal agent can plan by the same answers you see: Claude, Hermes, Gemini CLI, Codex, or anything that speaks MCP or runs a command. `agent/` serves Kaala's engine as eight tools:
+- rank your free slots for a call or a contract;
+- find the best week for a trip;
+- summarise a day;
+- show the running periods.
+
+It runs locally and never hands out your birth details. Set-up: [agent/README.md](agent/README.md).
+
 ## For contributors and coding agents
 
 Start with [AGENTS.md](AGENTS.md): the commands, the rules that must hold, where to change what, and when a change is done. [llms.txt](llms.txt) indexes the docs. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps every file and function.

@@ -483,6 +483,29 @@
     return out;
   }
 
+  // ---- the finder, shared by the Year tab and the agent tools: the best stretches of len days for one key (docs/SCORING.md, Finder)
+  // values: each date's unrounded value, null where unknown; planOf(date): a full day plan, read only for the few candidates that need it
+  function findStretches({ dates, values, len, key, planOf, now = Date.now(), count = 5 }) {
+    const r5 = v => 5 * Math.round(v / 5), isAct = !CATS.includes(key) && key !== 'overall', all = [];
+    for (let i = 0; i + len <= values.length; i++) {
+      const seg = values.slice(i, i + len);
+      if (!seg.some(x => x === null)) all.push({ i, seg, mean: seg.reduce((s, x) => s + x, 0) / len, min: Math.min(...seg), bad: seg.filter(x => r5(x) <= 40).length });
+    }
+    const val = s => (key === 'overall' ? CATS.reduce((t, c) => t + s.scores[c], 0) : s.scores[key]);
+    const bestOf = pl => (isAct ? pl.actBest[key] : pl.slots.reduce((p, s) => (val(s) > val(p) ? s : p)));
+    const maxBad = len <= 7 ? 0 : Math.floor(len / 7); // long stays: at most one strained day a week
+    const picks = [];
+    for (const w of all.filter(x => x.bad <= maxBad && r5(x.seg[0]) > 40).sort((p, q) => q.mean - p.mean)) {
+      if (picks.length >= count) break;
+      if (picks.some(p => Math.abs(p.i - w.i) < len)) continue; // the best stretches that do not overlap
+      const pl = planOf(dates[w.i]), best = bestOf(pl);
+      if (best.start + 3600e3 < now) continue; // the first day's best hour has gone
+      if ((key === 'travel' || key === 'start') && (pl.actAvg[key] < 55 || pl.reason.moon.some(m => m.chandrashtama && m.start <= best.start && best.start < m.end))) continue; // the departure decides
+      picks.push({ ...w, best, pct: Math.max(1, Math.round((100 * (all.filter(x => x.mean > w.mean).length + 1)) / all.length)) });
+    }
+    return { picks, total: all.length };
+  }
+
   // ---- slow-planet turning points over a stretch of days: sign changes of Jupiter, Saturn and the nodes, Jupiter and Saturn stations
   function slowEvents(N, a, b) { // sampled once a day, so dates are good to the day
     const out = [], G = ['Jupiter', 'Saturn', 'Rahu', 'Ketu'];
@@ -818,7 +841,7 @@
 
   return { natalChart, dayPlan, CATS, ACTS: ACTS.map(([k, name, houses, karakas]) => ({ k, name, houses, karakas })), RASHI_NAME, NAK_NAME,
     TRAIT, THEME, AREA_OF_HOUSE, SAY, CARE, MANTRA, parts, hhmm, addDays, localTime,
-    dashaChain, dashaRange, dashaPoints, transitAt, slowEvents, eclipses, packDay, unpackDay, DASHA_LEVELS, DASHA_YEARS, NAT_FRIEND, natureOf: (N, g) => natureOf(N, g),
+    dashaChain, dashaRange, dashaPoints, transitAt, slowEvents, eclipses, packDay, unpackDay, findStretches, DASHA_LEVELS, DASHA_YEARS, NAT_FRIEND, natureOf: (N, g) => natureOf(N, g),
     offsetMin, SCORING_VERSION, _internal: { sidLon, ascSid, at, ayan, round5, dashaAt, panchanga, ACT_CAL, ACT_SD },
     // every table and weight the scores use, for tools/export_rules.js (docs/rules.json); read-only by convention
     MODEL: { HOUSE_WEIGHT, PENALTY, NATURE, DASHA_WEIGHT, SLOW_WEIGHT, W, W_KARAKA, ACT_SD, ACT_CAL, WAKING, GOCHARA,

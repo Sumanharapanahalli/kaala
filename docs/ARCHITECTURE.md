@@ -10,6 +10,8 @@ Kaala is one HTML file. `tools/build.py` inlines everything into `dist/kaala.htm
 | `src/engine.js` | `JE`: all astronomy and astrology, with no DOM. As a UMD module it is `globalThis.JE` in the browser and `require()` in Node, which the tests use. |
 | `src/vedic.js` | `JV`: the Chart page's extras as pure functions over longitudes and natal charts. The sixteen divisional charts (`varga`, `vargaChart`, `vargaTable`), birth-time margins (`birthMargins`), Ashta Koota (`ashtaKoota`, `KOOTAS`, `KOOTA_TABLES`, `moonNakPada`) named yogas and doshas (`yogas`), sensitive degrees (`degrees`: Gandanta, Pushkara, Mrityu bhaga), Jaimini chara karakas and arudha padas (`charaKarakas`, `arudhas`), the Tajaka year chart (`varsha`: solar return, year chart, Muntha), and Yogini and Ashtottari dashas (`altDasha`). Display only. UMD like the engine. |
 | `src/ui.js` | All rendering and interaction. It reads `JE` and `JV`, and keeps state in `localStorage`. |
+| `agent/kaala.js` | The agent tools over `JE` and `JV` (Node, no dependencies): `rank_times`, `best_windows`, `find_dates`, `day_summary`, `now`, `periods`, `chart`, `activities`, plus the server `INSTRUCTIONS`. It caches full plans (LRU, 60) and packed lite plans, as the app does. Not part of `dist/`. |
+| `agent/mcp.js`, `agent/cli.js` | MCP over stdio (the `initialize` era and 2026-07-28), and the same tools as JSON from a shell |
 | `vendor/astronomy.browser.min.js` | astronomy-engine (MIT): Sun, Moon and planet positions, sunrise, sidereal time. Tests use `vendor/astronomy.js`. |
 | `vendor/font/` | Tiro Devanagari Sanskrit subsets (OFL) for the mantras |
 

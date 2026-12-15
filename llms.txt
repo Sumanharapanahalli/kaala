@@ -12,7 +12,12 @@ Key facts:
 - Activity scores are calibrated to mean 50 and spread 9 across 40 random charts. Explanations add up exactly.
 - Positions match Swiss Ephemeris within 13″ for the planets. For birth dates the Moon is within 4.2″ (mean 0.85″). Dasha dates depend on the natal Moon and, far more, on the birth time.
 
-## Start here
+## Use Kaala from an agent (scheduling, planning)
+
+- [agent/README.md](agent/README.md): connect Claude, Hermes, Gemini CLI, Codex or any MCP client; the tools rank_times, best_windows, find_dates, day_summary, now, periods, chart, activities; how an agent should use the answers
+- [agent/mcp.js](agent/mcp.js): the MCP server (stdio, no dependencies); [agent/cli.js](agent/cli.js): the same tools as JSON from a shell; [agent/kaala.js](agent/kaala.js): the tools themselves
+
+## Start here (changing Kaala)
 
 - [AGENTS.md](AGENTS.md): commands, the rules that must hold, where to change what, definition of done
 - [README.md](README.md): what the app does, how to use and share it

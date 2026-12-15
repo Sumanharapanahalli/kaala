@@ -8,6 +8,8 @@ Kaala is a single-file, offline web app that reads a Vedic (Jyotish) birth chart
 
 Everything is computed in the browser, and nothing leaves the device. This file is for coding agents and the people who direct them. `llms.txt` is the short index.
 
+**To use Kaala rather than change it** (for example, so a personal agent can schedule by it), read `agent/README.md`. `agent/` serves the same engine to agents as MCP tools and as a JSON command line, and its answers equal what the app shows.
+
 ## Read only what your task needs
 
 | Need | Read |
@@ -72,7 +74,8 @@ Run these in containers, from the repo root. Nothing is installed on the host.
 | Change the astronomy | `sidLon`, `ascSid` and `ayan` in `src/engine.js`; then `test/fit_offset.js` and `compare.js` |
 | Change dashas | `mahadashas`, `subPeriods`, `dashaChain`, `dashaRange` and `dashaPoints` in `src/engine.js`; then `test/timing_check.js` |
 | Add a Chart-page feature | Pure functions in `src/vedic.js` (exported as `JV`); a `…Card(N)` in `src/ui.js` added to `viewChart()` and `CHART_SECTIONS`; a reference test in `test/vedic_check.js` against an independent implementation (black box); the rule and its source in `docs/JYOTISH.md` |
-| Change year cache or finder | `yfill`, `yget` and `findHtml` in `src/ui.js`; `packDay` and `unpackDay` in `src/engine.js`; then `lite_check.js` |
+| Change year cache or finder | `yfill`, `yget` and `findHtml` in `src/ui.js`; `packDay`, `unpackDay` and `findStretches` (shared with the agent tools) in `src/engine.js`; then `lite_check.js` and `agent_check.js` |
+| Add or change an agent tool | `tools` and `TOOLS` (with an `enum`-checked `inputSchema`) in `agent/kaala.js`; validate every input; answers carry no birth details; a check in `test/agent_check.js`; the table in `agent/README.md` |
 
 ## Definition of done
 

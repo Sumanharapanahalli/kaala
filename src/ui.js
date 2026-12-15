@@ -735,35 +735,18 @@
   const FIND_LEN = [[1, '1 day'], [3, '3 days'], [7, '1 week'], [14, '2 weeks'], [30, '1 month']], FIND_IN = [[3, '3 months'], [6, '6 months'], [12, '12 months']];
   const findDates = () => Array.from({ length: Math.round(state.find.within * 30.44) }, (_, i) => JE.addDays(today(), i));
   function findHtml() {
-    const f = state.find, dates = findDates(), have = dates.filter(d => Y.days.has(d)).length, isAct = ACTS.some(a => a.k === f.k);
+    const f = state.find, dates = findDates(), have = dates.filter(d => Y.days.has(d)).length;
     if (have < dates.length) return `<p class="hint">Reading ${dates.length} days: ${have} done. The first time takes a little while; after that it opens in a second or two.</p><div class="prog"><i class="t-f2" style="width:${((100 * have) / dates.length).toFixed(1)}%"></i></div>`;
-    const v = dates.map(d => yget(d, f.k)), all = [];
-    for (let i = 0; i + f.len <= v.length; i++) {
-      const seg = v.slice(i, i + f.len);
-      if (!seg.some(x => x === null)) all.push({ i, seg, mean: seg.reduce((s, x) => s + x, 0) / f.len, min: Math.min(...seg), bad: seg.filter(x => r5(x) <= 40).length });
-    }
-    const maxBad = f.len <= 7 ? 0 : Math.floor(f.len / 7); // long stays: at most one strained day a week
-    const ranked = all.filter(w => w.bad <= maxBad && r5(w.seg[0]) > 40).sort((p, q) => q.mean - p.mean), picks = [];
-    for (const w of ranked) { // the best stretches that do not overlap; for travel and starts the departure day must hold up
-      if (picks.length >= 5) break;
-      if (picks.some(p => Math.abs(p.i - w.i) < f.len)) continue;
-      if (w.i === 0) { const pl = plan(dates[0]); if ((isAct ? pl.actBest[f.k] : bestSlot(pl, f.k)).start + 3600e3 < Date.now()) continue; } // today's best hour has gone
-      if (f.k === 'travel' || f.k === 'start') {
-        const pl = plan(dates[w.i]), best = pl.actBest[f.k];
-        if (pl.actAvg[f.k] < 55 || pl.reason.moon.some(m => m.chandrashtama && m.start <= best.start && best.start < m.end)) continue;
-      }
-      picks.push(w);
-    }
+    const { picks, total } = JE.findStretches({ dates, values: dates.map(d => yget(d, f.k)), len: f.len, key: f.k, planOf: plan }); // shared with the agent tools
     state.findWins = new Set(picks.flatMap(w => dates.slice(w.i, w.i + f.len)));
     if (!picks.length) return '<p class="hint">Every stretch in this range has too many strained days. Try a shorter length or a longer range.</p>';
     const close = picks.length > 1 && picks[0].mean - picks[picks.length - 1].mean < 2;
     return `<ol class="fwins">${picks.map((w, n) => {
-      const d0 = dates[w.i], d1 = dates[w.i + f.len - 1], pl = plan(d0), when = isAct ? pl.actBest[f.k].label : bestSlot(pl, f.k).label;
-      const pct = Math.max(1, Math.round((100 * (all.filter(x => x.mean > w.mean).length + 1)) / all.length));
+      const d0 = dates[w.i], d1 = dates[w.i + f.len - 1], when = w.best.label, pct = w.pct;
       return `<li><button class="fwin" data-go="${d0}" data-goview="${f.len === 1 ? 'day' : f.len >= 30 ? 'month' : 'week'}">
         <span class="fhead"><span><b>${n + 1}</b> ${esc(f.len === 1 ? dayName(d0, { weekday: 'short', day: 'numeric', month: 'short' }) : `${dayName(d0, { weekday: 'short', day: 'numeric', month: 'short' })} to ${dayName(d1, { weekday: 'short', day: 'numeric', month: 'short' })}`)}</span><span class="sc ${tone(r5(w.mean))}">${Math.round(w.mean)}</span></span>
         ${f.len > 1 ? `<span class="fspark" aria-hidden="true">${w.seg.map(x => `<i class="${tone(r5(x))}" style="height:${Math.min(100, Math.max(12, ((x - 25) / 60) * 100)).toFixed(0)}%"></i>`).join('')}</span>` : ''}
-        <span class="muted">${f.len > 1 ? 'Start' : 'Best'} ${esc(dayName(d0, { weekday: 'short', day: 'numeric' }))} at ${esc(when)} · ${w.bad ? `${w.bad} strained ${w.bad === 1 ? 'day' : 'days'}` : `weakest day ${Math.round(w.min)}`} · top ${pct}% of ${all.length} ${f.len === 1 ? 'days' : 'stretches'}</span></button></li>`;
+        <span class="muted">${f.len > 1 ? 'Start' : 'Best'} ${esc(dayName(d0, { weekday: 'short', day: 'numeric' }))} at ${esc(when)} · ${w.bad ? `${w.bad} strained ${w.bad === 1 ? 'day' : 'days'}` : `weakest day ${Math.round(w.min)}`} · top ${pct}% of ${total} ${f.len === 1 ? 'days' : 'stretches'}</span></button></li>`;
     }).join('')}</ol>${close ? '<p class="hint">These are within 2 points of each other: any of them is as good.</p>' : ''}`;
   }
   function viewYear() {
@@ -1096,6 +1079,9 @@
       </fieldset>
       ${P() ? `<fieldset class="card"><legend>Copies of this app</legend><p class="hint">Each copy is one file that works offline, with nothing to install. A blank copy asks each person for their own birth details.</p>
         <div class="acts" style="justify-content:flex-start"><button type="button" class="btn ghost" data-act="copy-mine">Save a copy with my details</button><button type="button" class="btn ghost" data-act="copy-blank">Save a blank copy to share</button></div></fieldset>` : ''}
+      <fieldset class="card"><legend>Your AI assistant</legend>
+        <p class="hint">Assistants such as Claude, Hermes, Gemini CLI or Codex can use these same scores when they plan your time. Kaala's source includes a local MCP server and a command-line tool for them. Your assistant asks it for good times and gets the answers this app shows, never your birth details. Set-up: <b>agent/README.md</b> in the Kaala repository.</p>
+      </fieldset>
       <fieldset class="card"><legend>About</legend>
         <p class="hint"><b>Opening it:</b> on Android, Windows, Mac and Linux, open the saved file in Chrome, Edge, Firefox or Safari. iPhone and iPad do not run saved web files, so open it there from a web link (for example a free GitHub Pages site).</p>
         <p class="hint">Favourability is a reading of traditional chart factors for comparing times and areas, not a prediction of events. Positions: astronomy-engine (MIT). Devanagari type: Tiro Devanagari Sanskrit (SIL Open Font License).</p>

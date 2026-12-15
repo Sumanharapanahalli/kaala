@@ -81,3 +81,4 @@ Every score starts at 50 (neutral) and moves by points. The machine-readable tab
 - **Travel and new starts:** the first day must score 55 or more, and its best hour must not fall in Chandrashtama. This follows the muhurta rule that the departure decides.
 - Results never start today if today's best hour has passed.
 - Show the 5 best that don't overlap, each with its rank among all stretches in the range.
+- One function does all of this, `findStretches` in `src/engine.js`. The Year tab and the agents' `find_dates` both call it, so they always agree. For "all five areas", the first day's best hour is the slot with the highest mean of the five areas.
