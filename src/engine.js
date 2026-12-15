@@ -331,7 +331,7 @@
     for (const g of [...PLANETS7, 'Lagna']) signs[g] = points[g].sign;
     // every dasha boundary moves this far (ms) per minute of birth-time error, as engine.py's sensitivity()
     const dashaShiftPerMin = -(raw.Moon[1] / 1440) / NAK * DASHA_YEARS[DASHA_ORDER[nak(raw.Moon[0]) % 9]] * YEAR;
-    return { birthMs: ms, points, func, av: ashtakavarga(signs), mahas: mahadashas(raw.Moon[0], ms), ls, dashaShiftPerMin,
+    return { birthMs: ms, birthLat: profile.lat, birthLon: profile.lon, points, func, av: ashtakavarga(signs), mahas: mahadashas(raw.Moon[0], ms), ls, dashaShiftPerMin,
       moonSign: points.Moon.sign, janma: points.Moon.nak,
       inSign: Array.from({ length: 12 }, (_, s) => GRAHAS.filter(g => points[g].sign === s)),
       inNak: Array.from({ length: 27 }, (_, n) => GRAHAS.filter(g => points[g].nak === n)) };

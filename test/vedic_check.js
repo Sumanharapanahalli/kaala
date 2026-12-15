@@ -19,6 +19,21 @@ for (const n of ref.vargas) {
   console.log(`D${String(n).padEnd(3)} ${v.same}/${total} agree${v.diff.length ? `; e.g. ${v.diff.slice(0, 2).map(([l, a, b]) => `${l.toFixed(4)}° ours ${SIGN[a]}, theirs ${SIGN[b]}`).join('; ')}` : ''}`);
   if (v.diff.length) fails.push(`D${n}: ${v.diff.length} differ`);
 }
+// birth-time margins of the ascendant against brute force, minute by minute, on the sample chart
+const { SAMPLE } = require('./sample.js'), N = JE.natalChart(SAMPLE), { ascSid, at } = JE._internal;
+const ascAt = ms => ascSid(at(ms), N.birthLat, N.birthLon);
+let worstMargin = 0;
+for (const [n, early, late] of JV.birthMargins(N, JE)) {
+  const s0 = JV.varga(ascAt(N.birthMs), n);
+  for (const [dir, m] of [[-1, early], [1, late]]) {
+    let k = 1;
+    while (k <= 1440 && JV.varga(ascAt(N.birthMs + dir * k * 60000), n) === s0) k++;
+    const brute = k > 1440 ? null : k; // first whole minute in the next sign
+    if ((brute === null) !== (m === null) || (m !== null && (m > brute || m <= brute - 1))) fails.push(`D${n} margin ${dir < 0 ? 'earlier' : 'later'} ${m} vs brute force ${brute}`);
+    else if (m !== null) worstMargin = Math.max(worstMargin, brute - m);
+  }
+}
+console.log(`birth-time margins of the ascendant, 16 divisions: agree with minute-by-minute stepping (worst rounding ${worstMargin.toFixed(2)} min)`);
 // eclipses: date (UTC) and kind, from the published catalogues
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],

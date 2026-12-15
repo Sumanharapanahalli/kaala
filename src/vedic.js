@@ -51,5 +51,22 @@
     for (const g of POINTS) rows[g] = { signs: VARGAS.map(([n]) => varga(N.points[g].lon, n)), vargottama: varga(N.points[g].lon, 1) === varga(N.points[g].lon, 9) };
     return rows;
   }
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable };
+  // How far the birth time can move before a point changes sign in each division: [division, minutes earlier, minutes
+  // later], to about a second; null when more than a day. Divisions are only as reliable as the birth time.
+  function birthMargins(N, JE, point = 'Lagna') {
+    const { ascSid, sidLon, at } = JE._internal, MIN = 60000, LIMIT = 24 * 60, step = point === 'Lagna' ? 0.25 : 5; // minutes
+    const lonAt = ms => (point === 'Lagna' ? ascSid(at(ms), N.birthLat, N.birthLon) : sidLon(point, at(ms)));
+    return VARGAS.map(([n]) => {
+      const s0 = varga(lonAt(N.birthMs), n), same = m => varga(lonAt(N.birthMs + m * MIN), n) === s0;
+      const edge = dir => {
+        let a = 0, b = step;
+        while (b <= LIMIT && same(dir * b)) { a = b; b += step; }
+        if (b > LIMIT) return null;
+        for (let i = 0; i < 25; i++) { const c = (a + b) / 2; if (same(dir * c)) a = c; else b = c; }
+        return b;
+      };
+      return [n, edge(-1), edge(1)];
+    });
+  }
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins };
 });

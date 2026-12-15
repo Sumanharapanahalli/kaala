@@ -826,20 +826,25 @@
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
       <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${eclipseCard(N)}</div></section>`;
   }
+  const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
+  const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
   function chartCard(N) {
-    const n = state.cvarga || 1, v = JV.VARGAS.find(x => x[0] === n), signs = JV.vargaChart(N, n), pos = {};
+    const n = state.cvarga || 1, v = JV.VARGAS.find(x => x[0] === n), signs = JV.vargaChart(N, n), pos = {}, [, early, late] = margins(N).asc.find(x => x[0] === n);
     for (const g of Object.keys(ABBR)) pos[g] = { sign: signs[g], retro: N.points[g].retro };
     return `<div class="card" id="c-chart"><div class="dhead"><h3 class="h3">Birth chart</h3>
         <div class="seg3" role="group" aria-label="Chart style">${[['south', 'South'], ['north', 'North']].map(([s, l]) => `<button data-cstyle="${s}" aria-pressed="${(state.cstyle || 'south') === s}">${l}</button>`).join('')}</div></div>
       <label class="ysel">Division <select id="c-varga">${JV.VARGAS.map(([d, name, use]) => `<option value="${d}" ${d === n ? 'selected' : ''}>D${d} ${name}: ${use}</option>`).join('')}</select></label>
       ${chartView(pos, signs.Lagna, { title: `D${n} ${v[1]}`, sub: v[2] })}
+      <p class="hint"><b>Birth-time margin:</b> this chart's ascendant changes sign if the birth was more than ${fmMin(early)} earlier or ${fmMin(late)} later. Read the finer divisions only as far as the birth time is sure.</p>
       <p class="hint">Planets keep their birth retrograde marks. Divisions follow Parashara (BPHS); checked against an independent implementation at every boundary.</p></div>`;
   }
   function vargaCard(N) {
     const rows = JV.vargaTable(N), short = s => `<span title="${JE.RASHI_NAME[s]}">${s + 1}</span>`;
     return `<div class="card" id="c-vargas"><h3 class="h3">All sixteen divisions</h3><p class="hint">Sign numbers (1 Mesha … 12 Meena) of each point in each division. ★ vargottama: the same sign in D1 and D9, a mark of strength.</p>
       <div class="tblwrap"><table class="tbl vtbl"><thead><tr><th></th>${JV.VARGAS.map(([d, name]) => `<th title="${name}">D${d}</th>`).join('')}</tr></thead>
-      <tbody>${JV.POINTS.map(g => `<tr><th scope="row">${g === 'Lagna' ? 'Asc' : g}${rows[g].vargottama ? ' ★' : ''}</th>${rows[g].signs.map(s => `<td>${short(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+      <tbody>${JV.POINTS.map(g => `<tr><th scope="row">${g === 'Lagna' ? 'Asc' : g}${rows[g].vargottama ? ' ★' : ''}</th>${rows[g].signs.map(s => `<td>${short(s)}</td>`).join('')}</tr>`).join('')}
+        ${[['asc', 'Asc margin'], ['moon', 'Moon margin']].map(([k, l]) => `<tr class="marg"><th scope="row">${l}</th>${margins(N)[k].map(([, a, b]) => `<td>−${fmMin(a)}<br>+${fmMin(b)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="hint">Margins: how much earlier (−) or later (+) the birth would have to be for that point to change sign in that division.</p></div>`;
   }
   function avCard(N) {
     const order = Array.from({ length: 12 }, (_, i) => (N.ls + i) % 12), cell = (v, good, weak) => `<td class="${v >= good ? 'av-good' : v <= weak ? 'av-weak' : ''}">${v}</td>`;
@@ -853,8 +858,10 @@
     const seen = !e.local ? 'not seen here' : `seen here${e.local.kind !== e.kind ? ` as ${e.local.kind}` : ''}${e.local.obscuration ? ` (${Math.round(e.local.obscuration * 100)}% covered)` : ''}`;
     return `${cap(e.kind)} ${e.body} eclipse in ${JE.RASHI_NAME[sign]} ${(e.lon % 30).toFixed(0)}°, ${seen}${near.length ? `; on your natal ${near.map(g => (g === 'Lagna' ? 'ascendant' : g)).join(', ')}` : ''}`;
   }
-  function eclipseCard(N) {
-    const now = Date.now(), tz = P().tz, list = JE.eclipses(now, now + 2 * 365.25 * 86400000, { lat: P().lat, lon: P().lon });
+  function eclipseCard(N) { // the searches are slow-ish: once per day and place
+    const now = Date.now(), tz = P().tz, key = `${today()}|${P().lat}|${P().lon}`;
+    if (!state.ecl || state.ecl.key !== key) state.ecl = { key, list: JE.eclipses(now, now + 2 * 365.25 * 86400000, { lat: P().lat, lon: P().lon }) };
+    const list = state.ecl.list;
     return `<div class="card" id="c-ecl"><h3 class="h3">Eclipses, next two years</h3><p class="hint">Traditionally a time to pause new starts. One within 3° of a natal point marks that area of life. Visibility is for ${esc(P().place)}.</p>
       <ul class="pts">${list.map(e => `<li><b>${esc(new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: tz }).format(e.peak))}</b> ${esc(eclipseLine(N, e, tz))}.</li>`).join('')}</ul></div>`;
   }
@@ -1349,7 +1356,11 @@
     if (J.el) { wakeOn(); return; } // the screen lock is dropped when the page is hidden
     if (P()) { render(); schedule(); }
   });
-  setInterval(() => { if (!document.hidden && P() && !J.el && ((state.view === 'now' && state.sel === null) || state.view === 'chart') && !popFor && !(document.activeElement && document.activeElement.matches('select'))) render(); }, 60000);
+  setInterval(() => { // keep "now" current: the Now view whole; on the Chart page only the dasha section, so tables keep their scroll
+    if (document.hidden || !P() || J.el || popFor || (document.activeElement && document.activeElement.matches('select'))) return;
+    if (state.view === 'now' && state.sel === null) render();
+    else if (state.view === 'chart' && $('#c-dasha')) $('#c-dasha').innerHTML = viewDasha();
+  }, 60000);
   document.addEventListener('input', e => { // the Now view's slider: move through the day, the dials follow
     if (e.target.id !== 'scrub') return;
     const pl = plan(state.date), v = Number(e.target.value), k = pl.slots.findIndex(s => s.start <= v && v < s.end);

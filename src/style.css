@@ -438,6 +438,8 @@ button.chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .vtbl .av-good { background: color-mix(in srgb, var(--f2) 28%, transparent); }
 .vtbl .av-weak { background: color-mix(in srgb, var(--s2) 22%, transparent); }
 .vtbl tr.sav th, .vtbl tr.sav td { font-weight: 700; border-top: 2px solid var(--line); }
+.vtbl tr.marg td { font-size: 10.5px; color: var(--ink-2); white-space: nowrap; line-height: 1.3; }
+.vtbl tr.marg:first-of-type th, .vtbl tr.marg:first-of-type td { border-top: 2px solid var(--line); }
 .sc-mid { grid-column: 2 / span 2; grid-row: 2 / span 2; background: var(--card); display: grid; place-content: center; text-align: center; gap: 2px; font-size: 12.5px; padding: 6px; }
 .sc-mid b { font: 400 17px/1.2 var(--display); }
 
