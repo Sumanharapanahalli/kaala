@@ -62,8 +62,52 @@ This page covers the terms, the choices made, and what is left out. The numbers 
 | Reading a sub-period | From the sub-lord's place counted from the period lord (BPHS dasha-phala): kendra or trikona is supportive, 3rd or 11th growing, 6th, 8th or 12th strained, 2nd neutral. Natural friendship is shown alongside (BPHS: friends, neutrals, enemies). |
 | Scored levels | Maha, antar and pratyantar only (see SCORING). Sookshma and Prana are timing only. |
 
+## Divisional charts (Chart page)
+
+Parashari rules from BPHS. Each sign of 30° is divided into *n* equal parts; part *p* (from 0) maps to a sign as below. "Odd" means Aries, Gemini and so on.
+
+| Chart | Rule |
+|---|---|
+| D1 Rashi | the sign itself |
+| D2 Hora | odd signs: 0–15° Leo, 15–30° Cancer; even signs the reverse |
+| D3 Drekkana | the sign, its 5th, its 9th |
+| D4 Chaturthamsa | the sign, its 4th, 7th, 10th |
+| D7 Saptamsa | odd signs from the sign, even signs from its 7th |
+| D9 Navamsa | movable signs from the sign, fixed from its 9th, dual from its 5th (equivalently, counted on from Aries) |
+| D10 Dasamsa | odd signs from the sign, even signs from its 9th |
+| D12 Dwadasamsa | from the sign |
+| D16 Shodasamsa | movable from Aries, fixed from Leo, dual from Sagittarius |
+| D20 Vimsamsa | movable from Aries, fixed from Sagittarius, dual from Leo |
+| D24 Chaturvimsamsa | odd signs from Leo, even signs from Cancer |
+| D27 Bhamsa | fire signs from Aries, earth from Cancer, air from Libra, water from Capricorn |
+| D30 Trimsamsa | odd signs: Mars 5° (Aries), Saturn 5° (Aquarius), Jupiter 8° (Sagittarius), Mercury 7° (Gemini), Venus 5° (Libra). Even signs reversed: Venus 5° (Taurus), Mercury 7° (Virgo), Jupiter 8° (Pisces), Saturn 5° (Capricorn), Mars 5° (Scorpio). |
+| D40 Khavedamsa | odd signs from Aries, even signs from Libra |
+| D45 Akshavedamsa | movable from Aries, fixed from Leo, dual from Sagittarius |
+| D60 Shashtyamsa | half-degree parts, counted from the sign itself |
+
+Vargottama means the same sign in D1 and D9. All 16 agree with XALEN Ephemeris at about 9,500 longitudes, including both sides of every boundary (`test/vedic_check.js`).
+
+**Chart styles:**
+- South Indian: fixed signs, Meena at top left, running clockwise.
+- North Indian: fixed houses, the 1st in the top diamond, running counter-clockwise; the numbers show signs.
+
+**Eclipses:**
+- Computed with astronomy-engine's eclipse searches: kind, mid-time, and visibility from the chosen place. A solar eclipse uses the local circumstances; a lunar one, the Moon above the horizon at mid-eclipse.
+- An eclipse "falls on" a natal point within 3°.
+- They match the published 2026–2028 catalogue in date and kind.
+- They are shown, not scored. Traditionally new starts pause around them.
+
 ## Not implemented (yet)
 
+These are the next Chart-page batches, each to be checked against an independent implementation:
+- Ashta Koota matching (Guna Milan): tables vary between traditions; the chosen variant will be named.
+- Yogas and doshas (Mangal or Kuja dosha, Kaal Sarp and others).
+- Shadbala.
+- Jaimini chara karakas, arudhas and Chara dasha.
+- KP star and sub lords with Placidus cusps.
+- Varshaphala (solar return, muntha).
+
+Also not implemented:
 - Prashna (horary): it reads the chart of the moment a question is asked, so it would be a separate mode.
 - Durmuhurta, Varjyam and Amrit Kalam: their tables vary between sources.
 - Shadbala and Vimshopaka.

@@ -40,6 +40,10 @@ for (const g of ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
     sid.push(wrap(L - ayan(t) - A.e_tilt(t).dpsi / 3600 - r.sid[g]) * 3600);
   }
   console.log(g.padEnd(8), 'tropical err', JSON.stringify(stat(trop)), ' sidereal err', JSON.stringify(stat(sid)));
+  if (g === 'Moon') { // birth charts are in the past; future dates also carry the engines' different ΔT forecasts
+    const past = ref.map((r, i) => (r.jd_ut < 2461406.5 ? sid[i] : null)).filter(x => x !== null), future = sid.filter((x, i) => ref[i].jd_ut >= 2461406.5);
+    console.log('  Moon before 2027 (birth charts)', JSON.stringify(stat(past)), ' from 2027', JSON.stringify(stat(future)));
+  }
 }
 // 4. Mean node (Meeus) and ascendant
 const node = t => { const T = t.tt / 36525; return 125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000; };

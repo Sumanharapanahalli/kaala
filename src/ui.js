@@ -25,6 +25,7 @@
     left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>',
     reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4.5v4h4"/>',
     year: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 4.5v15M14.8 4.5v15"/>',
+    chart: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 3.5l17 17M20.5 3.5l-17 17M12 3.5 20.5 12 12 20.5 3.5 12z"/>',
     dasha: '<rect x="3.5" y="4.5" width="17" height="4" rx="1.5"/><rect x="3.5" y="10.5" width="11" height="4" rx="1.5"/><rect x="3.5" y="16.5" width="6" height="3.5" rx="1.5"/>',
   };
   Object.assign(ICON, { // one line icon per activity
@@ -68,7 +69,8 @@
   if (store.theme) document.documentElement.dataset.theme = store.theme;
 
   const state = { view: 'now', date: null, sel: null, intro: true, natal: null, cache: new Map(), monthJob: 0, drange: 'week', dsel: null, dchart: 'natal',
-    yfilter: (store.find && store.find.k) || 'travel', ydim: false, find: store.find || { k: 'travel', len: 7, within: 6 } };
+    yfilter: (store.find && store.find.k) || 'travel', ydim: false, find: store.find || { k: 'travel', len: 7, within: 6 },
+    cstyle: store.cstyle || 'south', cvarga: 1 };
   const P = () => store.profile;
   const today = () => { const p = JE.parts(Date.now(), P().tz); return `${p.y}-${String(p.m).padStart(2, '0')}-${String(p.d).padStart(2, '0')}`; };
   function natal() {
@@ -411,17 +413,36 @@
     return { h, place, rel };
   }
   const SOUTH = [11, 0, 1, 2, 10, -1, -1, 3, 9, -1, -1, 4, 8, 7, 6, 5]; // South Indian chart: fixed signs round a 4x4 grid
-  function southChart(N, lords, sel, mode, at) {
-    const tr = mode === 'now' ? JE.transitAt(N, { lat: P().lat, lon: P().lon, tz: P().tz }, at) : null;
-    const pt = g => (tr ? tr.planets[g] : N.points[g]), lagna = tr ? tr.lagna : N.ls;
-    const owned = new Set((N.func[sel].owns_houses || []).map(h => (N.ls + h - 1) % 12)); // signs the selected lord rules
+  // any chart in the chosen style: pos { graha: { sign, retro } }; o: { title, sub, note, sel, lords, tint (Set of signs) }
+  const retroMark = (pos, g) => (pos[g].retro && g !== 'Rahu' && g !== 'Ketu');
+  const chartLabel = (pos, lagna, o, style) => `${o.title}, ${style} style; ascendant ${JE.RASHI_NAME[lagna]}; ${Object.keys(ABBR).map(g => `${g} in ${JE.RASHI_NAME[pos[g].sign]}`).join(', ')}`;
+  const chartView = (pos, lagna, o) => (state.cstyle === 'north' ? northChart(pos, lagna, o) : southGrid(pos, lagna, o));
+  function southGrid(pos, lagna, o) { // fixed signs round a 4x4 grid
     const cells = SOUTH.map((s, i) => {
-      if (s < 0) return i === 5 ? `<div class="sc-mid"><b>${mode === 'now' ? 'Sky' : 'Birth chart'}</b><span>${mode === 'now' ? esc(fmtDT(at)) : 'Rashi (D1)'}</span><span class="muted">tinted: ruled by ${sel}</span></div>` : '';
-      const here = Object.keys(ABBR).filter(g => pt(g).sign === s);
-      return `<div class="sc-cell ${owned.has(s) ? 'own' : ''}"><span class="sn">${JE.RASHI_NAME[s]}</span>${s === lagna ? '<span class="as">Asc</span>' : ''}
-        ${here.map(g => `<span class="pl ${g === sel ? 'sel' : lords.includes(g) ? 'lord' : ''}">${ABBR[g]}${pt(g).retro && g !== 'Rahu' && g !== 'Ketu' ? '<sup>R</sup>' : ''}</span>`).join('')}</div>`;
+      if (s < 0) return i === 5 ? `<div class="sc-mid"><b>${esc(o.title)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ''}${o.note ? `<span class="muted">${esc(o.note)}</span>` : ''}</div>` : '';
+      const here = Object.keys(ABBR).filter(g => pos[g].sign === s);
+      return `<div class="sc-cell ${o.tint && o.tint.has(s) ? 'own' : ''}"><span class="sn">${JE.RASHI_NAME[s]}</span>${s === lagna ? '<span class="as">Asc</span>' : ''}
+        ${here.map(g => `<span class="pl ${g === o.sel ? 'sel' : (o.lords || []).includes(g) ? 'lord' : ''}">${ABBR[g]}${retroMark(pos, g) ? '<sup>R</sup>' : ''}</span>`).join('')}</div>`;
     });
-    return `<div class="south" role="img" aria-label="${esc(`${mode === 'now' ? 'Sky now' : 'Birth chart'}, South Indian style; ${Object.keys(ABBR).map(g => `${g} in ${JE.RASHI_NAME[pt(g).sign]}`).join(', ')}`)}">${cells.join('')}</div>`;
+    return `<div class="south" role="img" aria-label="${esc(chartLabel(pos, lagna, o, 'South Indian'))}">${cells.join('')}</div>`;
+  }
+  // North Indian: fixed houses (1st at the top, counter-clockwise), sign numbers move; text centre and columns per house
+  const NORTH = [[150, 75, 2], [75, 27, 2], [27, 75, 1], [75, 150, 2], [27, 225, 1], [75, 273, 2], [150, 225, 2], [225, 273, 2], [273, 225, 1], [225, 150, 2], [273, 75, 1], [225, 27, 2]];
+  function northChart(pos, lagna, o) {
+    const body = NORTH.map(([x, y, cols], h) => {
+      const s = (lagna + h) % 12, here = Object.keys(ABBR).filter(g => pos[g].sign === s), rows = Math.ceil(here.length / cols);
+      const top = y - (rows * 15) / 2 + 4;
+      return `${o.tint && o.tint.has(s) ? `<circle class="nc-tint" cx="${x}" cy="${y}" r="17"/>` : ''}<text class="nc-sn" x="${x}" y="${top - 6}" text-anchor="middle">${s + 1}</text>`
+        + here.map((g, k) => `<text class="nc-pl ${g === o.sel ? 'sel' : (o.lords || []).includes(g) ? 'lord' : ''}" x="${x + (cols === 2 && here.length > 1 ? ((k % 2) - 0.5) * 30 : 0)}" y="${top + 12 + Math.floor(k / cols) * 15}" text-anchor="middle">${ABBR[g]}${retroMark(pos, g) ? 'ᴿ' : ''}</text>`).join('');
+    }).join('');
+    return `<figure class="north"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(chartLabel(pos, lagna, o, 'North Indian'))}"><rect x="1" y="1" width="298" height="298" rx="6"/><path d="M1 1L299 299M299 1L1 299M150 1L299 150L150 299L1 150Z"/>${body}</svg>
+      <figcaption><b>${esc(o.title)}</b>${o.sub ? ` · ${esc(o.sub)}` : ''}${o.note ? ` · <span class="muted">${esc(o.note)}</span>` : ''}. Numbers are signs (1 Mesha … 12 Meena); the top diamond is the ascendant.</figcaption></figure>`;
+  }
+  function southChart(N, lords, sel, mode, at) { // the dasha reasoning's chart: birth, or the sky at a moment
+    const tr = mode === 'now' ? JE.transitAt(N, { lat: P().lat, lon: P().lon, tz: P().tz }, at) : null, pos = {};
+    for (const g of Object.keys(ABBR)) pos[g] = tr ? tr.planets[g] : N.points[g];
+    const tint = new Set((N.func[sel].owns_houses || []).map(h => (N.ls + h - 1) % 12)); // signs the selected lord rules
+    return chartView(pos, tr ? tr.lagna : N.ls, { title: mode === 'now' ? 'Sky' : 'Birth chart', sub: mode === 'now' ? fmtDT(at) : 'Rashi (D1)', note: `tinted: ruled by ${sel}`, sel, lords, tint });
   }
 
   // ---- views
@@ -749,6 +770,7 @@
     const msA = JE.localTime(...ymdParts(dates[0]), 0, tz), msB = JE.localTime(...ymdParts(JE.addDays(dates[dates.length - 1], 1)), 0, tz);
     const turns = []; // Antar and Pratyantar changes, slow-planet sign changes and stations
     for (const lvl of [1, 2]) for (const p of JE.dashaRange(N, msA, msB, lvl)) if (p[1] >= msA) turns.push([p[1], `${LV[lvl]} ${p[0]} begins`]);
+    for (const e of JE.eclipses(msA, msB, { lat: P().lat, lon: P().lon })) turns.push([e.peak, eclipseLine(N, e, tz)]);
     for (const e of JE.slowEvents(N, msA, msB)) turns.push([e.ms, e.kind === 'sign' ? `${e.g} enters ${JE.RASHI_NAME[e.sign]}: ${ordn(e.house)} house, ${ordn(e.fromMoon)} from the natal Moon${e.g === 'Saturn' && SATURN[e.fromMoon] ? `; ${SATURN[e.fromMoon].split(' (')[0]}` : ''}` : `${e.g} turns ${e.retro ? 'retrograde' : 'direct'}`]);
     turns.sort((x, y) => x[0] - y[0]);
     state.ymarks = new Set(turns.map(([ms]) => isoDay(ms)));
@@ -794,6 +816,48 @@
   const rangeLabel = () => (state.drange === 'day' ? dayName(state.date, { weekday: 'short', day: 'numeric', month: 'short' })
     : state.drange === 'year' ? `12 months from ${dayName(state.date, { month: 'long', year: 'numeric' })}`
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
+  // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
+  const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-ecl', 'Eclipses']];
+  function viewChart() {
+    const N = natal();
+    return `<section class="chartpage">
+      <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
+      <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${eclipseCard(N)}</div></section>`;
+  }
+  function chartCard(N) {
+    const n = state.cvarga || 1, v = JV.VARGAS.find(x => x[0] === n), signs = JV.vargaChart(N, n), pos = {};
+    for (const g of Object.keys(ABBR)) pos[g] = { sign: signs[g], retro: N.points[g].retro };
+    return `<div class="card" id="c-chart"><div class="dhead"><h3 class="h3">Birth chart</h3>
+        <div class="seg3" role="group" aria-label="Chart style">${[['south', 'South'], ['north', 'North']].map(([s, l]) => `<button data-cstyle="${s}" aria-pressed="${(state.cstyle || 'south') === s}">${l}</button>`).join('')}</div></div>
+      <label class="ysel">Division <select id="c-varga">${JV.VARGAS.map(([d, name, use]) => `<option value="${d}" ${d === n ? 'selected' : ''}>D${d} ${name}: ${use}</option>`).join('')}</select></label>
+      ${chartView(pos, signs.Lagna, { title: `D${n} ${v[1]}`, sub: v[2] })}
+      <p class="hint">Planets keep their birth retrograde marks. Divisions follow Parashara (BPHS); checked against an independent implementation at every boundary.</p></div>`;
+  }
+  function vargaCard(N) {
+    const rows = JV.vargaTable(N), short = s => `<span title="${JE.RASHI_NAME[s]}">${s + 1}</span>`;
+    return `<div class="card" id="c-vargas"><h3 class="h3">All sixteen divisions</h3><p class="hint">Sign numbers (1 Mesha … 12 Meena) of each point in each division. ★ vargottama: the same sign in D1 and D9, a mark of strength.</p>
+      <div class="tblwrap"><table class="tbl vtbl"><thead><tr><th></th>${JV.VARGAS.map(([d, name]) => `<th title="${name}">D${d}</th>`).join('')}</tr></thead>
+      <tbody>${JV.POINTS.map(g => `<tr><th scope="row">${g === 'Lagna' ? 'Asc' : g}${rows[g].vargottama ? ' ★' : ''}</th>${rows[g].signs.map(s => `<td>${short(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  function avCard(N) {
+    const order = Array.from({ length: 12 }, (_, i) => (N.ls + i) % 12), cell = (v, good, weak) => `<td class="${v >= good ? 'av-good' : v <= weak ? 'av-weak' : ''}">${v}</td>`;
+    return `<div class="card" id="c-av"><h3 class="h3">Ashtakavarga</h3><p class="hint">Bindus each planet gives each sign, counted from your ascendant (house 1 first). A transit through a sign with more bindus goes better. Totals per BPHS: 48, 49, 39, 54, 56, 52, 39; all signs 337.</p>
+      <div class="tblwrap"><table class="tbl vtbl"><thead><tr><th></th>${order.map((s, i) => `<th title="${JE.RASHI_NAME[s]}">${i + 1}<small>${RASHI_SHORT[s]}</small></th>`).join('')}<th>Sum</th></tr></thead>
+      <tbody>${Object.keys(N.av.bav).map(g => `<tr><th scope="row">${g}</th>${order.map(s => cell(N.av.bav[g][s], 5, 2)).join('')}<td>${N.av.bav[g].reduce((a, b) => a + b, 0)}</td></tr>`).join('')}
+        <tr class="sav"><th scope="row">All (SAV)</th>${order.map(s => cell(N.av.sav[s], 30, 24)).join('')}<td>${N.av.sav.reduce((a, b) => a + b, 0)}</td></tr></tbody></table></div></div>`;
+  }
+  function eclipseLine(N, e, tz) { // when, where in the sky, whether it is seen here, and natal points it falls on
+    const sign = Math.floor(e.lon / 30), near = Object.keys(ABBR).concat('Lagna').filter(g => Math.abs((((e.lon - N.points[g].lon) % 360) + 540) % 360 - 180) <= 3);
+    const seen = !e.local ? 'not seen here' : `seen here${e.local.kind !== e.kind ? ` as ${e.local.kind}` : ''}${e.local.obscuration ? ` (${Math.round(e.local.obscuration * 100)}% covered)` : ''}`;
+    return `${cap(e.kind)} ${e.body} eclipse in ${JE.RASHI_NAME[sign]} ${(e.lon % 30).toFixed(0)}°, ${seen}${near.length ? `; on your natal ${near.map(g => (g === 'Lagna' ? 'ascendant' : g)).join(', ')}` : ''}`;
+  }
+  function eclipseCard(N) {
+    const now = Date.now(), tz = P().tz, list = JE.eclipses(now, now + 2 * 365.25 * 86400000, { lat: P().lat, lon: P().lon });
+    return `<div class="card" id="c-ecl"><h3 class="h3">Eclipses, next two years</h3><p class="hint">Traditionally a time to pause new starts. One within 3° of a natal point marks that area of life. Visibility is for ${esc(P().place)}.</p>
+      <ul class="pts">${list.map(e => `<li><b>${esc(new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: tz }).format(e.peak))}</b> ${esc(eclipseLine(N, e, tz))}.</li>`).join('')}</ul></div>`;
+  }
   function viewDasha() {
     const N = natal(), tz = P().tz, isToday = state.date === today(), now = Date.now();
     const at = isToday ? now : JE.localTime(...ymdParts(state.date), 12, tz), chain = JE.dashaChain(N, at, 5);
@@ -827,7 +891,7 @@
       <span class="muted">${isToday && q[1] <= now && now < q[2] ? `ends in ${spanText(q[2] - now)}` : spanText(q[2] - q[1])}</span></button></li>`).join('');
     const crumbs = sel.chain.map((p, i) => `<button class="lk ${i === sel.lvl ? 'on' : ''}" data-dsel="${key(i, p)}">${LV[i]} ${p[0]}</button>`).join(' › ');
     const segs = [['day', 'Day'], ['week', '7 days'], ['month', 'Month'], ['year', 'Year']];
-    return `<section class="dasha stack">
+    return `
       <div class="card"><h3 class="h3">${isToday ? 'Running now' : `On ${esc(dayName(state.date, { day: 'numeric', month: 'short', year: 'numeric' }))} at noon`}</h3><p class="hint">Vimshottari, five levels. Tap a period for its reasons.</p><ol class="dchain">${running}</ol>
         <p class="hint">Precision: times are exact for this birth time with Lahiri (Swiss Ephemeris) and 365.25-day years; software set to another year length or Lahiri variant gives different times (each arcsecond of ayanamsha moves every period about ${arcH.toFixed(1)} hours). Each minute of birth-time error moves every period about ${shiftH.toFixed(0)} hours. To keep a boundary within one period, the birth time must be right to about ${chain.slice(2).map((p, i) => `${need(p)} (${LV[i + 2]})`).join(', ')}.</p></div>
       <div class="card"><div class="dhead"><h3 class="h3">Changes</h3><div class="seg3" role="group" aria-label="Range">${segs.map(([v, l]) => `<button data-drange="${v}" aria-pressed="${state.drange === v}">${l}</button>`).join('')}</div></div>
@@ -838,8 +902,7 @@
         ${kids.length ? `<div class="dband" role="group" aria-label="${LV[sel.lvl + 1]} periods inside">${band}${nowPct !== null ? `<span class="nowline" style="left:${nowPct.toFixed(3)}%"></span>` : ''}</div>
           <p class="hint">Colour is each lord's nature for this chart (green helpful, grey neutral, red harsh), not the outcome of the whole period.</p>
           <ol class="dkids">${kidList}</ol>` : '<p class="hint">Prana is the finest level shown: the next level (Deha) lasts minutes, finer than birth times allow.</p>'}</div>
-      ${dashaWhy(N, sel, at)}
-    </section>`;
+      ${dashaWhy(N, sel, at)}`;
   }
   function dashaWhy(N, sel, at) {
     const g = sel.p[0], pt = N.points[g], fn = N.func[g], nat = JE.natureOf(N, g), lvl = sel.lvl;
@@ -864,19 +927,19 @@
       <h4>${g} ${state.date === today() ? 'now' : 'on this day'}</h4><ul class="pts"><li>${JE.RASHI_NAME[tr.sign]} ${tr.deg.toFixed(1)}°, ${JE.NAK_NAME[tr.nak]}; ${ordn(tr.house)} from the lagna, ${ordn(tr.fromMoon)} from the natal Moon${tr.retro && g !== 'Rahu' && g !== 'Ketu' ? '; retrograde' : ''}.${goch ? ` Gochara ${goch.favourable ? (goch.vedha.length ? `favourable but blocked (vedha by ${goch.vedha.join(', ')})` : 'favourable') : 'unfavourable'}${goch.bav !== null ? `, ${goch.bav} bindus` : ''}.` : ''}</li></ul>
       <div class="dhead"><h4>Chart</h4><div class="seg3" role="group" aria-label="Chart">${[['natal', 'Birth'], ['now', state.date === today() ? 'Now' : 'This day']].map(([v, l]) => `<button data-dchart="${v}" aria-pressed="${mode === v}">${l}</button>`).join('')}</div></div>
       ${southChart(N, lords, g, mode, at)}
-      <p class="hint">Highlighted: ${esc(lords.join(', '))} (the running lords), ${g} strongest. Method: Vimshottari from the Moon's nakshatra at birth, 365.25-day years, Lahiri. The birth Moon matches Swiss Ephemeris to about 8″ on average (45″ at worst), so dates can differ from Swiss-based software by typically about a day, up to about a week for charts starting in a long dasha: less than 90 seconds of birth time. Reading of a sub-period from its lord's place counted from the parent lord and natural friendship follows BPHS.</p></details>`;
+      <p class="hint">Highlighted: ${esc(lords.join(', '))} (the running lords), ${g} strongest. Method: Vimshottari from the Moon's nakshatra at birth, 365.25-day years, Lahiri. For births before 2027 the Moon matches Swiss Ephemeris to about 0.9″ on average (4″ at worst), so dates agree with Swiss-based software within about 1–3 hours, about 15 hours at worst: well under a minute of birth time. Reading of a sub-period from its lord's place counted from the parent lord and natural friendship follows BPHS.</p></details>`;
   }
 
   // ---- frame
-  const TABS = [['now', 'Now'], ['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['dasha', 'Dasha'], ['settings', 'Settings']];
-  const unit = () => { const v = state.view === 'dasha' ? state.drange : state.view; return v === 'year' ? 'year' : v === 'month' ? 'month' : v === 'week' ? 'week' : 'day'; };
+  const TABS = [['now', 'Now'], ['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['chart', 'Chart'], ['settings', 'Settings']];
+  const unit = () => { const v = state.view === 'chart' ? state.drange : state.view; return v === 'year' ? 'year' : v === 'month' ? 'month' : v === 'week' ? 'week' : 'day'; };
   function render() {
     hidePop();
     const root = $('#app');
     if (!P()) state.view = 'settings';
     else if (!state.date) state.date = today();
     let body;
-    try { body = { now: viewNow, day: viewDay, week: viewWeek, month: viewMonth, year: viewYear, dasha: viewDasha, settings: viewSettings }[state.view](); } catch (e) { body = `<div class="empty"><h2>This day can't be read</h2><p class="muted">${esc(e.message)}</p></div>`; }
+    try { body = { now: viewNow, day: viewDay, week: viewWeek, month: viewMonth, year: viewYear, chart: viewChart, settings: viewSettings }[state.view](); } catch (e) { body = `<div class="empty"><h2>This day can't be read</h2><p class="muted">${esc(e.message)}</p></div>`; }
     const head = state.view === 'settings' ? `<header class="top"><div class="grow"><h1>${P() ? 'Settings' : 'Welcome'}</h1></div></header>`
       : `<header class="top">
         <button class="iconbtn" data-act="prev" aria-label="Previous ${unit()}">${icon('left')}</button>
@@ -1203,12 +1266,13 @@
     const popEl = e.target.closest('[data-pop]');
     if (!canHover && popEl && popEl.dataset.pop !== 'wheel' && popFor !== popEl) { showPop(popEl); return; } // first tap explains
     if (!e.target.closest('.pop') && !popEl) hidePop();
-    const el = e.target.closest('[data-act],[data-view],[data-slot],[data-go],[data-japa-open],[data-japa-reset],[data-theme-set],[data-dsel],[data-drange],[data-dchart]');
+    const el = e.target.closest('[data-act],[data-view],[data-slot],[data-go],[data-japa-open],[data-japa-reset],[data-theme-set],[data-dsel],[data-drange],[data-dchart],[data-cstyle]');
     if (!el) return;
     const act = el.dataset.act;
     if (el.dataset.dsel) { const [l, s] = el.dataset.dsel.split('|').map(Number); state.dsel = [l, s]; render(); return; }
     if (el.dataset.drange) { state.drange = el.dataset.drange; render(); return; }
     if (el.dataset.dchart) { state.dchart = el.dataset.dchart; render(); return; }
+    if (el.dataset.cstyle) { state.cstyle = store.cstyle = el.dataset.cstyle; save(); render(); return; }
     if (el.dataset.themeSet !== undefined) { setTheme(el.dataset.themeSet); return; }
     if (el.dataset.japaOpen) { openJapa(el.dataset.japaOpen); return; }
     if (el.dataset.view) { state.view = el.dataset.view; state.sel = null; render(); return; }
@@ -1254,6 +1318,7 @@
   document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.dasha .whybox')) state.dwhyOpen = e.target.open; }, true); // keep it as left
   document.addEventListener('change', e => { // the year's filter and the finder
     const id = e.target.id;
+    if (id === 'c-varga') { state.cvarga = Number(e.target.value); render(); $('#c-chart').scrollIntoView(); return; }
     if (id === 'y-filter') { state.yfilter = e.target.value; yrepaint(); return; }
     if (id === 'y-dim') { state.ydim = e.target.checked; yrepaint(); return; }
     if (id !== 'f-k' && id !== 'f-len' && id !== 'f-in') return;
@@ -1284,7 +1349,7 @@
     if (J.el) { wakeOn(); return; } // the screen lock is dropped when the page is hidden
     if (P()) { render(); schedule(); }
   });
-  setInterval(() => { if (!document.hidden && P() && !J.el && ((state.view === 'now' && state.sel === null) || state.view === 'dasha') && !popFor) render(); }, 60000);
+  setInterval(() => { if (!document.hidden && P() && !J.el && ((state.view === 'now' && state.sel === null) || state.view === 'chart') && !popFor && !(document.activeElement && document.activeElement.matches('select'))) render(); }, 60000);
   document.addEventListener('input', e => { // the Now view's slider: move through the day, the dials follow
     if (e.target.id !== 'scrub') return;
     const pl = plan(state.date), v = Number(e.target.value), k = pl.slots.findIndex(s => s.start <= v && v < s.end);

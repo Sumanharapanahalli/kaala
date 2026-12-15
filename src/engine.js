@@ -499,6 +499,28 @@
     return out;
   }
 
+  // ---- eclipses between two moments (astronomy-engine searches), each with where it falls in the sidereal zodiac
+  function eclipses(a, b, loc) {
+    const out = [];
+    for (let e = A.SearchLunarEclipse(new Date(a)); e.peak.date.getTime() < b; e = A.NextLunarEclipse(e.peak)) {
+      const r = { body: 'lunar', kind: e.kind, peak: e.peak.date.getTime(), lon: sidLon('Moon', e.peak) };
+      if (loc) { // seen from this place when the Moon is above the horizon at mid-eclipse
+        const o = new A.Observer(loc.lat, loc.lon, 0), q = A.Equator(A.Body.Moon, e.peak, o, true, true);
+        r.local = A.Horizon(e.peak, o, q.ra, q.dec, 'normal').altitude > 0 ? { kind: e.kind } : null;
+      }
+      out.push(r);
+    }
+    for (let e = A.SearchGlobalSolarEclipse(new Date(a)); e.peak.date.getTime() < b; e = A.NextGlobalSolarEclipse(e.peak)) {
+      const r = { body: 'solar', kind: e.kind, peak: e.peak.date.getTime(), lon: sidLon('Sun', e.peak) };
+      if (loc) { // seen from this place: the next local eclipse starting a day before the global peak, if it is the same one
+        const l = A.SearchLocalSolarEclipse(new Date(r.peak - DAY), new A.Observer(loc.lat, loc.lon, 0));
+        r.local = Math.abs(l.peak.time.date.getTime() - r.peak) < DAY && l.peak.altitude > 0 ? { kind: l.kind, obscuration: l.obscuration, peak: l.peak.time.date.getTime() } : null;
+      }
+      out.push(r);
+    }
+    return out.sort((p, q) => p.peak - q.peak);
+  }
+
   // ---- the sky at any moment, for the charts
   function transitAt(N, loc, ms) {
     const t = at(ms), lagna = ascSid(t, loc.lat, loc.lon), planets = {};
@@ -778,7 +800,7 @@
 
   return { natalChart, dayPlan, CATS, ACTS: ACTS.map(([k, name, houses, karakas]) => ({ k, name, houses, karakas })), RASHI_NAME, NAK_NAME,
     TRAIT, THEME, AREA_OF_HOUSE, SAY, CARE, MANTRA, parts, hhmm, addDays, localTime,
-    dashaChain, dashaRange, dashaPoints, transitAt, slowEvents, packDay, unpackDay, DASHA_LEVELS, DASHA_YEARS, NAT_FRIEND, natureOf: (N, g) => natureOf(N, g),
+    dashaChain, dashaRange, dashaPoints, transitAt, slowEvents, eclipses, packDay, unpackDay, DASHA_LEVELS, DASHA_YEARS, NAT_FRIEND, natureOf: (N, g) => natureOf(N, g),
     offsetMin, SCORING_VERSION, _internal: { sidLon, ascSid, at, ayan, round5, dashaAt, panchanga, ACT_CAL, ACT_SD },
     // every table and weight the scores use, for tools/export_rules.js (docs/rules.json); read-only by convention
     MODEL: { HOUSE_WEIGHT, PENALTY, NATURE, DASHA_WEIGHT, SLOW_WEIGHT, W, W_KARAKA, ACT_SD, ACT_CAL, WAKING, GOCHARA,

@@ -10,7 +10,7 @@ Key facts:
 - Everything runs on the user's device. The repo must never contain a real person's birth details; tests use the fictional chart in test/sample.js.
 - The five life-area scores keep parity with the Python reference.
 - Activity scores are calibrated to mean 50 and spread 9 across 40 random charts. Explanations add up exactly.
-- Positions match Swiss Ephemeris within 13″ for the planets and 45″ for the Moon (mean 8″). Dasha dates depend on the natal Moon and on the birth time.
+- Positions match Swiss Ephemeris within 13″ for the planets. For birth dates the Moon is within 4.2″ (mean 0.85″). Dasha dates depend on the natal Moon and, far more, on the birth time.
 
 ## Start here
 
@@ -31,7 +31,8 @@ Key facts:
 ## Source
 
 - [src/engine.js](src/engine.js): all astronomy and astrology as `JE` (natalChart, dayPlan, dashas, Panchanga, transits); no DOM; also loads in Node
-- [src/ui.js](src/ui.js): all views (Now, Day, Week, Month, Year, Dasha, Settings), dials, explanations, chant mode, reminders, year cache
+- [src/vedic.js](src/vedic.js): the Chart page's Jyotish extras as `JV`, currently the 16 divisional charts; display only
+- [src/ui.js](src/ui.js): all views (Now, Day, Week, Month, Year, Chart, Settings), dials, explanations, chant mode, reminders, year cache
 - [src/style.css](src/style.css): styles and the green/red tone palette for light and dark
 - [src/index.html](src/index.html): the single-file template
 - [src/cities.js](src/cities.js): the city list for place search

@@ -8,6 +8,8 @@ This is the Python pipeline the app was ported from. It computes with Swiss Ephe
 | `dayplan.py` | Scores one `engine.py` run into slots and areas, the same rules as `src/engine.js`. It still contains unused rating and calendar hooks from an earlier version. |
 | `ref_dayplans.py`, `ref_positions.py`, `swiss_dasha.py`, `swiss_panchanga.py` | Write `test/ref_days.json`, `ref_positions.json`, `ref_dasha.json` and `ref_panchanga.json` for the fictional sample chart |
 | `test_engine.py` | Self-checks of the rule tables (BPHS Ashtakavarga totals, functional natures) |
+| `xalen_refs.mjs` | Writes `test/ref_vargas.json` from XALEN Ephemeris, used as a black box: Node, with the pinned `@xalen/wasm@0.7.0` unpacked locally; the steps are in the file |
+| `pyjhora_probe.py`, `pyjhora_probe2.py` | List what PyJHora offers, for the next Chart-page batches; run in the cross-check image |
 | `crosscheck.py` | An independent check of `engine.py`'s birth chart against PyJHora (Lahiri, mean node), in its own image (`crosscheck.Dockerfile`) |
 
 ## Run

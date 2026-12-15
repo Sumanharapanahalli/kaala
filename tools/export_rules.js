@@ -2,7 +2,7 @@
 // model without parsing JavaScript. test/rules_check.js fails when the file is stale.
 // Run inside node:20-slim with the repo at /app:  node /app/tools/export_rules.js
 const fs = require('fs'), path = require('path');
-const JE = require('../src/engine.js'), M = JE.MODEL;
+const JE = require('../src/engine.js'), JV = require('../src/vedic.js'), M = JE.MODEL;
 
 function rules() {
   const tithi = Array.from({ length: 30 }, (_, i) => ({ index: i + 1, name: M.tithiName(i), group: i === 29 ? 'Amavasya' : M.TITHI_GROUP[(i % 15) % 5],
@@ -34,6 +34,7 @@ function rules() {
     dayFrame: { weekdayLords: M.VARA, horaOrder: M.CHALDEAN, eighthOfDaytime: { rahuKalam: M.RK_PART, yamaganda: M.YAMA_PART, gulika: M.GULIKA_PART, index: 'Sunday first' } },
     vimshottari: { order: M.DASHA_ORDER, years: JE.DASHA_YEARS, levels: JE.DASHA_LEVELS },
     naturalFriendship: { note: '[friends, enemies]; the rest neutral (BPHS)', table: JE.NAT_FRIEND },
+    divisionalCharts: { rules: 'Parashari (BPHS), table in docs/JYOTISH.md; code src/vedic.js varga()', charts: JV.VARGAS.map(([n, name, readFor]) => ({ n, name, readFor })) },
   };
 }
 module.exports = { rules, file: path.join(__dirname, '..', 'docs', 'rules.json') };

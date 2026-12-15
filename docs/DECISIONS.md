@@ -3,7 +3,7 @@
 Each entry gives what was decided, why, and when. The newest are at the bottom.
 
 1. **One offline HTML file, no backend** (2026-12). It can be saved on a phone, sent to a friend or opened from a folder. iOS can't run a saved HTML file, so iPhones need a hosted link, for example GitHub Pages (see README).
-2. **astronomy-engine with a fitted Lahiri ayanamsha in the app, Swiss Ephemeris only in the reference.** astronomy-engine is small and MIT; Swiss Ephemeris is AGPL and large. A cubic fit matches Swiss Lahiri to under 0.01″. The cost is the Moon's 8″ mean error (see ACCURACY).
+2. **astronomy-engine with a fitted Lahiri ayanamsha in the app, Swiss Ephemeris only in the reference.** astronomy-engine is small and MIT; Swiss Ephemeris is AGPL and large. A cubic fit matches Swiss Lahiri to under 0.01″. For birth dates the Moon stays within 0.85″ on average; future dates differ more, mostly through ΔT forecasts (see ACCURACY). XALEN Ephemeris was measured as an alternative and rejected for the app (2026-12-15): it is less accurate for birth-era Moons, 15× slower and about 1.2 MB.
 3. **A Python reference as the test oracle, with parity for the five areas.** The app was ported from a Python pipeline that used Swiss Ephemeris. Parity keeps the port honest, so the area arithmetic and rounding stay identical.
 4. **Conventions:** mean node, whole-sign houses, 365.25-day dasha years, unequal Chaldean horas. These are common defaults; the Python reference and docs/JYOTISH.md name the alternatives.
 5. **Behavioural language in the main views; astrology only in the "Why" boxes, Dasha tab and popovers.** The owner wanted assertive, point-wise outcomes, with the reasoning still there for an astrologer to verify.
@@ -25,3 +25,6 @@ Each entry gives what was decided, why, and when. The newest are at the bottom.
     - show five stretches that don't overlap, with their rank in the range.
 18. **The repo is agent-first** (2026-12-14): `AGENTS.md`, `llms.txt`, focused docs, generated `docs/rules.json`, privacy guard. The owner wants agents to find what they need by searching.
 19. **MIT for the app and tools.** The shipped app holds only permissive components (MIT, OFL). The AGPL packages are used only by the reference tooling and are not included.
+20. **One Chart page instead of a Dasha tab** (2026-12-15). The owner asked for "one webpage with all info" rather than scattered ones. Chart features are display only and live in `src/vedic.js`.
+21. **Port Jyotish features from classical rules; other implementations are test oracles only.** XALEN's WASM build exposes only a few functions. PyJHora is AGPL. Kaala's own code stays MIT, and each feature is checked against an independent implementation as a black box. Xalen's own Ashta Koota is a self-described approximation, so it is not used as a reference for matching.
+22. **Kept to Jyotish.** The Chinese and Western systems, numerology and astrocartography from the same request were left out of a Jyotish day planner.

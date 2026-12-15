@@ -48,6 +48,7 @@ def build(defaults):
         "__DEFAULTS__": (f"globalThis.KAALA_DEFAULTS = {json.dumps(defaults)};\n" if defaults else "")
                         + f"globalThis.KAALA_STORE = 'kaala.{'personal' if defaults else 'public'}.v1';",
         "__ENGINE__": script((SRC / "engine.js").read_text()),
+        "__VEDIC__": script((SRC / "vedic.js").read_text()),
         "__UI__": script((SRC / "ui.js").read_text()),
     }
     for key, value in parts.items():

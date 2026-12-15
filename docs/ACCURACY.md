@@ -9,7 +9,8 @@ The sample covers 301 dates between 1950 and 2080 (`test/fit_offset.js`):
 | Body | Mean | Worst |
 |---|---|---|
 | Sun | 0.8″ | 3.6″ |
-| Moon | 7.6″ | 45″ |
+| Moon, dates before 2027 (birth charts) | 0.85″ | 4.2″ |
+| Moon, 2027–2080 (mostly the engines' different ΔT forecasts) | 17.9″ | 45″ |
 | Mars, Mercury, Jupiter, Venus, Saturn | 1.5–2.9″ | 13″ |
 | Rahu (mean node) | 0.13″ | 0.23″ |
 | Ascendant, London / Chennai / Reykjavik | 0.4–0.5″ | 4.5″ / 2.3″ / 18.8″ |
@@ -24,7 +25,7 @@ Seven days across five cities, including both European clock changes (`test/comp
 
 - The arithmetic matches the reference exactly. Dates differ only through the natal Moon: each arcsecond of Moon moves every date by *(first lord's years × 365.25 × 24 ÷ 48000)* hours, from 1.1 h for a Sun start (6 years) to 3.65 h for a Venus start (20 years).
 - On the sample chart (Rahu start, 3.3 h per arcsecond), the Moon is 0.76″ off Swiss Ephemeris, so every date is 2.5 h off. The test checks that the whole gap is explained this way.
-- Across charts, the Moon's error (8″ mean, 45″ worst) means dates differ from Swiss-based software by typically 10–29 hours. At worst it is about a week, for charts starting in a long dasha. That is still less than 90 seconds of birth time.
+- For birth charts (dates before 2027) the Moon's error is 0.85″ mean and 4.2″ worst. So dasha dates agree with Swiss-based software within about 1–3 hours typically, and about 15 hours at worst: well under a minute of birth time. The larger Moon differences for future dates (17.9″ mean) come mostly from differing forecasts of Earth's rotation (ΔT), which nobody knows yet. They move a day's Moon change times by under a minute.
 - **The birth time matters far more.** One minute of birth time moves every date by about 1.3–5.8 days, depending on the first lord's years and the Moon's speed at birth. How accurate the birth time must be to keep a boundary within its period depends on the running period: typically minutes for a Pratyantar and seconds for a Prana. The Dasha tab computes this for the chart and period in use.
 
 ## Panchanga
@@ -42,6 +43,9 @@ Whether the rules predict anything is not tested. They follow the cited texts.
 
 ## Known gaps
 
-- **The natal Moon.** A fuller lunar theory (ELP/MPP02) for the birth chart alone would cut the dasha gap to minutes; the daily Moon is fine as it is.
+- **Alternative engines.** XALEN Ephemeris 0.7.0 (Apache-2.0, WASM) was measured on the same 301 dates.
+  - Better: planets (1.6″ worst) and future Moons (3″ mean).
+  - Worse: birth-era Moons (2.1″ mean, 13.7″ worst), the ascendant (169″ worst) and the mean node (10.5″).
+  - It is also 15× slower per position and about 1.2 MB. So it is not used in the app; it serves as a test oracle for divisional charts.
 - The Python reference's own trust comes from Swiss Ephemeris, and from `reference/crosscheck.py` against PyJHora.
 - **Only one chart is tested against the reference.** The day-plan comparison uses the single sample chart; more charts would widen coverage.

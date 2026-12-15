@@ -2142,5 +2142,90 @@
     ]
    ]
   }
+ },
+ "divisionalCharts": {
+  "rules": "Parashari (BPHS), table in docs/JYOTISH.md; code src/vedic.js varga()",
+  "charts": [
+   {
+    "n": 1,
+    "name": "Rashi",
+    "readFor": "body and life overall"
+   },
+   {
+    "n": 2,
+    "name": "Hora",
+    "readFor": "wealth"
+   },
+   {
+    "n": 3,
+    "name": "Drekkana",
+    "readFor": "siblings and courage"
+   },
+   {
+    "n": 4,
+    "name": "Chaturthamsa",
+    "readFor": "home, property, fortune"
+   },
+   {
+    "n": 7,
+    "name": "Saptamsa",
+    "readFor": "children"
+   },
+   {
+    "n": 9,
+    "name": "Navamsa",
+    "readFor": "spouse, dharma, inner strength"
+   },
+   {
+    "n": 10,
+    "name": "Dasamsa",
+    "readFor": "career and status"
+   },
+   {
+    "n": 12,
+    "name": "Dwadasamsa",
+    "readFor": "parents"
+   },
+   {
+    "n": 16,
+    "name": "Shodasamsa",
+    "readFor": "vehicles and comforts"
+   },
+   {
+    "n": 20,
+    "name": "Vimsamsa",
+    "readFor": "spiritual life"
+   },
+   {
+    "n": 24,
+    "name": "Chaturvimsamsa",
+    "readFor": "learning and education"
+   },
+   {
+    "n": 27,
+    "name": "Bhamsa",
+    "readFor": "strengths and weaknesses"
+   },
+   {
+    "n": 30,
+    "name": "Trimsamsa",
+    "readFor": "misfortunes and character"
+   },
+   {
+    "n": 40,
+    "name": "Khavedamsa",
+    "readFor": "maternal legacy"
+   },
+   {
+    "n": 45,
+    "name": "Akshavedamsa",
+    "readFor": "paternal legacy, conduct"
+   },
+   {
+    "n": 60,
+    "name": "Shashtyamsa",
+    "readFor": "past karma; the finest overall chart"
+   }
+  ]
  }
 }

@@ -54,10 +54,11 @@ Run these in containers, from the repo root. Nothing is installed on the host.
    - No network requests and no runtime dependencies.
    - Third-party code goes in `vendor/` with its licence, plus a row in `THIRD_PARTY_NOTICES.md`.
    - Code under AGPL or other copyleft licences must not enter `src/` or `dist/`. The app is MIT and permissive only.
-6. **Main views use behavioural language: no planet names in outcomes.** Planet names, points and Sanskrit terms belong in the "Why" boxes, the Dasha tab and the dial popovers.
+6. **Main views use behavioural language: no planet names in outcomes.** Planet names, points and Sanskrit terms belong in the "Why" boxes, the Chart page (dashas, divisional charts, Ashtakavarga, eclipses) and the dial popovers.
+   - Chart-page features are display only: nothing in `src/vedic.js` feeds the day scores.
 7. **Lite and full day plans give identical scores** (`test/lite_check.js`). Lite mode skips only explanations and labels.
 8. **Every explanation adds up.** A slot's factors sum to its score exactly. The day's activity factors sum to its score exactly. `compare.js` asserts both.
-9. **Accuracy claims cite measurements in `docs/ACCURACY.md`.** For example, the dasha dates depend on the natal Moon, which is about 8″ from Swiss Ephemeris on average and 45″ at worst. Don't claim more.
+9. **Accuracy claims cite measurements in `docs/ACCURACY.md`.** For example, the dasha dates depend on the natal Moon. For birth dates (before 2027) it is 0.85″ from Swiss Ephemeris on average and 4.2″ at worst; for future dates the gap is larger, mostly from ΔT forecasts. Don't claim more.
 
 ## Where to change what
 
@@ -70,6 +71,7 @@ Run these in containers, from the repo root. Nothing is installed on the host.
 | Add an explanation popover | A new `kind` in `popHtml()` in `src/ui.js`; the trigger gets `data-pop="<kind>"` |
 | Change the astronomy | `sidLon`, `ascSid` and `ayan` in `src/engine.js`; then `test/fit_offset.js` and `compare.js` |
 | Change dashas | `mahadashas`, `subPeriods`, `dashaChain`, `dashaRange` and `dashaPoints` in `src/engine.js`; then `test/timing_check.js` |
+| Add a Chart-page feature | Pure functions in `src/vedic.js` (exported as `JV`); a `…Card(N)` in `src/ui.js` added to `viewChart()` and `CHART_SECTIONS`; a reference test in `test/vedic_check.js` against an independent implementation (black box); the rule and its source in `docs/JYOTISH.md` |
 | Change year cache or finder | `yfill`, `yget` and `findHtml` in `src/ui.js`; `packDay` and `unpackDay` in `src/engine.js`; then `lite_check.js` |
 
 ## Definition of done
