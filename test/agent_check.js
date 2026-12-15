@@ -26,6 +26,19 @@ ok(JSON.stringify(found.picks.map(p => p.from)) === JSON.stringify(direct.picks.
 for (const t of ['now', 'periods', 'chart', 'activities']) call(t, {});
 ok(call('periods', { date: '2026-12-17' }).vimshottari.length === 5, 'periods: five Vimshottari levels');
 
+// early, late and overnight times are scored like any other; spans run forwards; nothing pins down the birth moment
+const edge = call('rank_times', { activity: 'talks', candidates: [{ start: '2026-12-17T06:00', end: '2026-12-17T07:00' }, { start: '2026-12-17T23:15', end: '2026-12-18T00:15' }] });
+ok(edge.ranked.every(r => r.score !== null && r.outsideWakingHours === true && r.verdict !== 'unknown'), 'rank_times must score early and late times that slots cover');
+const night = call('rank_times', { activity: 'talks', candidates: [{ start: '2026-12-17T02:00', end: '2026-12-17T03:00' }, { start: '2026-12-17T23:30', end: '2026-12-18T00:30' }] }).ranked;
+ok(night.some(r => r.verdict === 'unknown' && r.score === null && r.note) && night.some(r => r.score !== null && r.scoredFraction > 0 && r.scoredFraction < 1), 'rank_times: the small hours are unknown with a reason; a partly scored span says how much');
+for (const t of ['2026-12-16T02:00:00Z', '2026-12-16T06:30:00Z', '2026-12-16T22:30:00Z']) {
+  const at = Date.parse(t), n = createKaala(profile, { now: () => at }).call('now', {});
+  ok(n.slot ? Date.parse(n.slot.start) <= at + 60e3 && at < Date.parse(n.slot.end) : Boolean(n.note), `now at ${t}: the slot must contain the time, or say why there is none`);
+}
+ok(day.timeline.every(s => Date.parse(s.start) < Date.parse(s.end)), 'the detail timeline must run forwards');
+ok(/^\d{4}-\d{2}-\d{2}$/.test(call('periods', {}).year.started), 'periods: the year start is a date only');
+ok(!/"degree"/.test(JSON.stringify(call('chart', {}))), 'chart: signs only, no degrees');
+
 // the shared finder's rules on synthetic days: strained days, the first day, non-overlap
 const stub = d => ({ actBest: { travel: { start: Date.parse(`${d}T12:00:00Z`), label: '12:00–14:00' } }, actAvg: { travel: 70 }, reason: { moon: [] }, slots: [] });
 const syn = (values, len) => JE.findStretches({ dates: values.map((_, i) => JE.addDays('2030-01-01', i)), values, len, key: 'travel', planOf: stub, now: 0 }).picks.map(p => p.i);

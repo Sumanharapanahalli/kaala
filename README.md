@@ -57,7 +57,7 @@ Your personal agent can plan by the same answers you see: Claude, Hermes, Gemini
 - summarise a day;
 - show the running periods.
 
-It runs locally and never hands out your birth details. Set-up: [agent/README.md](agent/README.md).
+It runs locally and its answers never state your birth date, time or place. Set-up and privacy notes: [agent/README.md](agent/README.md).
 
 ## For contributors and coding agents
 

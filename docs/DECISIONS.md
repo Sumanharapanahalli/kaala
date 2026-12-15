@@ -37,7 +37,9 @@ Each entry gives what was decided, why, and when. The newest are at the bottom.
 29. **Agent-first means a runtime interface, not only docs** (2026-12-15). The owner wants a personal agent (Claude, Hermes, Gemini, Codex and others) to schedule by Kaala, and still to see everything in the app.
     - **One engine, three readers:** the app, an MCP server and a JSON command line. The server has no dependencies and works in both MCP eras (`initialize`, and 2026-07-28's `server/discover`).
     - **The scheduling primitive is `rank_times`.** The agent brings the free slots from its calendar, and Kaala ranks them.
-    - **Answers are compact JSON** with RFC 3339 times. They carry no birth details. The server's instructions tell the agent that Kaala is advisory and never overrides the calendar, deadlines or safety.
+    - **Answers are compact JSON** with RFC 3339 times. The server's instructions tell the agent that Kaala is advisory and never overrides the calendar, deadlines or safety.
+    - **Answers never state the birth details.** The year start is a date and the chart is by sign, because exact times and degrees would pin down the birth moment.
+    - **Night hours get no score.** The small hours are outside the hours Kaala scores, so they come back as "unknown" with a reason rather than with an invented score.
     - **The app stays one offline file.** `agent/` is not in `dist/`.
 30. **The finder moved into the engine** (2026-12-15). `findStretches` serves both the Year tab and the agents, so they cannot drift apart.
     - **Bug fixed in the move:** for "all five areas" the best hour had been the day's first slot.

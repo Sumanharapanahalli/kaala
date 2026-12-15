@@ -10,6 +10,7 @@ const JV = require('../src/vedic.js');
 const DAY = 864e5, SID_YEAR = 365.256363 * DAY, AREAS = JE.CATS, ACTS = JE.ACTS, KEYS = [...ACTS.map(a => a.k), ...AREAS, 'overall'];
 const z = n => String(n).padStart(2, '0'), round1 = v => Math.round(v * 10) / 10;
 class UserError extends Error {} // the caller's input was wrong: reported back as a tool error so the model can correct itself
+const NIGHT = 'Kaala scores the hours around waking time (the rising-sign periods that overlap 07:00 to 23:00), not the small hours of the night.';
 
 function loadProfile(file = process.env.KAALA_PROFILE || path.join(__dirname, '..', 'personal.json')) {
   let p;
@@ -81,17 +82,20 @@ function createKaala(profile, { now = () => Date.now() } = {}) {
       w('Abhijit muhurta', r.abhijit, 'good', 'favoured for starting things'), w('Brahma muhurta', r.brahma, 'good', 'study, prayer and planning'),
       ...r.choghadiya.filter(c => c.good).map(c => w(`${c.name} choghadiya`, [c.start, c.end], 'good', 'a favourable part of the day'))];
   }
-  function assess(key, a, b, loc) { // time-weighted score of [a, b) and the windows it touches
-    let sum = 0, weight = 0;
+  function assess(key, a, b, loc) { // time-weighted score of [a, b) and the windows it touches; each day counts from midnight to midnight (t0, t1)
+    let sum = 0, weight = 0, outside = false;
     const touches = [];
     for (let d = dateOf(a, loc.tz); d <= dateOf(b - 1, loc.tz); d = JE.addDays(d, 1)) {
       const pl = plan(d, loc);
-      for (const s of pl.slots) { const o = Math.min(b, s.end, pl.hi) - Math.max(a, s.start, pl.lo); if (o > 0) { sum += o * valueOf(s, key); weight += o; } }
+      for (const s of pl.slots) { const o = Math.min(b, s.end, pl.t1) - Math.max(a, s.start, pl.t0); if (o > 0) { sum += o * valueOf(s, key); weight += o; } }
+      if (Math.max(a, pl.t0) < pl.lo || Math.min(b, pl.t1) > pl.hi) outside = true; // the app's averages count waking hours only (lo to hi)
       for (const w of windowsOf(pl)) if (Math.min(b, w.b) > Math.max(a, w.a) && !touches.some(t => t.name === w.name && t.a === w.a)) touches.push(w);
     }
-    const score = weight ? Math.round(sum / weight) : null;
-    return { score, verdict: score === null ? 'unknown' : verdict(score), avoidWindows: touches.filter(w => w.kind === 'avoid').map(w => ({ name: w.name, ...span(w.a, w.b, loc.tz), why: w.why })),
-      goodWindows: touches.filter(w => w.kind === 'good').map(w => w.name) };
+    const mean = weight ? sum / weight : null; // slots cover the rising-sign periods that overlap waking hours; the small hours are not scored
+    return { score: mean === null ? null : Math.round(mean), verdict: mean === null ? 'unknown' : verdict(5 * Math.round(mean / 5)), // the app's bands, after its rounding to 5
+      ...(outside ? { outsideWakingHours: true } : {}), ...(weight < b - a ? { scoredFraction: Math.round((100 * weight) / (b - a)) / 100 } : {}),
+      ...(mean === null ? { note: NIGHT } : {}),
+      avoidWindows: touches.filter(w => w.kind === 'avoid').map(w => ({ name: w.name, ...span(w.a, w.b, loc.tz), why: w.why })), goodWindows: touches.filter(w => w.kind === 'good').map(w => w.name) };
   }
   const topActs = (s, n, dir = -1) => ACTS.map(x => [x.k, s.acts[x.k]]).sort((p, q) => dir * (p[1] - q[1])).slice(0, n).map(([k, v]) => ({ key: k, name: nameOf(k), score: v }));
 
@@ -142,7 +146,7 @@ function createKaala(profile, { now = () => Date.now() } = {}) {
         period: pl.dasha,
       };
       if (detail === true) {
-        out.timeline = pl.slots.map(s => ({ ...span(Math.max(s.start, pl.lo), Math.min(s.end, pl.hi), loc.tz), areas: s.scores, bestFor: topActs(s, 3), weakFor: topActs(s, 2, 1) }));
+        out.timeline = pl.slots.map(s => ({ ...span(Math.max(s.start, pl.t0), Math.min(s.end, pl.t1), loc.tz), areas: s.scores, bestFor: topActs(s, 3), weakFor: topActs(s, 2, 1) }));
         out.drivers = (r.drivers || []).slice(0, 8).map(([g, v]) => ({ planet: g, points: Math.round(v) }));
       }
       return out;
@@ -150,7 +154,8 @@ function createKaala(profile, { now = () => Date.now() } = {}) {
     now({ place } = {}) {
       const loc = placeOf(place), ms = now(), pl = plan(todayIn(loc.tz), loc), s = pl.slots.find(x => x.start <= ms && ms < x.end);
       return { time: iso(ms, loc.tz), timeZone: loc.tz,
-        slot: s ? { ...span(Math.max(s.start, pl.lo), Math.min(s.end, pl.hi), loc.tz), areas: s.scores, bestFor: topActs(s, 3), weakFor: topActs(s, 2, 1) } : null,
+        slot: s ? { ...span(Math.max(s.start, pl.t0), Math.min(s.end, pl.t1), loc.tz), areas: s.scores, bestFor: topActs(s, 3), weakFor: topActs(s, 2, 1) } : null,
+        ...(s ? {} : { note: NIGHT }),
         inWindows: windowsOf(pl).filter(w => w.a <= ms && ms < w.b).map(w => ({ name: w.name, kind: w.kind, until: JE.hhmm(w.b, loc.tz), why: w.why })),
         period: JE.dashaChain(N, ms).map(([lord, , end], i) => ({ level: JE.DASHA_LEVELS[i], lord, until: dateOf(end, loc.tz) })) };
     },
@@ -165,14 +170,14 @@ function createKaala(profile, { now = () => Date.now() } = {}) {
         vimshottari: JE.dashaChain(N, ms).map(([lord, start, end], i) => ({ level: JE.DASHA_LEVELS[i], lord, from: dateOf(start, tz), until: dateOf(end, tz) })),
         yogini: running('yogini'), ashtottari: running('ashtottari'),
         sadeSati: { 12: 'rising phase', 1: 'peak', 2: 'setting phase' }[sat] || null,
-        year: v && { started: iso(v.ms, tz), yearLagna: JE.RASHI_NAME[v.points.Lagna.sign], muntha: JE.RASHI_NAME[v.muntha], munthaHouse: v.munthaHouse },
+        year: v && { started: dateOf(v.ms, tz), yearLagna: JE.RASHI_NAME[v.points.Lagna.sign], muntha: JE.RASHI_NAME[v.muntha], munthaHouse: v.munthaHouse }, // a date only: the exact return would give away the birth moment
         turningPoints: JE.slowEvents(N, ms, ms + 180 * DAY).map(e => ({ date: dateOf(e.ms, tz), planet: e.g, event: e.kind === 'sign' ? `enters ${JE.RASHI_NAME[e.sign]}` : e.kind })) };
     },
-    chart() {
-      const p = N.points, deg = g => round1(p[g].lon % 30), a = JV.arudhas(N);
+    chart() { // signs, not degrees: degrees (above all the lagna's) would pin down the birth time
+      const p = N.points, a = JV.arudhas(N);
       return { system: 'sidereal Lahiri, whole-sign houses',
-        lagna: { sign: JE.RASHI_NAME[p.Lagna.sign], degree: deg('Lagna') },
-        planets: Object.fromEntries(['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'].map(g => [g, { sign: JE.RASHI_NAME[p[g].sign], degree: deg(g),
+        lagna: { sign: JE.RASHI_NAME[p.Lagna.sign] },
+        planets: Object.fromEntries(['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'].map(g => [g, { sign: JE.RASHI_NAME[p[g].sign],
           nakshatra: JE.NAK_NAME[p[g].nak], house: p[g].house, ...(p[g].dignity ? { dignity: p[g].dignity } : {}), ...(p[g].retro && g !== 'Rahu' && g !== 'Ketu' ? { retrograde: true } : {}),
           ...(p[g].combust ? { combust: true } : {}) }])),
         yogasAndDoshas: JV.yogas(N).filter(y => y.present).map(y => ({ name: y.name, kind: y.kind, rule: y.rule, notes: y.notes })),
@@ -208,7 +213,8 @@ const INSTRUCTIONS = [
   'To schedule, get the free slots from the calendar first, then call rank_times with the activity. For "when should I" questions over weeks or months, call find_dates (for a trip, activity travel and the trip length). For a day overview, call day_summary.',
   'Scores run 5 to 95 around 50: 60 or more means go for it, 40 or less means avoid, anything between is neutral. Times are RFC 3339 in the user\'s time zone.',
   "Kaala is advisory. Never let it override calendar conflicts, deadlines, travel logistics, health or safety, or what the user asked for. Offer it as a preference with one plain reason, for example \"a steadier time for agreements\", not as a prediction.",
-  'Speak in everyday language. Name planets or Sanskrit terms only when the user asks why. The user can see the same answers in the Kaala app (Day, Week, Year finder, Chart). The tools never return birth details; do not ask the user for them.',
+  'Speak in everyday language. Name planets or Sanskrit terms only when the user asks why. The user can see the same answers in the Kaala app (Day, Week, Year finder, Chart).',
+  "The tools never state the user's birth date, time or place. Do not ask for them, and do not try to work them out from period dates or chart signs.",
 ].join('\n');
 
 module.exports = { loadProfile, createKaala, TOOLS, INSTRUCTIONS, UserError, KEYS };

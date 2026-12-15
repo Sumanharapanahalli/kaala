@@ -10,8 +10,13 @@
 ## For your agent (agent/)
 
 - The MCP server and the CLI run on your machine, reading `personal.json` (or `KAALA_PROFILE`). Mount it read-only when they run in a container.
-- Their answers carry derived data only: scores, verdicts, time windows, period lords and the natal positions in `chart`. They never carry the birth date, time or place. `test/agent_check.js` asserts this.
-- Your agent passes these answers to its own model, so they go wherever that model runs. Connect only agents you trust with that.
+- Their answers carry derived data only:
+  - scores, verdicts and time windows;
+  - period lords and dates;
+  - the chart by sign. Degrees are left out, because the lagna's degree would pin down the birth time.
+- The Varshaphala year start is given as a date only, because the exact return would fix the birth moment.
+- They never state the birth date, time or place. `test/agent_check.js` asserts all of this.
+- Period dates and signs can still let someone estimate the birth date. Your agent passes the answers to its own model, so they go wherever that model runs. Connect only agents you trust with that.
 
 ## In this repository
 
