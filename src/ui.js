@@ -818,13 +818,13 @@
     : state.drange === 'month' ? dayName(state.date, { month: 'long', year: 'numeric' }) : range(state.date, JE.addDays(state.date, 6)));
   // ---- the Chart page: one page with the dashas, the chart in any division, the divisional table, Ashtakavarga, eclipses
   const RASHI_SHORT = ['Mes', 'Vrs', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrc', 'Dha', 'Mak', 'Kum', 'Mee'];
-  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-jaimini', 'Jaimini'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
+  const CHART_SECTIONS = [['c-dasha', 'Dasha'], ['c-chart', 'Chart'], ['c-vargas', 'Divisional'], ['c-av', 'Ashtakavarga'], ['c-yoga', 'Yogas'], ['c-jaimini', 'Jaimini'], ['c-varsha', 'Varsha'], ['c-match', 'Match'], ['c-ecl', 'Eclipses']];
   function viewChart() {
     const N = natal();
     return `<section class="chartpage">
       <nav class="cnav" aria-label="Sections">${CHART_SECTIONS.map(([id, l]) => `<a class="chip" href="#${id}">${l}</a>`).join('')}</nav>
       <div id="c-dasha" class="dasha stack">${viewDasha()}</div>
-      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${jaiminiCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
+      <div class="stack chart-more">${chartCard(N)}${vargaCard(N)}${avCard(N)}${yogaCard(N)}${jaiminiCard(N)}${varshaCard(N)}${matchCard(N)}${eclipseCard(N)}</div></section>`;
   }
   const margins = N => (N._marg = N._marg || { asc: JV.birthMargins(N, JE), moon: JV.birthMargins(N, JE, 'Moon') }); // once per chart
   const fmMin = m => (m === null ? 'over a day' : m < 10 ? `${m.toFixed(1)} min` : m < 120 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`);
@@ -871,6 +871,20 @@
       <h4>Arudha padas</h4><div class="tblwrap"><table class="tbl jtbl"><thead><tr><th>Pada</th><th>Sign</th><th>House</th></tr></thead><tbody>
         ${JV.arudhas(N).map(a => `<tr><th scope="row">A${a.n} ${a.name}</th><td>${JE.RASHI_NAME[a.sign]}${a.alt === null ? '' : `<br><small>${JE.RASHI_NAME[a.alt]} with ${a.coLord} as lord</small>`}</td><td>${fromL(a.sign)}${a.alt === null ? '' : `<br><small>${fromL(a.alt)}</small>`}</td></tr>`).join('')}</tbody></table></div>
       <p class="hint">Karakas rank the planets by degree within their sign, highest first; in the eight scheme Rahu counts back from the end of its sign. A pada counts from the house to its lord and as far again; if that lands on the house or the 7th from it, the 10th from there is taken. Scorpio and Aquarius have a second lord (Ketu, Rahu); where it gives another pada, both are shown.</p></div>`;
+  }
+  function varshaCard(N) { // Tajaka year chart, cast for where you live now; display only
+    let now = Math.floor((Date.now() - N.birthMs) / (365.256363 * 864e5));
+    if (now > 0 && JV.varsha(N, JE, now).ms > Date.now()) now--;
+    const age = Math.max(1, state.vage || now), v = JV.varsha(N, JE, age, P().lat, P().lon), pos = {}, by = Number(JE.parts(N.birthMs, P().tz).y);
+    for (const g of Object.keys(ABBR)) pos[g] = { sign: v.points[g].sign, retro: v.points[g].retro };
+    const lordHouse = ((v.points[v.munthaLord].sign - v.points.Lagna.sign + 12) % 12) + 1;
+    return `<div class="card" id="c-varsha"><h3 class="h3">Varshaphala (year chart)</h3>
+      <label class="ysel">Year <select id="v-age">${Array.from({ length: Math.max(now, 1) + 10 }, (_, i) => i + 1).map(a => `<option value="${a}" ${a === age ? 'selected' : ''}>${by + a} (age ${a})</option>`).join('')}</select></label>
+      <p class="hint">The year starts <b>${esc(fmtDT(v.ms))}</b>, when the Sun returns to its birth position (sidereal).</p>
+      ${chartView(pos, v.points.Lagna.sign, { title: `Year ${by + age}`, sub: 'cast for where you live now', tint: new Set([v.muntha]) })}
+      <ul class="pts"><li><b>Year lagna:</b> ${JE.RASHI_NAME[v.points.Lagna.sign]}.</li>
+        <li><b>Muntha</b> (tinted): ${JE.RASHI_NAME[v.muntha]}, the ${ordn(v.munthaHouse)} house of the year chart. Its lord ${v.munthaLord} is in the ${ordn(lordHouse)}.</li></ul>
+      <p class="hint">The Muntha starts in the birth lagna and moves one sign a year. The year lord, chosen from five office-bearers by Tajaka strength, and the Tajaka yogas are not computed. The return time is checked against an independent implementation.</p></div>`;
   }
   function matchCard(N) { // Ashta Koota: your Moon with a partner's nakshatra and pada (kept on this device only)
     const m = store.match || { nak: 0, pada: 1, role: 'boy' }, lon = N.points.Moon.lon, [mn, mp] = JV.moonNakPada(lon), me = [mn, mp, lon % 30], them = [m.nak, m.pada];
@@ -1362,6 +1376,7 @@
   document.addEventListener('change', e => { // the year's filter and the finder
     const id = e.target.id;
     if (id === 'c-varga') { state.cvarga = Number(e.target.value); render(); $('#c-chart').scrollIntoView(); return; }
+    if (id === 'v-age') { state.vage = Number(e.target.value); $('#c-varsha').outerHTML = varshaCard(natal()); return; }
     if (id === 'm-nak' || id === 'm-pada' || id === 'm-role') {
       const m = store.match || { nak: 0, pada: 1, role: 'boy' };
       if (id === 'm-nak') m.nak = Number(e.target.value); else if (id === 'm-pada') m.pada = Number(e.target.value); else m.role = e.target.value;

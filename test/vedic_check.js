@@ -97,6 +97,18 @@ for (const [lons, kar, aru] of jref.rows) {
   });
 }
 console.log(`Jaimini vs PyJHora over ${jref.rows.length} charts: eight chara karakas identical, seven in the same order; arudha padas identical, PyJHora taking the second lord of Scorpio or Aquarius in ${dualPicks} padas (both shown here)`);
+// Varshaphala against PyJHora (black box) on the sample chart, ages 1-60: return moment, year lagna (birth place), Muntha
+const vref = require('./ref_varsha.json');
+let worstReturn = 0, worstPast = 0, edgeLagnas = 0;
+for (const [age, local, lagna, muntha] of vref.rows) {
+  const v = JV.varsha(N, JE, age), secs = Math.abs(v.ms - Date.parse(`${local.replace(' ', 'T')}+05:30`)) / 1000, deg = v.points.Lagna.lon % 30;
+  worstReturn = Math.max(worstReturn, secs);
+  if (local < '2027') worstPast = Math.max(worstPast, secs); // later years carry the two ΔT forecasts' difference
+  if (v.points.Lagna.sign !== lagna) { if (Math.min(deg, 30 - deg) * 240 > secs + 1) fails.push(`year lagna age ${age}: ${v.points.Lagna.sign} vs ${lagna}`); else edgeLagnas++; }
+  if (v.muntha !== muntha) fails.push(`muntha age ${age}: ${v.muntha} vs ${muntha}`);
+}
+if (worstReturn > 60) fails.push(`solar return off by ${worstReturn.toFixed(0)} s`);
+console.log(`Varshaphala vs PyJHora, sample chart ages 1-60: solar return within ${worstPast.toFixed(1)} s to 2026 and ${worstReturn.toFixed(1)} s to 2050; year lagna identical${edgeLagnas ? ` but for ${edgeLagnas} within that time of a sign edge` : ''}; Muntha identical`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

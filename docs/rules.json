@@ -2708,6 +2708,9 @@
    "A12 Upapada"
   ]
  },
+ "varshaphala": {
+  "rules": "year starts at the sidereal solar return (Newton search on the Sun); year chart cast for the current place; Muntha = birth lagna sign + completed years; year lord, Tajaka yogas and sahams not computed; code src/vedic.js varsha()"
+ },
  "yogasAndDoshas": {
   "rules": "XALEN's set by whole signs; notes and PyJHora differences in docs/JYOTISH.md; code src/vedic.js yogas()",
   "list": [

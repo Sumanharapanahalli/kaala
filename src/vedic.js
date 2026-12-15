@@ -181,7 +181,21 @@
       return { n: i + 1, name, sign, lord: SIGN_LORD[h], coLord: CO_LORD[h], alt: alt === sign ? null : alt };
     });
   }
+  // ---- Varshaphala (Tajaka): the chart of the moment the Sun returns to its birth sidereal longitude
+  const SID_YEAR = 365.256363 * 864e5, wrap180 = d => ((d % 360) + 540) % 360 - 180;
+  function varsha(N, JE, age, lat = N.birthLat, lon = N.birthLon) { // age: completed years; lat, lon: where the year is cast
+    const { sidLon, ascSid, at } = JE._internal, gap = ms => wrap180(sidLon('Sun', at(ms)) - N.points.Sun.lon);
+    let ms = N.birthMs + age * SID_YEAR;
+    for (let i = 0; i < 5; i++) ms -= (gap(ms) / 0.9856) * 864e5; // the Sun's mean daily motion: each step cuts the error about 30-fold
+    const t = at(ms), points = {};
+    for (const g of POINTS) {
+      const l = g === 'Lagna' ? ascSid(t, lat, lon) : sidLon(g, t);
+      points[g] = { lon: l, sign: Math.floor(l / 30), retro: !['Lagna', 'Rahu', 'Ketu'].includes(g) && wrap180(sidLon(g, at(ms + 432e5)) - sidLon(g, at(ms - 432e5))) < 0 };
+    }
+    const muntha = (N.points.Lagna.sign + age) % 12; // starts in the birth lagna, one sign a year
+    return { ms, points, muntha, munthaHouse: ((muntha - points.Lagna.sign + 12) % 12) + 1, munthaLord: SIGN_LORD[muntha] };
+  }
   const KOOTA_TABLES = { animals: ANIMALS, animalOfNakshatra: YONI_OF, yoni: YONI, ganaOfNakshatra: GANA, gana: GANA_PTS, nadiOfNakshatra: NADI,
     vashya: VASHYA, signLord: SIGN_LORD, varnaRank: 'water 0 Brahmin, fire 1 Kshatriya, air 2 Vaishya, earth 3 Shudra; 1 point when the boy ranks at or above the girl' };
-  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas };
+  return { VARGAS, POINTS, varga, vargaChart, vargaTable, birthMargins, KOOTAS, KOOTA_TABLES, ashtaKoota, moonNakPada, yogas, charaKarakas, arudhas, varsha };
 });

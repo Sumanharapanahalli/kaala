@@ -32,6 +32,10 @@ Seven days across five cities, including both European clock changes (`test/comp
 
 Tithi, karana and yoga change times agree with Swiss Ephemeris within 9 s on four New Delhi days (`test/timing_check.js`).
 
+## Varshaphala
+
+The year's start (the sidereal solar return) agrees with PyJHora (Swiss Ephemeris, Lahiri) within 37 s for 1991 to 2026 and within 42 s to 2050. This was measured on the sample chart, ages 1 to 60 (`test/vedic_check.js`). The year lagna and the Muntha are identical in all 60 years.
+
 ## Activities
 
 There is no external reference for activity scores. What is checked:
