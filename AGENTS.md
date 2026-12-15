@@ -54,7 +54,7 @@ Run these in containers, from the repo root. Nothing is installed on the host.
    - No network requests and no runtime dependencies.
    - Third-party code goes in `vendor/` with its licence, plus a row in `THIRD_PARTY_NOTICES.md`.
    - Code under AGPL or other copyleft licences must not enter `src/` or `dist/`. The app is MIT and permissive only.
-6. **Main views use behavioural language: no planet names in outcomes.** Planet names, points and Sanskrit terms belong in the "Why" boxes, the Chart page (dashas, divisional charts, Ashtakavarga, eclipses) and the dial popovers.
+6. **Main views use behavioural language: no planet names in outcomes.** Planet names, points and Sanskrit terms belong in the "Why" boxes, the Chart page (dashas, divisional charts, Ashtakavarga, yogas and doshas, Jaimini, Varshaphala, Match, eclipses) and the dial popovers.
    - Chart-page features are display only: nothing in `src/vedic.js` feeds the day scores.
 7. **Lite and full day plans give identical scores** (`test/lite_check.js`). Lite mode skips only explanations and labels.
 8. **Every explanation adds up.** A slot's factors sum to its score exactly. The day's activity factors sum to its score exactly. `compare.js` asserts both.

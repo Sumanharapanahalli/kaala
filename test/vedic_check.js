@@ -108,7 +108,7 @@ for (const [age, local, lagna, muntha] of vref.rows) {
   if (v.muntha !== muntha) fails.push(`muntha age ${age}: ${v.muntha} vs ${muntha}`);
 }
 if (worstReturn > 60) fails.push(`solar return off by ${worstReturn.toFixed(0)} s`);
-console.log(`Varshaphala vs PyJHora, sample chart ages 1-60: solar return within ${worstPast.toFixed(1)} s to 2026 and ${worstReturn.toFixed(1)} s to 2050; year lagna identical${edgeLagnas ? ` but for ${edgeLagnas} within that time of a sign edge` : ''}; Muntha identical`);
+console.log(`Varshaphala vs PyJHora, sample chart ages 1-60: solar return within ${worstPast.toFixed(1)} s to 2026 and ${worstReturn.toFixed(1)} s to 2050; year lagna identical${edgeLagnas ? ` but for ${edgeLagnas} within that time of a sign edge` : ''}; Muntha by the classical rule`);
 const KNOWN = [['2026-02-17', 'solar', 'annular'], ['2026-03-03', 'lunar', 'total'], ['2026-08-12', 'solar', 'total'], ['2026-08-28', 'lunar', 'partial'],
   ['2027-02-06', 'solar', 'annular'], ['2027-02-20', 'lunar', 'penumbral'], ['2027-07-18', 'lunar', 'penumbral'], ['2027-08-02', 'solar', 'total'],
   ['2027-08-17', 'lunar', 'penumbral'], ['2028-01-12', 'lunar', 'partial'], ['2028-01-26', 'solar', 'annular'], ['2028-07-06', 'lunar', 'partial'],

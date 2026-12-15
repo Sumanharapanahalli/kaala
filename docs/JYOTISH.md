@@ -158,7 +158,7 @@ XALEN's `jaimini.rs` set: chara karakas and arudha padas. `test/vedic_check.js` 
 The Tajaka year chart (Tajaka Neelakanthi).
 - **The year starts** at the moment the Sun returns to its birth sidereal longitude, found by a Newton search on the Sun's position.
   - XALEN's `varshaphal.rs` instead adds mean tropical years, which it calls a coarse placeholder, so Kaala does not follow it.
-  - Against PyJHora's `annual_chart` (Swiss Ephemeris, Lahiri) on the sample chart, ages 1 to 60, the start agrees within 37 s for 1991 to 2026 and 42 s to 2050. The year lagna and the Muntha match for every year.
+  - Against PyJHora's `annual_chart` (Swiss Ephemeris, Lahiri) on the sample chart, ages 1 to 60, the start agrees within 37 s for 1991 to 2026 and 42 s to 2050. The year lagna matches for every year.
 - **The chart is cast for where you live now.** The year chart traditionally uses the place where the native is at the return. PyJHora defaults to the birth place, which the test uses.
 - **The Muntha** starts in the birth lagna and moves one sign per completed year. The card gives its house in the year chart and where its lord sits.
 - **Not computed:**
